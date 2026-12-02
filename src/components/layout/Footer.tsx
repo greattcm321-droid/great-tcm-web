@@ -1,12 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { CLINIC_INFO } from '../../data/clinic';
 import { useLanguage } from '../../context/LanguageContext';
-import { GojiSealLogo } from './GojiSealLogo';
 
 export const Footer: React.FC = () => {
-  const { t, pick } = useLanguage();
+  const { language, t, pick } = useLanguage();
 
   const quickLinks = [
     { to: '/about', label: t.nav.about },
@@ -20,26 +18,37 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-pine-dark text-rice border-t border-pine">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+    <footer className="bg-rice-secondary border-t border-rice-border text-ink">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-rice-border">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <GojiSealLogo className="w-11 h-11" />
+              <img
+                src={`${import.meta.env.BASE_URL}images/logo-black.png`}
+                alt={CLINIC_INFO.brandZh}
+                loading="lazy"
+                decoding="async"
+                className="h-9 w-auto object-contain mix-blend-multiply"
+              />
               <div>
-                <p className="font-serif text-xl font-bold text-rice">{CLINIC_INFO.brandZh}</p>
-                <p className="text-xs uppercase tracking-widest text-bronze">{CLINIC_INFO.brandEn}</p>
+                <p className="font-serif text-lg font-medium tracking-wider text-ink">
+                  {CLINIC_INFO.brandZh}
+                </p>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-ink-caption">
+                  {CLINIC_INFO.brandEn}
+                </p>
               </div>
             </div>
-            <p className="text-sm text-rice/80 leading-relaxed max-w-md">{t.footer.tagline}</p>
-            <p className="text-xs text-rice/60 leading-relaxed max-w-md">{t.footer.privacyNote}</p>
-            <div className="flex items-center gap-3 pt-1">
+            <p className="text-sm text-ink-muted leading-relaxed max-w-sm">
+              {t.footer.tagline}
+            </p>
+            <div className="flex items-center gap-5 pt-2 text-xs tracking-wider text-ink-muted">
               <a
                 href={CLINIC_INFO.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-md border border-white/15 text-xs text-rice/85 hover:border-bronze hover:text-bronze transition-colors"
+                className="hover:text-amberwarm transition-colors"
               >
                 Instagram
               </a>
@@ -47,7 +56,7 @@ export const Footer: React.FC = () => {
                 href={CLINIC_INFO.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-md border border-white/15 text-xs text-rice/85 hover:border-bronze hover:text-bronze transition-colors"
+                className="hover:text-amberwarm transition-colors"
               >
                 Facebook
               </a>
@@ -55,7 +64,7 @@ export const Footer: React.FC = () => {
                 href={CLINIC_INFO.googleMapsShortUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-md border border-white/15 text-xs text-rice/85 hover:border-bronze hover:text-bronze transition-colors"
+                className="hover:text-amberwarm transition-colors"
               >
                 Google Maps
               </a>
@@ -64,13 +73,15 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div className="md:col-span-3 space-y-4">
-            <h3 className="font-serif text-base font-semibold text-bronze">{t.footer.quickLinks}</h3>
+            <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-ink-caption">
+              {t.footer.quickLinks}
+            </h3>
             <ul className="grid grid-cols-2 md:grid-cols-1 gap-2.5 text-sm">
               {quickLinks.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-rice/80 hover:text-white hover:underline underline-offset-4 transition-colors"
+                    className="text-ink-muted hover:text-ink transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -81,52 +92,53 @@ export const Footer: React.FC = () => {
 
           {/* Clinic Details */}
           <div className="md:col-span-4 space-y-4">
-            <h3 className="font-serif text-base font-semibold text-bronze">
+            <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-ink-caption">
               {t.footer.clinicDetails}
             </h3>
-            <ul className="space-y-3 text-sm text-rice/85">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-bronze shrink-0 mt-0.5" />
+            <div className="space-y-3 text-sm text-ink-muted leading-relaxed">
+              <p>
                 <a
                   href={CLINIC_INFO.googleMapsShortUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white underline-offset-4 hover:underline"
+                  className="text-ink hover:text-amberwarm transition-colors"
                 >
                   {pick(CLINIC_INFO.address)}
                 </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-bronze shrink-0 mt-0.5" />
+                <span className="block text-xs text-ink-caption mt-0.5">
+                  {pick(CLINIC_INFO.mtrHint)}
+                </span>
+              </p>
+              <p>
                 <a
                   href={CLINIC_INFO.whatsappBaseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white"
+                  className="hover:text-ink transition-colors"
                 >
                   {CLINIC_INFO.phoneDisplay} (WhatsApp / Tel)
                 </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-bronze shrink-0 mt-0.5" />
-                <a href={`mailto:${CLINIC_INFO.email}`} className="hover:text-white">
+              </p>
+              <p>
+                <a
+                  href={`mailto:${CLINIC_INFO.email}`}
+                  className="hover:text-ink transition-colors"
+                >
                   {CLINIC_INFO.email}
                 </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-bronze shrink-0 mt-0.5" />
-                <div>
-                  <p>{pick(CLINIC_INFO.hours.days)}</p>
-                  <p className="text-xs text-rice/70 mt-0.5">{pick(CLINIC_INFO.hours.summary)}</p>
-                </div>
-              </li>
-            </ul>
+              </p>
+              <p className="text-xs text-ink-caption pt-1">
+                {pick(CLINIC_INFO.hours.summary)}
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-rice/60">
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-ink-caption">
           <p>{t.footer.copyright}</p>
-          <p>{pick(CLINIC_INFO.mtrHint)}</p>
+          <p className="max-w-xl leading-relaxed">
+            {language === 'zh-HK' ? t.footer.privacyNote : t.footer.privacyNote}
+          </p>
         </div>
       </div>
     </footer>

@@ -30,8 +30,7 @@ export const CLINIC_INFO = {
     },
   },
   googleMapsShortUrl: 'https://maps.app.goo.gl/cxsJXXV3tFeP87426',
-  googleMapsReviewUrl:
-    'https://www.google.com/maps/place/%E6%9D%9E%E5%AD%90%E4%B8%AD%E9%86%ABGreat+TCM%EF%BD%9C%E9%87%9D%E7%81%B8%E8%A8%BA%E6%89%80%EF%BD%9C%E5%85%A7%E7%A7%91%EF%BD%9C%E8%B7%8C%E6%89%93%EF%BD%9C%E6%AD%A3%E9%AA%A8%EF%BD%9C%E5%A9%A6%E7%A7%91%EF%BD%9C%E5%85%92%E7%A7%91%EF%BD%9C%E7%94%B7%E7%A7%91/@22.2861631,114.1415533,17z/data=!3m1!4b1!4m6!3m5!1s0x34040116a8827455:0xe70480736494894c!8m2!3d22.2861582!4d114.1464242!16s%2Fg%2F11xcxzs7h0?entry=ttu',
+  googleMapsReviewUrl: 'https://g.page/r/CUyJlGRzgATnEAE/review',
   googleMapsEmbedUrl:
     'https://www.google.com/maps?q=G/F,+1+New+Street,+Sheung+Wan,+Hong+Kong&output=embed',
   social: {

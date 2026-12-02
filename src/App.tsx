@@ -26,6 +26,7 @@ export const App: React.FC = () => {
             <Route path="/cases" element={<CasesPage />} />
             <Route path="/cases/:slug" element={<CaseDetailPage />} />
             <Route path="/team" element={<TeamPage />} />
+            <Route path="/doctors" element={<TeamPage />} />
             <Route path="/reviews" element={<ReviewsPage />} />
             {/* Unlisted noindex patient feedback funnel */}
             <Route path="/feedback" element={<FeedbackFormPage />} />

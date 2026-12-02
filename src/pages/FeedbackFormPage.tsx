@@ -151,7 +151,6 @@ export const FeedbackFormPage: React.FC = () => {
     });
     setPublicAlias((prev) => {
       if (prev.trim()) return prev;
-      // Suggest a privacy-friendly short initial instead of full email
       const firstToken = decoded.name?.trim().split(/\s+/)[0] ?? '';
       return firstToken;
     });
@@ -298,30 +297,30 @@ export const FeedbackFormPage: React.FC = () => {
   // Success Bridge Screen
   if (submittedState) {
     return (
-      <div className="py-12 sm:py-16">
+      <div className="py-14 sm:py-24">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          <div className="bg-white border border-rice-border rounded-3xl p-6 sm:p-10 shadow-elevated neo-corner-frame space-y-6">
+          <div className="bg-rice-secondary border border-rice-border p-6 sm:p-10 space-y-6">
             <div className="text-center space-y-3">
-              <div className="w-16 h-16 mx-auto rounded-full bg-pine-tint text-pine flex items-center justify-center">
-                <CheckCircle2 className="w-9 h-9" />
+              <div className="w-14 h-14 mx-auto border border-amberwarm text-amberwarm flex items-center justify-center">
+                <CheckCircle2 className="w-7 h-7 stroke-[1.5]" />
               </div>
-              <h1 className="font-serif text-2xl sm:text-3xl font-bold text-pine">
+              <h1 className="font-serif text-2xl sm:text-3xl font-medium text-ink">
                 {t.feedback.successTitle}
               </h1>
-              <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-muted leading-[1.8]">
                 {t.feedback.successSubtitle}
               </p>
             </div>
 
             {/* Auto-copy status banner */}
             <div
-              className={`rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2 ${
+              className={`px-4 py-3 text-xs sm:text-sm flex items-center gap-2 border ${
                 submittedState.copiedOnSubmit || manualCopied
-                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                  : 'bg-amber-50 text-amber-800 border border-amber-200'
+                  ? 'bg-amberwarm-tint text-ink border-amberwarm/40'
+                  : 'bg-ochre-tint text-ochre border-ochre/30'
               }`}
             >
-              <Check className="w-4 h-4 shrink-0" />
+              <Check className="w-4 h-4 shrink-0 text-amberwarm" />
               <span>
                 {submittedState.copiedOnSubmit || manualCopied
                   ? t.feedback.copiedBanner
@@ -330,19 +329,19 @@ export const FeedbackFormPage: React.FC = () => {
             </div>
 
             {/* Read-only submitted text box + backup copy button */}
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               <textarea
                 readOnly
                 value={submittedState.text}
                 rows={4}
                 aria-label="Submitted feedback text"
                 onClick={(e) => e.currentTarget.select()}
-                className="w-full rounded-xl bg-rice border border-rice-border p-4 text-sm text-ink leading-relaxed focus:outline-none"
+                className="w-full bg-rice border border-rice-border p-4 text-sm text-ink leading-[1.8] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleCopyAgain}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-pine text-pine hover:bg-pine-tint text-sm font-medium transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 border border-rice-border hover:border-ink text-ink text-sm transition-colors min-h-[44px]"
               >
                 <ClipboardCopy className="w-4 h-4" />
                 <span>{manualCopied ? t.feedback.copiedDoneBtn : t.feedback.copyAgainBtn}</span>
@@ -355,10 +354,10 @@ export const FeedbackFormPage: React.FC = () => {
                 href={CLINIC_INFO.googleMapsReviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-goji hover:bg-goji-dark text-white text-base font-semibold shadow-elevated transition-all hover:-translate-y-0.5 text-center"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-ink hover:bg-amberwarm text-rice text-sm sm:text-base tracking-wider transition-colors text-center min-h-[48px]"
               >
                 <span>{t.feedback.googleMapsCta}</span>
-                <ExternalLink className="w-5 h-5 shrink-0" />
+                <ExternalLink className="w-4 h-4 shrink-0" />
               </a>
               <p className="text-xs text-center text-ink-muted leading-relaxed">
                 {t.feedback.googleMapsStepGuide}
@@ -376,61 +375,59 @@ export const FeedbackFormPage: React.FC = () => {
   }
 
   return (
-    <div className="py-12 sm:py-16">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 space-y-8">
+    <div className="py-14 sm:py-24">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 space-y-10">
         {/* Header */}
         <div className="text-center space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bronze-tint text-pine text-xs font-semibold border border-bronze/30">
-            <Lock className="w-3.5 h-3.5 text-goji" />
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.2em] text-amberwarm">
+            <Lock className="w-3.5 h-3.5" />
             <span>{CLINIC_INFO.brandZh} · Great TCM</span>
-          </span>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-pine">
+          </p>
+          <h1 className="font-serif text-2xl sm:text-3xl font-medium text-ink tracking-wide">
             {t.feedback.pageTitle}
           </h1>
-          <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+          <p className="text-sm sm:text-base text-ink-muted leading-[1.8]">
             {t.feedback.pageSubtitle}
           </p>
         </div>
 
         {/* Step 1: Google Sign-In Verification Gate */}
-        <section className="bg-white/95 border border-rice-border rounded-3xl p-6 sm:p-7 shadow-paper space-y-4">
+        <section className="bg-rice-secondary border border-rice-border p-6 sm:p-8 space-y-4">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-xl bg-pine-tint text-pine flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
+            <ShieldCheck className="w-5 h-5 text-amberwarm shrink-0 mt-0.5" />
             <div>
-              <h2 className="font-serif text-lg font-bold text-pine">{t.feedback.stepAuthTitle}</h2>
-              <p className="text-xs sm:text-sm text-ink-muted mt-1 leading-relaxed">
+              <h2 className="font-serif text-lg font-medium text-ink">{t.feedback.stepAuthTitle}</h2>
+              <p className="text-xs sm:text-sm text-ink-muted mt-1 leading-[1.75]">
                 {t.feedback.stepAuthDesc}
               </p>
             </div>
           </div>
 
           {authUser ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-pine-tint/70 border border-pine/20 rounded-xl px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-rice border border-rice-border px-4 py-3">
               <div className="flex items-center gap-3">
                 {authUser.picture ? (
                   <img
                     src={authUser.picture}
                     alt={authUser.name}
-                    className="w-9 h-9 rounded-full border border-white"
+                    className="w-9 h-9 rounded-full border border-rice-border"
                   />
                 ) : (
-                  <div className="w-9 h-9 rounded-full bg-pine text-white flex items-center justify-center text-sm font-bold">
+                  <div className="w-9 h-9 border border-ochre text-ochre flex items-center justify-center text-sm font-serif">
                     {authUser.name.slice(0, 1).toUpperCase()}
                   </div>
                 )}
                 <div className="text-xs sm:text-sm">
-                  <p className="font-semibold text-pine">
+                  <p className="font-medium text-ink">
                     {t.feedback.signedInAs}: {authUser.name}
                   </p>
-                  <p className="text-ink-muted">{authUser.email}</p>
+                  <p className="text-ink-caption">{authUser.email}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="text-xs font-medium text-goji hover:underline"
+                className="text-xs font-medium text-ochre hover:underline"
               >
                 {t.feedback.switchAccount}
               </button>
@@ -444,7 +441,7 @@ export const FeedbackFormPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleDemoSignIn}
-                className="w-full px-4 py-3 rounded-xl border-2 border-dashed border-bronze bg-bronze-tint/70 hover:bg-bronze-tint text-pine text-sm font-semibold transition-colors"
+                className="w-full px-4 py-3 border border-dashed border-amberwarm bg-rice hover:bg-amberwarm-tint text-ink text-sm font-medium transition-colors min-h-[44px]"
               >
                 {t.feedback.demoAuthBtn}
               </button>
@@ -456,49 +453,49 @@ export const FeedbackFormPage: React.FC = () => {
         {/* Step 2: Feedback Form */}
         <form
           onSubmit={handleSubmit}
-          className={`bg-white/95 border border-rice-border rounded-3xl p-6 sm:p-8 shadow-paper space-y-6 transition-opacity ${
-            authUser ? 'opacity-100' : 'opacity-60 pointer-events-none select-none'
+          className={`border-t border-rice-border pt-8 space-y-6 transition-opacity ${
+            authUser ? 'opacity-100' : 'opacity-45 pointer-events-none select-none'
           }`}
           aria-disabled={!authUser}
         >
           {/* Star Rating */}
           <div>
-            <label className="block text-sm font-semibold text-pine mb-2">
+            <label className="block text-sm font-medium text-ink mb-2">
               {t.feedback.ratingLabel}
             </label>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   key={star}
                   type="button"
                   onClick={() => setRating(star)}
                   aria-label={`${star} stars`}
-                  className="p-1.5 rounded-lg hover:bg-rice-secondary transition-colors"
+                  className="p-1.5 hover:opacity-80 transition-opacity"
                 >
                   <Star
-                    className={`w-8 h-8 transition-colors ${
+                    className={`w-7 h-7 transition-colors ${
                       star <= rating
-                        ? 'fill-amber-400 text-amber-500'
+                        ? 'fill-amberwarm text-amberwarm'
                         : 'text-rice-border fill-transparent'
                     }`}
                   />
                 </button>
               ))}
-              <span className="ml-2 text-sm font-semibold text-goji">{rating} / 5</span>
+              <span className="ml-2 text-sm font-medium text-amberwarm">{rating} / 5</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {/* Attending Doctor */}
             <div>
-              <label htmlFor="feedback-doctor" className="block text-sm font-semibold text-pine mb-1.5">
+              <label htmlFor="feedback-doctor" className="block text-sm font-medium text-ink mb-1.5">
                 {t.feedback.doctorLabel}
               </label>
               <select
                 id="feedback-doctor"
                 value={doctorId}
                 onChange={(e) => setDoctorId(e.target.value)}
-                className="w-full rounded-xl border border-rice-border bg-rice/60 px-3.5 py-2.5 text-sm text-ink focus:border-pine focus:outline-none"
+                className="w-full border border-rice-border bg-rice px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
               >
                 {DOCTORS.map((doc) => (
                   <option key={doc.id} value={doc.id}>
@@ -513,7 +510,7 @@ export const FeedbackFormPage: React.FC = () => {
             <div>
               <label
                 htmlFor="feedback-specialty"
-                className="block text-sm font-semibold text-pine mb-1.5"
+                className="block text-sm font-medium text-ink mb-1.5"
               >
                 {t.feedback.specialtyLabel}
               </label>
@@ -521,7 +518,7 @@ export const FeedbackFormPage: React.FC = () => {
                 id="feedback-specialty"
                 value={specialtyId}
                 onChange={(e) => setSpecialtyId(e.target.value)}
-                className="w-full rounded-xl border border-rice-border bg-rice/60 px-3.5 py-2.5 text-sm text-ink focus:border-pine focus:outline-none"
+                className="w-full border border-rice-border bg-rice px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
               >
                 {SPECIALTIES.map((sp) => (
                   <option key={sp.id} value={sp.id}>
@@ -535,7 +532,7 @@ export const FeedbackFormPage: React.FC = () => {
 
           {/* Public Alias */}
           <div>
-            <label htmlFor="feedback-alias" className="block text-sm font-semibold text-pine mb-1.5">
+            <label htmlFor="feedback-alias" className="block text-sm font-medium text-ink mb-1.5">
               {t.feedback.aliasLabel}
             </label>
             <input
@@ -545,7 +542,7 @@ export const FeedbackFormPage: React.FC = () => {
               value={publicAlias}
               onChange={(e) => setPublicAlias(e.target.value)}
               placeholder={t.feedback.aliasPlaceholder}
-              className="w-full rounded-xl border border-rice-border bg-rice/60 px-4 py-2.5 text-sm text-ink focus:border-pine focus:outline-none"
+              className="w-full border border-rice-border bg-rice px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
             />
           </div>
 
@@ -553,7 +550,7 @@ export const FeedbackFormPage: React.FC = () => {
           <div>
             <label
               htmlFor="feedback-content"
-              className="block text-sm font-semibold text-pine mb-1.5"
+              className="block text-sm font-medium text-ink mb-1.5"
             >
               {t.feedback.contentLabel}
             </label>
@@ -564,13 +561,13 @@ export const FeedbackFormPage: React.FC = () => {
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder={t.feedback.contentPlaceholder}
-              className="w-full rounded-xl border border-rice-border bg-rice/60 px-4 py-3 text-sm text-ink leading-relaxed focus:border-pine focus:outline-none"
+              className="w-full border border-rice-border bg-rice px-4 py-3 text-sm text-ink leading-[1.8] focus:border-ink focus:outline-none"
             />
             <p className="mt-1.5 text-xs text-ink-caption">{t.feedback.contentHelper}</p>
           </div>
 
           {formError && (
-            <div className="rounded-xl bg-goji-tint border border-goji/30 px-4 py-3 text-xs sm:text-sm text-goji font-medium">
+            <div className="bg-ochre-tint border border-ochre/30 px-4 py-3 text-xs sm:text-sm text-ochre">
               {formError}
             </div>
           )}
@@ -578,9 +575,9 @@ export const FeedbackFormPage: React.FC = () => {
           <button
             type="submit"
             disabled={!authUser || isSubmitting}
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-goji hover:bg-goji-dark disabled:opacity-50 text-white text-base font-semibold shadow-paper transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-ink hover:bg-amberwarm disabled:opacity-45 text-rice text-sm sm:text-base tracking-wider transition-colors min-h-[48px]"
           >
-            <ClipboardCopy className="w-5 h-5" />
+            <ClipboardCopy className="w-4 h-4" />
             <span>{isSubmitting ? t.feedback.submittingBtn : t.feedback.submitBtn}</span>
           </button>
 

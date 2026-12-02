@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, CalendarCheck, MessageCircle, Stethoscope } from 'lucide-react';
 import { getCaseBySlug } from '../data/cases';
 import { getSpecialtyById } from '../data/specialties';
 import { getDoctorById } from '../data/doctors';
@@ -24,16 +23,15 @@ export const CaseDetailPage: React.FC = () => {
 
   if (!caseItem) {
     return (
-      <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
-        <h1 className="font-serif text-2xl font-bold text-pine">
+      <div className="max-w-3xl mx-auto px-4 py-24 text-center space-y-5">
+        <h1 className="font-serif text-2xl font-medium text-ink">
           {language === 'zh-HK' ? '找不到該篇病案紀錄' : 'Case Study Not Found'}
         </h1>
         <Link
           to="/cases"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-pine text-white text-sm font-medium"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-rice text-sm min-h-[44px]"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>{t.common.backToList}</span>
+          ← {t.common.backToList}
         </Link>
       </div>
     );
@@ -63,72 +61,72 @@ export const CaseDetailPage: React.FC = () => {
   ];
 
   return (
-    <div className="py-12 sm:py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="py-14 sm:py-24">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
         <Link
           to="/cases"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-pine hover:text-goji transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-amberwarm transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <span>←</span>
           <span>{t.common.backToList}</span>
         </Link>
 
-        <header className="space-y-4 border-b border-rice-border pb-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+        <header className="space-y-4 border-b border-rice-border pb-8">
+          <div className="flex flex-wrap items-center gap-4 text-xs">
             {specialty && (
               <Link
-                to={`/services#${specialty.slug}`}
-                className="px-3 py-1 rounded-full bg-pine-tint text-pine font-semibold hover:bg-pine hover:text-white transition-colors"
+                to={`/services?tab=${specialty.slug}`}
+                className="text-amberwarm font-medium tracking-wider hover:underline"
               >
                 {pick(specialty.title)}
               </Link>
             )}
-            <span className="px-3 py-1 rounded-full bg-bronze-tint text-ink-muted">
-              {pick(caseItem.durationTag)}
-            </span>
+            <span className="text-ink-caption">{pick(caseItem.durationTag)}</span>
           </div>
 
-          <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-pine leading-snug">
+          <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-ink leading-[1.35]">
             {pick(caseItem.title)}
           </h1>
-          <p className="text-base text-ink-muted leading-relaxed">{pick(caseItem.subtitle)}</p>
+          <p className="text-sm sm:text-base text-ink-muted leading-[1.85]">
+            {pick(caseItem.subtitle)}
+          </p>
         </header>
 
-        {/* 4 Clinical Blocks */}
-        <div className="space-y-5">
+        {/* 4 Clinical Blocks separated by clean hairlines */}
+        <div className="divide-y divide-rice-border border-b border-rice-border">
           {blocks.map((block) => (
-            <section
-              key={block.num}
-              className="bg-white/90 border border-rice-border rounded-2xl p-6 sm:p-7 shadow-paper"
-            >
-              <div className="flex items-center gap-2.5 mb-3">
-                <span className="px-2 py-0.5 rounded bg-pine text-white text-xs font-bold">
+            <section key={block.num} className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+              <div className="md:col-span-4 space-y-1">
+                <span className="text-xs font-medium tracking-[0.2em] text-amberwarm">
                   {block.num}
                 </span>
-                <h2 className="font-serif text-lg sm:text-xl font-bold text-pine">{block.label}</h2>
+                <h2 className="font-serif text-lg sm:text-xl font-medium text-ink">
+                  {block.label}
+                </h2>
               </div>
-              <p className="text-sm sm:text-[15px] text-ink leading-relaxed whitespace-pre-line">
-                {block.content}
-              </p>
+              <div className="md:col-span-8">
+                <p className="text-sm sm:text-[15px] text-ink-muted leading-[1.85] whitespace-pre-line">
+                  {block.content}
+                </p>
+              </div>
             </section>
           ))}
         </div>
 
         {/* Attending Practitioner + Booking CTA */}
         {doctor && (
-          <aside className="bg-rice-secondary border border-rice-border rounded-3xl p-6 sm:p-8 neo-corner-frame">
+          <aside className="bg-rice-secondary border border-rice-border p-6 sm:p-10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-goji">
-                  <Stethoscope className="w-4 h-4" />
-                  <span>{t.common.attendingDoctor}</span>
-                </div>
-                <h3 className="font-serif text-xl font-bold text-pine">{pick(doctor.name)}</h3>
-                <p className="text-xs sm:text-sm text-ink-muted">{pick(doctor.registration)}</p>
-                <p className="text-xs sm:text-sm text-ink-muted italic">{pick(doctor.philosophy)}</p>
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-amberwarm">
+                  {t.common.attendingDoctor}
+                </p>
+                <h3 className="font-serif text-xl font-medium text-ink">{pick(doctor.name)}</h3>
+                <p className="text-xs text-ink-caption">{pick(doctor.registration)}</p>
+                <p className="text-sm text-ink-muted italic pt-1">{pick(doctor.philosophy)}</p>
               </div>
 
-              <div className="flex flex-col sm:items-end gap-2.5 shrink-0">
+              <div className="flex flex-col sm:items-end gap-3 shrink-0">
                 <a
                   href={buildBookingWhatsAppUrl({
                     language,
@@ -137,17 +135,15 @@ export const CaseDetailPage: React.FC = () => {
                   })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-goji hover:bg-goji-dark text-white text-sm font-medium transition-colors"
+                  className="inline-flex items-center justify-center px-6 py-3 bg-ink hover:bg-amberwarm text-rice text-sm tracking-wider transition-colors min-h-[44px]"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>{t.common.whatsappBook}</span>
+                  {t.common.whatsappBook}
                 </a>
                 <Link
                   to="/booking"
-                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl border border-pine text-pine hover:bg-white text-xs sm:text-sm font-medium transition-colors"
+                  className="inline-flex items-center justify-center px-6 py-2.5 border border-rice-border hover:border-ink text-ink text-xs sm:text-sm transition-colors min-h-[44px]"
                 >
-                  <CalendarCheck className="w-4 h-4" />
-                  <span>{t.nav.bookCta}</span>
+                  {t.nav.bookCta}
                 </Link>
               </div>
             </div>

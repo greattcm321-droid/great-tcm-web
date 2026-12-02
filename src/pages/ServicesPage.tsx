@@ -1,20 +1,21 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Check, MessageCircle } from 'lucide-react';
+import React, { useEffect, useMemo } from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { SPECIALTIES } from '../data/specialties';
 import { DOCTORS } from '../data/doctors';
 import { useLanguage } from '../context/LanguageContext';
 import { useSEO } from '../hooks/useSEO';
 import { buildBookingWhatsAppUrl } from '../services/whatsapp';
-import { SectionHeader } from '../components/ui/SectionHeader';
+import { Reveal } from '../components/ui/Reveal';
 
 export const ServicesPage: React.FC = () => {
   const { language, t, pick } = useLanguage();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { hash } = useLocation();
 
   useSEO({
     title:
       language === 'zh-HK'
-        ? '分科與療程｜八大患者導向專科 – 杞子中醫診所 Great TCM'
+        ? '分科療程｜八大患者導向專科 – 杞子中醫診所 Great TCM'
         : 'Specialties & Treatments｜Great TCM Clinic Sheung Wan',
     description:
       language === 'zh-HK'
@@ -22,179 +23,191 @@ export const ServicesPage: React.FC = () => {
         : 'Explore 8 TCM specialties at Great TCM: Acupuncture & Pain, Dermatology, Gynecology, Fertility, Digestive, Sleep, Pediatrics, and Internal Medicine.',
   });
 
-  const modalitiesOverview = [
-    {
-      title: { zh: '精準針灸與溫灸', en: 'Acupuncture & Moxibustion' },
-      desc: {
-        zh: '調節經絡氣血與筋膜張力，緩解急慢性痛症、失眠焦慮及婦科宮寒。',
-        en: 'Modulates meridian flow and myofascial tension for pain relief, sleep balance, and uterine warming.',
-      },
-    },
-    {
-      title: { zh: '跌打正骨理筋', en: 'Structural Tuina & Orthopedics' },
-      desc: {
-        zh: '以溫和有序手法理順關節錯縫與肌肉結節，改善網球肘、脊柱側彎與頸腰痛。',
-        en: 'Gentle biomechanical alignment and soft-tissue release for neck, spine, and sports injuries.',
-      },
-    },
-    {
-      title: { zh: '一人一方濃縮中藥', en: 'Customized Herbal Granules' },
-      desc: {
-        zh: '根據舌脈辨證處方 GMP 濃縮顆粒，直擊濕疹、脾胃失調、久咳及體虛根源。',
-        en: 'GMP concentrated granules compounded per visit for eczema, gut health, cycle care, and vitality.',
-      },
-    },
-    {
-      title: { zh: '拔罐與天灸治未病', en: 'Cupping & Seasonal Tianjiu' },
-      desc: {
-        zh: '配合拔罐祛瘀濕及三伏／三九天灸貼藥，幫助鼻敏感及易倦體質扶陽固本。',
-        en: 'Cupping for localized stagnation plus needle-free Tianjiu seasonal patches for respiratory resilience.',
-      },
-    },
-  ];
+  const activeSpecialty = useMemo(() => {
+    const tabParam = (searchParams.get('tab') ?? '').trim().toLowerCase();
+    const hashParam = hash.replace(/^#/, '').trim().toLowerCase();
+    const candidate = tabParam || hashParam;
+    if (candidate) {
+      const matched = SPECIALTIES.find(
+        (s) => s.slug.toLowerCase() === candidate || s.id.toLowerCase() === candidate
+      );
+      if (matched) return matched;
+    }
+    return SPECIALTIES[0];
+  }, [searchParams, hash]);
+
+  // Sync legacy #hash visits cleanly to ?tab=
+  useEffect(() => {
+    if (hash && !searchParams.get('tab')) {
+      setSearchParams({ tab: activeSpecialty.slug }, { replace: true });
+    }
+  }, [hash, searchParams, activeSpecialty.slug, setSearchParams]);
+
+  const activeIndex = SPECIALTIES.findIndex((s) => s.id === activeSpecialty.id);
+  const assignedDoctors = DOCTORS.filter((d) => activeSpecialty.doctorIds.includes(d.id));
+
+  const selectTab = (slug: string) => {
+    setSearchParams({ tab: slug }, { replace: true });
+  };
 
   return (
-    <div className="py-12 sm:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        <SectionHeader
-          eyebrow={language === 'zh-HK' ? '症狀導向診療矩陣' : 'SYMPTOM-DRIVEN CARE'}
-          title={
-            language === 'zh-HK' ? '分科與療程全覽' : 'Specialties & Therapeutic Modalities'
-          }
-          subtitle={
-            language === 'zh-HK'
-              ? '點選最貼近你目前不適的專科，即可查看主治症狀、診所治療方法、主診醫師及相關臨床病案。'
-              : 'Browse by your symptoms to explore our treatment methods, assigned practitioners, and real clinical cases.'
-          }
-        />
+    <div className="py-14 sm:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12 sm:space-y-16">
+        {/* Clean Two-Column Editorial Header with Treatment Room Visual */}
+        <header className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-4">
+            <p className="text-xs font-medium uppercase tracking-[0.22em] text-amberwarm">
+              {language === 'zh-HK' ? '症狀導向診療' : 'SYMPTOM-DRIVEN CARE'}
+            </p>
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-ink tracking-wide leading-tight">
+              {language === 'zh-HK' ? '分科療程與調理' : 'Specialties & Care'}
+            </h1>
+            <p className="text-sm sm:text-base text-ink-muted leading-[1.85] max-w-xl">
+              {language === 'zh-HK'
+                ? '點選最貼近目前不適的專科分頁，集中瀏覽適用症狀、核心療法、主診註冊醫師與相關臨床病案。'
+                : 'Select a specialty tab below to inspect symptoms addressed, therapeutic methods, attending practitioners, and related cases.'}
+            </p>
+          </div>
 
-        {/* Quick Jump Pills */}
-        <div className="flex flex-wrap justify-center gap-2">
-          {SPECIALTIES.map((sp) => (
-            <a
-              key={sp.id}
-              href={`#${sp.slug}`}
-              className="px-3.5 py-2 rounded-full bg-white border border-rice-border hover:border-goji hover:text-goji text-xs sm:text-sm font-medium text-pine transition-colors shadow-sm"
-            >
-              {pick(sp.shortTitle)}
-            </a>
-          ))}
-        </div>
-
-        {/* 4 Therapy Pillars */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {modalitiesOverview.map((pillar, idx) => (
-            <div
-              key={idx}
-              className="bg-rice-secondary/90 border border-rice-border rounded-2xl p-5 space-y-2"
-            >
-              <span className="text-xs font-bold text-bronze">0{idx + 1}</span>
-              <h3 className="font-serif text-lg font-bold text-pine">{pick(pillar.title)}</h3>
-              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">{pick(pillar.desc)}</p>
+          <div className="lg:col-span-6">
+            <div className="aspect-[16/9] w-full overflow-hidden bg-rice-secondary">
+              <img
+                src={`${import.meta.env.BASE_URL}images/clinic-treatment-room.jpg`}
+                alt={
+                  language === 'zh-HK'
+                    ? '杞子中醫診所治療室實景'
+                    : 'Great TCM Clinic treatment room'
+                }
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
             </div>
-          ))}
+          </div>
+        </header>
+
+        {/* Minimal Hairline Top Tab Bar (Mobile: single-row horizontal scroll) */}
+        <div className="border-b border-rice-border">
+          <div
+            role="tablist"
+            aria-label={language === 'zh-HK' ? '專科分類' : 'Specialties'}
+            className="flex items-center gap-6 sm:gap-8 overflow-x-auto whitespace-nowrap no-scrollbar -mb-px"
+          >
+            {SPECIALTIES.map((sp, idx) => {
+              const isSelected = sp.id === activeSpecialty.id;
+              return (
+                <button
+                  key={sp.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={isSelected}
+                  onClick={() => selectTab(sp.slug)}
+                  className={`py-4 text-sm tracking-wide transition-colors border-b-2 shrink-0 min-h-[44px] ${
+                    isSelected
+                      ? 'border-amberwarm text-ink font-medium'
+                      : 'border-transparent text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  <span className="text-xs text-amberwarm mr-1.5">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span>{pick(sp.shortTitle)}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* 8 Detailed Specialty Blocks */}
-        <div className="space-y-8">
-          {SPECIALTIES.map((sp, index) => {
-            const assignedDoctors = DOCTORS.filter((d) => sp.doctorIds.includes(d.id));
+        {/* Focused Two-Column Editorial View for Active Specialty */}
+        <Reveal key={activeSpecialty.id}>
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pb-12 border-b border-rice-border">
+            {/* Left Column: Intro & Symptoms */}
+            <div className="lg:col-span-7 space-y-8">
+              <div className="space-y-4">
+                <p className="text-xs font-medium tracking-[0.2em] text-amberwarm">
+                  {String(activeIndex + 1).padStart(2, '0')} /{' '}
+                  {String(SPECIALTIES.length).padStart(2, '0')}
+                </p>
+                <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ink tracking-wide">
+                  {pick(activeSpecialty.title)}
+                </h2>
+                <p className="text-sm sm:text-base text-ink-muted leading-[1.85]">
+                  {pick(activeSpecialty.summary)}
+                </p>
+              </div>
 
-            return (
-              <section
-                key={sp.id}
-                id={sp.slug}
-                className="scroll-mt-32 bg-white/90 border border-rice-border rounded-3xl p-6 sm:p-8 lg:p-10 shadow-paper neo-corner-frame"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  <div className="lg:col-span-7 space-y-4">
-                    <div className="flex items-center gap-3">
-                      <span className="px-2.5 py-1 rounded-md bg-pine text-white text-xs font-semibold">
-                        0{index + 1}
-                      </span>
-                      <h2 className="font-serif text-2xl sm:text-3xl font-bold text-pine">
-                        {pick(sp.title)}
-                      </h2>
-                    </div>
+              <div className="pt-6 border-t border-rice-border space-y-4">
+                <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-ink-caption">
+                  {language === 'zh-HK' ? '常見適用症狀' : 'Common Symptoms Addressed'}
+                </h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 divide-y sm:divide-y-0 border-b border-rice-border sm:border-b-0">
+                  {activeSpecialty.symptoms.map((sym, i) => (
+                    <li
+                      key={i}
+                      className="py-3 sm:border-b border-rice-border text-sm text-ink flex items-center gap-2.5"
+                    >
+                      <span className="w-1 h-1 rounded-full bg-amberwarm shrink-0" />
+                      <span>{pick(sym)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
 
-                    <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-                      {pick(sp.summary)}
-                    </p>
+            {/* Right Column: Modalities, Doctors, Cases & Booking CTA */}
+            <div className="lg:col-span-5 bg-rice-secondary p-6 sm:p-8 space-y-7 border border-rice-border">
+              <div className="space-y-3">
+                <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-ink-caption">
+                  {language === 'zh-HK' ? '核心治療方式' : 'Treatment Modalities'}
+                </h3>
+                <ul className="divide-y divide-rice-border border-t border-rice-border">
+                  {activeSpecialty.modalities.map((mod, i) => (
+                    <li key={i} className="py-3 text-sm text-ink">
+                      {pick(mod)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-                    <div>
-                      <h3 className="text-xs font-semibold uppercase tracking-wider text-goji mb-2.5">
-                        {language === 'zh-HK' ? '常見適用症狀' : 'Common Symptoms Addressed'}
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        {sp.symptoms.map((sym, i) => (
-                          <span
-                            key={i}
-                            className="px-3 py-1.5 rounded-full bg-rice text-ink text-xs sm:text-sm border border-rice-border"
-                          >
-                            {pick(sym)}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-5 bg-rice-secondary/70 border border-rice-border rounded-2xl p-5 sm:p-6 space-y-5">
-                    <div>
-                      <h3 className="text-xs font-semibold uppercase tracking-wider text-pine mb-2.5">
-                        {language === 'zh-HK' ? '核心治療方式' : 'Treatment Modalities'}
-                      </h3>
-                      <ul className="space-y-2">
-                        {sp.modalities.map((mod, i) => (
-                          <li key={i} className="flex items-center gap-2 text-sm text-ink">
-                            <Check className="w-4 h-4 text-goji shrink-0" />
-                            <span>{pick(mod)}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="pt-3 border-t border-rice-border">
-                      <p className="text-xs text-ink-caption mb-1.5">{t.common.attendingDoctor}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {assignedDoctors.map((doc) => (
-                          <Link
-                            key={doc.id}
-                            to="/team"
-                            className="px-2.5 py-1 rounded-md bg-white border border-rice-border text-xs font-medium text-pine hover:border-bronze"
-                          >
-                            {pick(doc.name)}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="pt-2 flex flex-wrap gap-2.5">
-                      <a
-                        href={buildBookingWhatsAppUrl({
-                          language,
-                          specialtyName: pick(sp.title),
-                        })}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-goji hover:bg-goji-dark text-white text-xs sm:text-sm font-medium transition-colors"
-                      >
-                        <MessageCircle className="w-4 h-4" />
-                        <span>{t.common.whatsappBook}</span>
-                      </a>
-                      <Link
-                        to={`/cases?specialty=${sp.id}`}
-                        className="inline-flex items-center justify-center gap-1 px-4 py-2.5 rounded-xl border border-pine text-pine hover:bg-pine-tint text-xs sm:text-sm font-medium transition-colors"
-                      >
-                        <span>{t.common.relatedCases}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </div>
+              <div className="space-y-2.5 pt-2 border-t border-rice-border">
+                <p className="text-xs uppercase tracking-[0.18em] text-ink-caption">
+                  {t.common.attendingDoctor}
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  {assignedDoctors.map((doc) => (
+                    <Link
+                      key={doc.id}
+                      to="/team"
+                      className="text-sm text-ink hover:text-amberwarm border-b border-rice-border hover:border-amberwarm pb-0.5 transition-colors"
+                    >
+                      {pick(doc.name)}
+                    </Link>
+                  ))}
                 </div>
-              </section>
-            );
-          })}
-        </div>
+              </div>
+
+              <div className="pt-2 space-y-3">
+                <a
+                  href={buildBookingWhatsAppUrl({
+                    language,
+                    specialtyName: pick(activeSpecialty.title),
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center px-6 py-3.5 bg-ink hover:bg-amberwarm text-rice text-sm tracking-wider transition-colors min-h-[44px]"
+                >
+                  {t.common.whatsappBook}
+                </a>
+                <Link
+                  to={`/cases?specialty=${activeSpecialty.id}`}
+                  className="w-full inline-flex items-center justify-center px-6 py-3 border border-rice-border hover:border-ink text-ink-muted hover:text-ink text-sm transition-colors min-h-[44px]"
+                >
+                  {t.common.relatedCases} →
+                </Link>
+              </div>
+            </div>
+          </section>
+        </Reveal>
 
         <p className="text-xs text-center text-ink-caption">{t.common.disclaimerShort}</p>
       </div>

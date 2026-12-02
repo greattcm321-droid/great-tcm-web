@@ -49,7 +49,7 @@ export const DOCTORS: Doctor[] = [
       zh: '畢業於香港大學中醫藥學院並進修中醫腫瘤學。臨床著重「筋脈與臟腑同調」，擅長結合針灸解結與濃縮中藥處方，處理頑固痛症（如網球肘、肩頸勞損）、反覆皮膚濕疹及手術後體質重建。',
       en: 'Trained at HKU School of Chinese Medicine with postgraduate focus in TCM Oncology. Dr. Lau combines targeted acupuncture with customized herbal formulas for stubborn musculoskeletal pain, recurrent eczema, respiratory allergies, and post-treatment recovery.',
     },
-    accentColor: 'pine',
+    accentColor: 'ink',
   },
   {
     id: 'wong',
@@ -98,7 +98,7 @@ export const DOCTORS: Doctor[] = [
       zh: '畢業於香港大學中醫學全科，現深造中醫婦科學碩士。同時精研骨傷正骨理筋與婦科週期調養，細心聆聽患者生活節奏，為備孕夫婦、經痛困擾女性及長期受頸腰痛、失眠困擾之都市人訂立階段性方案。',
       en: 'A HKU BChinMed graduate currently pursuing an HKU Master’s in TCM Gynecology. Dr. Wong integrates gentle structural alignment with cycle-based herbal and acupuncture protocols for pain relief, fertility preparation, and stress-related insomnia.',
     },
-    accentColor: 'goji',
+    accentColor: 'ochre',
   },
 ];
 

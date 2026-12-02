@@ -1,105 +1,55 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { CalendarCheck, Globe, MapPin, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { CLINIC_INFO } from '../../data/clinic';
 import { useLanguage } from '../../context/LanguageContext';
-import { useClinicOpenStatus } from '../../hooks/useClinicOpenStatus';
-import { GojiSealLogo } from './GojiSealLogo';
 
 export const Navbar: React.FC = () => {
-  const { language, toggleLanguage, t, pick } = useLanguage();
-  const openStatus = useClinicOpenStatus();
+  const { language, toggleLanguage, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
     { to: '/about', label: t.nav.about },
     { to: '/services', label: t.nav.services },
-    { to: '/cases', label: t.nav.cases },
     { to: '/team', label: t.nav.team },
     { to: '/reviews', label: t.nav.reviews },
     { to: '/quiz', label: t.nav.quiz },
     { to: '/shop', label: t.nav.shop },
   ];
 
-  const statusConfig = {
-    open: {
-      dotClass: 'bg-emerald-500',
-      pillClass: 'bg-emerald-500/15 text-emerald-100 border-emerald-400/30',
-      label: t.status.open,
-    },
-    lunch: {
-      dotClass: 'bg-amber-400',
-      pillClass: 'bg-amber-400/15 text-amber-100 border-amber-300/30',
-      label: t.status.lunch,
-    },
-    closed: {
-      dotClass: 'bg-rose-300',
-      pillClass: 'bg-white/10 text-rice/90 border-white/20',
-      label: t.status.closed,
-    },
-  }[openStatus];
-
   return (
-    <header className="sticky top-0 z-40 border-b border-rice-border bg-rice/95 backdrop-blur-md">
-      {/* Live Clinic Status Strip (HKT) */}
-      <div className="bg-pine text-rice text-xs py-1.5 px-4">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <span
-              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border ${statusConfig.pillClass} font-medium`}
-            >
-              <span className={`w-1.5 h-1.5 rounded-full ${statusConfig.dotClass}`} />
-              {statusConfig.label}
-            </span>
-            <span className="hidden sm:inline text-rice/85">{pick(CLINIC_INFO.hours.summary)}</span>
-          </div>
-          <div className="flex items-center gap-4 text-rice/90">
-            <a
-              href={CLINIC_INFO.googleMapsShortUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1 hover:text-bronze transition-colors"
-            >
-              <MapPin className="w-3.5 h-3.5" />
-              {pick(CLINIC_INFO.address)}
-            </a>
-            <span className="text-rice/80">{t.status.whatsapp24h}</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Navigation */}
+    <header className="sticky top-0 z-40 bg-rice/95 backdrop-blur-sm border-b border-rice-border">
       <nav
         aria-label={language === 'zh-HK' ? '主導覽列' : 'Main Navigation'}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-4"
       >
+        {/* Left: Minimal Black Seal Logo + Clinic Name */}
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-3 shrink-0 group"
+          className="flex items-center gap-2.5 shrink-0 group"
         >
-          <GojiSealLogo className="w-10 h-10 transition-transform duration-300 group-hover:scale-105" />
-          <div className="leading-tight">
-            <span className="block font-serif text-lg sm:text-xl font-bold text-pine tracking-wide">
-              {CLINIC_INFO.brandZh}
-            </span>
-            <span className="block text-[11px] uppercase tracking-[0.18em] text-ink-caption font-medium">
-              Great TCM Clinic
-            </span>
-          </div>
+          <img
+            src={`${import.meta.env.BASE_URL}images/logo-black.png`}
+            alt={CLINIC_INFO.brandZh}
+            className="h-8 sm:h-9 w-auto object-contain mix-blend-multiply"
+          />
+          <span className="font-serif text-base sm:text-lg font-medium text-ink tracking-wider">
+            {language === 'zh-HK' ? CLINIC_INFO.brandZh : CLINIC_INFO.shortBrandEn}
+          </span>
         </Link>
 
-        {/* Desktop Links */}
-        <div className="hidden xl:flex items-center gap-1">
+        {/* Center: 6 Minimal Editorial Links (Desktop) */}
+        <div className="hidden lg:flex items-center gap-7">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                `nav-underline py-1 text-sm tracking-wide transition-colors ${
                   isActive
-                    ? 'bg-pine-tint text-pine font-semibold'
-                    : 'text-ink-muted hover:text-pine hover:bg-rice-secondary'
+                    ? 'text-ink font-medium'
+                    : 'text-ink-muted hover:text-ink'
                 }`
               }
             >
@@ -108,25 +58,25 @@ export const Navbar: React.FC = () => {
           ))}
         </div>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2.5">
+        {/* Right: Minimal Language Toggle + Charcoal Ink Booking CTA + Mobile Hamburger */}
+        <div className="flex items-center gap-3 sm:gap-5 shrink-0">
           <button
             type="button"
             onClick={toggleLanguage}
             aria-label="Switch language"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rice-border bg-white/70 hover:border-bronze text-xs sm:text-sm font-medium text-ink-muted hover:text-pine transition-colors"
+            className="hidden lg:inline-flex items-center text-xs tracking-widest text-ink-muted hover:text-amberwarm transition-colors min-h-[44px] px-1"
           >
-            <Globe className="w-3.5 h-3.5 text-bronze" />
-            <span>{t.nav.langToggle}</span>
+            <span className={language === 'en-US' ? 'text-ink font-medium' : ''}>EN</span>
+            <span className="mx-1.5 text-rice-border">/</span>
+            <span className={language === 'zh-HK' ? 'text-ink font-medium' : ''}>繁</span>
           </button>
 
           <Link
             to="/booking"
             onClick={() => setMobileOpen(false)}
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-goji hover:bg-goji-dark text-white text-sm font-medium shadow-sm transition-colors"
+            className="inline-flex items-center justify-center px-3.5 sm:px-5 py-2 sm:py-2.5 bg-ink hover:bg-amberwarm text-rice text-xs sm:text-sm tracking-wider transition-colors min-h-[40px] sm:min-h-[44px]"
           >
-            <CalendarCheck className="w-4 h-4" />
-            <span>{t.nav.bookCta}</span>
+            {t.nav.bookCta}
           </Link>
 
           <button
@@ -134,41 +84,51 @@ export const Navbar: React.FC = () => {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? t.nav.menuClose : t.nav.menuOpen}
             aria-expanded={mobileOpen}
-            className="xl:hidden p-2 rounded-lg border border-rice-border text-pine hover:bg-rice-secondary transition-colors"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-ink hover:text-amberwarm transition-colors"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-5 h-5 stroke-[1.5]" /> : <Menu className="w-5 h-5 stroke-[1.5]" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile / Tablet Drawer */}
+      {/* Mobile Clean Rice-Paper Drawer */}
       {mobileOpen && (
-        <div className="xl:hidden border-t border-rice-border bg-rice px-4 py-4 space-y-1 shadow-paper">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `block px-3.5 py-2.5 rounded-lg text-base font-medium transition-colors ${
-                  isActive
-                    ? 'bg-pine-tint text-pine font-semibold'
-                    : 'text-ink hover:bg-rice-secondary'
-                }`
-              }
+        <div className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-50 bg-rice border-t border-rice-border px-6 py-8 flex flex-col justify-between overflow-y-auto">
+          <div className="divide-y divide-rice-border border-b border-rice-border">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `min-h-[52px] flex items-center justify-between text-base tracking-wide transition-colors ${
+                    isActive ? 'text-ink font-medium' : 'text-ink-muted hover:text-ink'
+                  }`
+                }
+              >
+                <span>{item.label}</span>
+                <span className="text-xs text-amberwarm">→</span>
+              </NavLink>
+            ))}
+          </div>
+
+          <div className="pt-8 space-y-4">
+            <button
+              type="button"
+              onClick={() => {
+                toggleLanguage();
+                setMobileOpen(false);
+              }}
+              className="w-full min-h-[44px] flex items-center justify-between px-1 text-sm tracking-widest text-ink-muted border-b border-rice-border"
             >
-              {item.label}
-            </NavLink>
-          ))}
-          <div className="pt-2">
-            <Link
-              to="/booking"
-              onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-goji hover:bg-goji-dark text-white text-base font-medium transition-colors"
-            >
-              <CalendarCheck className="w-4 h-4" />
-              <span>{t.nav.bookCta}</span>
-            </Link>
+              <span>{language === 'zh-HK' ? '語言切換 Language' : 'Language 語言'}</span>
+              <span className="text-ink font-medium">
+                {language === 'zh-HK' ? '切換至 English' : '切換至 繁體中文'}
+              </span>
+            </button>
+            <p className="text-xs text-ink-caption">
+              {language === 'zh-HK' ? CLINIC_INFO.address.zh : CLINIC_INFO.address.en}
+            </p>
           </div>
         </div>
       )}

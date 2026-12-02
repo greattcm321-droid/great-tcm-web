@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
-import { FloatingWhatsApp } from './FloatingWhatsApp';
 
 export const PageLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname, hash } = useLocation();
@@ -19,11 +18,10 @@ export const PageLayout: React.FC<{ children: React.ReactNode }> = ({ children }
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-rice-texture text-ink">
+    <div className="min-h-screen flex flex-col bg-rice text-ink">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
-      <FloatingWhatsApp />
     </div>
   );
 };

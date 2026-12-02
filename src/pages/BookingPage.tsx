@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinic';
 import { DOCTORS } from '../data/doctors';
 import { SPECIALTIES } from '../data/specialties';
@@ -67,31 +67,31 @@ export const BookingPage: React.FC = () => {
   };
 
   return (
-    <div className="py-12 sm:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="py-14 sm:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
         <SectionHeader
-          eyebrow={language === 'zh-HK' ? '預約及位置' : 'APPOINTMENTS & LOCATION'}
+          eyebrow={language === 'zh-HK' ? '預約及交通指引' : 'APPOINTMENTS & LOCATION'}
           title={language === 'zh-HK' ? '預約診症・聯絡杞子中醫' : 'Book Consultation & Visit Us'}
           subtitle={
             language === 'zh-HK'
-              ? '填妥以下資料後點擊按鈕，系統會自動產生格式整齊的 WhatsApp 預約訊息，直接由診所姑娘為你確認診症時間。'
-              : 'Complete the quick form below to open a pre-filled WhatsApp booking message directly with our clinic reception.'
+              ? '填妥以下資料後點擊送出，系統會產生格式整齊的 WhatsApp 預約訊息，由診所職員即時確認診症時段。'
+              : 'Complete the quick form below to open a pre-filled WhatsApp booking message with our clinic reception.'
           }
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Booking Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Clean Editorial Booking Form */}
           <form
             onSubmit={handleBookingSubmit}
-            className="lg:col-span-7 bg-white/95 border border-rice-border rounded-3xl p-6 sm:p-8 shadow-paper neo-corner-frame space-y-5"
+            className="lg:col-span-7 border-t border-rice-border pt-8 space-y-6"
           >
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-pine">
-              {language === 'zh-HK' ? '快速預約表格（一鍵傳送 WhatsApp）' : 'Quick WhatsApp Booking'}
+            <h2 className="font-serif text-2xl font-medium text-ink">
+              {language === 'zh-HK' ? '預約表格（一鍵傳送 WhatsApp）' : 'Quick WhatsApp Booking'}
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label htmlFor="book-name" className="block text-sm font-semibold text-pine mb-1.5">
+                <label htmlFor="book-name" className="block text-sm font-medium text-ink mb-1.5">
                   {language === 'zh-HK' ? '閣下稱呼' : 'Your Name'}
                 </label>
                 <input
@@ -101,11 +101,11 @@ export const BookingPage: React.FC = () => {
                   value={patientName}
                   onChange={(e) => setPatientName(e.target.value)}
                   placeholder={language === 'zh-HK' ? '例如：陳先生／李小姐' : 'e.g., Alex Chan'}
-                  className="w-full rounded-xl border border-rice-border bg-rice/60 px-4 py-2.5 text-sm focus:border-pine focus:outline-none"
+                  className="w-full border border-rice-border bg-rice px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
                 />
               </div>
               <div>
-                <label htmlFor="book-phone" className="block text-sm font-semibold text-pine mb-1.5">
+                <label htmlFor="book-phone" className="block text-sm font-medium text-ink mb-1.5">
                   {language === 'zh-HK' ? '聯絡電話 / WhatsApp' : 'Phone / WhatsApp'}
                 </label>
                 <input
@@ -115,16 +115,16 @@ export const BookingPage: React.FC = () => {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="9XXX XXXX"
-                  className="w-full rounded-xl border border-rice-border bg-rice/60 px-4 py-2.5 text-sm focus:border-pine focus:outline-none"
+                  className="w-full border border-rice-border bg-rice px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label
                   htmlFor="book-doctor"
-                  className="block text-sm font-semibold text-pine mb-1.5"
+                  className="block text-sm font-medium text-ink mb-1.5"
                 >
                   {language === 'zh-HK' ? '期望醫師' : 'Preferred Practitioner'}
                 </label>
@@ -132,7 +132,7 @@ export const BookingPage: React.FC = () => {
                   id="book-doctor"
                   value={doctorId}
                   onChange={(e) => setDoctorId(e.target.value)}
-                  className="w-full rounded-xl border border-rice-border bg-rice/60 px-3.5 py-2.5 text-sm focus:border-pine focus:outline-none"
+                  className="w-full border border-rice-border bg-rice px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
                 >
                   <option value="clinic">
                     {language === 'zh-HK' ? '由診所按症狀安排' : 'Clinic Recommendation'}
@@ -147,7 +147,7 @@ export const BookingPage: React.FC = () => {
               <div>
                 <label
                   htmlFor="book-specialty"
-                  className="block text-sm font-semibold text-pine mb-1.5"
+                  className="block text-sm font-medium text-ink mb-1.5"
                 >
                   {language === 'zh-HK' ? '就診專科／需求' : 'Specialty / Concern'}
                 </label>
@@ -155,7 +155,7 @@ export const BookingPage: React.FC = () => {
                   id="book-specialty"
                   value={specialtyId}
                   onChange={(e) => setSpecialtyId(e.target.value)}
-                  className="w-full rounded-xl border border-rice-border bg-rice/60 px-3.5 py-2.5 text-sm focus:border-pine focus:outline-none"
+                  className="w-full border border-rice-border bg-rice px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
                 >
                   {SPECIALTIES.map((sp) => (
                     <option key={sp.id} value={sp.id}>
@@ -166,9 +166,9 @@ export const BookingPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label htmlFor="book-date" className="block text-sm font-semibold text-pine mb-1.5">
+                <label htmlFor="book-date" className="block text-sm font-medium text-ink mb-1.5">
                   {language === 'zh-HK' ? '期望預約日期' : 'Preferred Date'}
                 </label>
                 <input
@@ -176,18 +176,18 @@ export const BookingPage: React.FC = () => {
                   type="date"
                   value={preferredDate}
                   onChange={(e) => setPreferredDate(e.target.value)}
-                  className="w-full rounded-xl border border-rice-border bg-rice/60 px-4 py-2.5 text-sm focus:border-pine focus:outline-none"
+                  className="w-full border border-rice-border bg-rice px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
                 />
               </div>
               <div>
-                <label htmlFor="book-slot" className="block text-sm font-semibold text-pine mb-1.5">
+                <label htmlFor="book-slot" className="block text-sm font-medium text-ink mb-1.5">
                   {language === 'zh-HK' ? '期望時段' : 'Preferred Session'}
                 </label>
                 <select
                   id="book-slot"
                   value={sessionSlot}
                   onChange={(e) => setSessionSlot(e.target.value)}
-                  className="w-full rounded-xl border border-rice-border bg-rice/60 px-3.5 py-2.5 text-sm focus:border-pine focus:outline-none"
+                  className="w-full border border-rice-border bg-rice px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
                 >
                   <option value="morning">
                     {language === 'zh-HK' ? '早診 (09:30 – 13:30)' : 'Morning (09:30 – 13:30)'}
@@ -202,7 +202,7 @@ export const BookingPage: React.FC = () => {
             </div>
 
             <div>
-              <label htmlFor="book-notes" className="block text-sm font-semibold text-pine mb-1.5">
+              <label htmlFor="book-notes" className="block text-sm font-medium text-ink mb-1.5">
                 {language === 'zh-HK' ? '主要症狀或備註（選填）' : 'Symptoms or Notes (Optional)'}
               </label>
               <textarea
@@ -215,76 +215,71 @@ export const BookingPage: React.FC = () => {
                     ? '簡述痛處位置、不適持續時間、是否想查詢針灸或中藥調理⋯⋯'
                     : 'Briefly describe your symptoms, duration, or preferred treatment...'
                 }
-                className="w-full rounded-xl border border-rice-border bg-rice/60 px-4 py-2.5 text-sm focus:border-pine focus:outline-none"
+                className="w-full border border-rice-border bg-rice px-4 py-3 text-sm text-ink focus:border-ink focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-goji hover:bg-goji-dark text-white text-base font-semibold shadow-paper transition-colors"
+              className="w-full inline-flex items-center justify-center px-6 py-4 bg-ink hover:bg-amberwarm text-rice text-sm sm:text-base tracking-wider transition-colors min-h-[48px]"
             >
-              <MessageCircle className="w-5 h-5" />
-              <span>{t.common.whatsappBook}</span>
+              {t.common.whatsappBook}
             </button>
           </form>
 
-          {/* Clinic Contact + Map */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white/95 border border-rice-border rounded-3xl p-6 sm:p-7 shadow-paper space-y-4">
-              <h2 className="font-serif text-xl font-bold text-pine">
+          {/* Clinic Info + Map */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="bg-rice-secondary border border-rice-border p-6 sm:p-8 space-y-5">
+              <h2 className="font-serif text-xl font-medium text-ink">
                 {language === 'zh-HK' ? '診所資料與交通' : 'Clinic Details & Directions'}
               </h2>
 
-              <ul className="space-y-3.5 text-sm text-ink-muted">
-                <li className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-goji shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-pine">{pick(CLINIC_INFO.address)}</p>
-                    <p className="text-xs text-ink-caption mt-0.5">{pick(CLINIC_INFO.mtrHint)}</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-goji shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-pine">{CLINIC_INFO.phoneDisplay}</p>
-                    <p className="text-xs text-ink-caption">
-                      {language === 'zh-HK' ? '電話及 WhatsApp 專線' : 'Clinic Tel & WhatsApp'}
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-goji shrink-0 mt-0.5" />
-                  <a href={`mailto:${CLINIC_INFO.email}`} className="text-pine hover:underline">
-                    {CLINIC_INFO.email}
-                  </a>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-goji shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-pine">{pick(CLINIC_INFO.hours.days)}</p>
-                    <p className="text-xs text-ink-muted mt-0.5">
-                      {pick(CLINIC_INFO.hours.summary)}
-                    </p>
-                  </div>
-                </li>
-              </ul>
+              <dl className="divide-y divide-rice-border border-t border-rice-border text-sm">
+                <div className="py-3.5 space-y-0.5">
+                  <dt className="text-xs text-ink-caption">
+                    {language === 'zh-HK' ? '地址' : 'Address'}
+                  </dt>
+                  <dd className="text-ink font-medium">{pick(CLINIC_INFO.address)}</dd>
+                  <dd className="text-xs text-ink-muted">{pick(CLINIC_INFO.mtrHint)}</dd>
+                </div>
+                <div className="py-3.5 space-y-0.5">
+                  <dt className="text-xs text-ink-caption">WhatsApp / Tel</dt>
+                  <dd className="text-ink font-medium">{CLINIC_INFO.phoneDisplay}</dd>
+                </div>
+                <div className="py-3.5 space-y-0.5">
+                  <dt className="text-xs text-ink-caption">Email</dt>
+                  <dd>
+                    <a
+                      href={`mailto:${CLINIC_INFO.email}`}
+                      className="text-ink hover:text-amberwarm transition-colors"
+                    >
+                      {CLINIC_INFO.email}
+                    </a>
+                  </dd>
+                </div>
+                <div className="py-3.5 space-y-0.5">
+                  <dt className="text-xs text-ink-caption">
+                    {language === 'zh-HK' ? '應診時間' : 'Opening Hours'}
+                  </dt>
+                  <dd className="text-ink">{pick(CLINIC_INFO.hours.days)}</dd>
+                  <dd className="text-xs text-ink-muted">{pick(CLINIC_INFO.hours.summary)}</dd>
+                </div>
+              </dl>
 
-              <div className="pt-2">
-                <a
-                  href={CLINIC_INFO.googleMapsShortUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-goji hover:underline"
-                >
-                  <span>
-                    {language === 'zh-HK' ? '於 Google Maps 開啟導航' : 'Open in Google Maps'}
-                  </span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              </div>
+              <a
+                href={CLINIC_INFO.googleMapsShortUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm text-ink hover:text-amberwarm border-b border-rice-border hover:border-amberwarm pb-0.5 transition-colors"
+              >
+                <span>
+                  {language === 'zh-HK' ? '於 Google Maps 開啟導航' : 'Open in Google Maps'}
+                </span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
 
-            <div className="bg-white border border-rice-border rounded-3xl overflow-hidden shadow-paper">
+            <div className="border border-rice-border overflow-hidden bg-rice-secondary">
               <iframe
                 title="Great TCM Clinic Sheung Wan Location Map"
                 src={CLINIC_INFO.googleMapsEmbedUrl}

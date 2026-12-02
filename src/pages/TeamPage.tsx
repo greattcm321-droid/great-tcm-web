@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, BookOpen, CheckCircle2, FileText, MessageCircle } from 'lucide-react';
 import { DOCTORS } from '../data/doctors';
 import { CLINICAL_CASES } from '../data/cases';
 import { useLanguage } from '../context/LanguageContext';
@@ -10,6 +9,10 @@ import { SectionHeader } from '../components/ui/SectionHeader';
 
 export const TeamPage: React.FC = () => {
   const { language, t, pick } = useLanguage();
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
+    lau: true,
+    wong: false,
+  });
 
   useSEO({
     title:
@@ -22,49 +25,143 @@ export const TeamPage: React.FC = () => {
         : 'Meet our HKU-trained Registered Chinese Medicine Practitioners at Great TCM Clinic in Sheung Wan.',
   });
 
+  const toggleExpand = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
-    <div className="py-12 sm:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="py-14 sm:py-24">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12 sm:space-y-16">
         <SectionHeader
-          eyebrow={language === 'zh-HK' ? '香港中醫藥管理委員會註冊全科醫師' : 'REGISTERED PRACTITIONERS'}
+          eyebrow={language === 'zh-HK' ? '香港註冊全科醫師' : 'REGISTERED PRACTITIONERS'}
           title={t.home.teamTitle}
           subtitle={
             language === 'zh-HK'
-              ? '每位醫師均擁有香港大學中醫學專業訓練及豐富臨床經驗，堅持細心問診與個人化精準施治。'
-              : 'Our HKU-trained Registered CMPs provide unhurried, individualized consultations rooted in clinical precision.'
+              ? '每位醫師均具備香港大學中醫學訓練背景，堅持沉著細心的望聞問切，點選展開各醫師詳細履歷與主治方向。'
+              : 'HKU-trained Registered CMPs committed to unhurried, individualized consultations. Expand each row for credentials and clinical focus.'
           }
         />
 
-        <div className="space-y-8">
+        {/* Minimal Hairline Accordion List */}
+        <div className="divide-y divide-rice-border border-y border-rice-border">
           {DOCTORS.map((doc) => {
+            const isOpen = Boolean(expandedIds[doc.id]);
             const docCases = CLINICAL_CASES.filter((c) => c.doctorId === doc.id);
 
             return (
-              <section
-                key={doc.id}
-                id={`doctor-${doc.id}`}
-                className="bg-white/95 border border-rice-border rounded-3xl p-6 sm:p-8 lg:p-10 shadow-paper neo-corner-frame"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  {/* Left Badge / Profile Card */}
-                  <div className="lg:col-span-4 space-y-4">
-                    <div className="bg-rice-secondary/85 border border-rice-border rounded-2xl p-6 text-center space-y-3">
-                      <div
-                        className={`w-24 h-24 mx-auto rounded-full flex items-center justify-center font-serif text-3xl font-bold text-white shadow-sm ${
-                          doc.accentColor === 'pine' ? 'bg-pine' : 'bg-goji'
-                        }`}
-                      >
-                        {doc.id === 'lau' ? '劉' : '黃'}
-                      </div>
-                      <div>
-                        <span className="inline-block px-3 py-0.5 rounded-full bg-bronze-tint text-pine text-xs font-semibold border border-bronze/30">
-                          {pick(doc.title)}
-                        </span>
-                        <h2 className="font-serif text-2xl font-bold text-pine mt-2">
+              <section key={doc.id} id={`doctor-${doc.id}`} className="py-8 sm:py-10">
+                {/* Collapsed Summary Header */}
+                <button
+                  type="button"
+                  onClick={() => toggleExpand(doc.id)}
+                  aria-expanded={isOpen}
+                  className="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-5 group"
+                >
+                  <div className="flex items-start sm:items-center gap-5">
+                    {/* Reserved portrait / Chinese surname seal container (ready for future real portrait <img>) */}
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 border border-ochre text-ochre flex items-center justify-center font-serif text-2xl font-medium bg-rice">
+                      {doc.id === 'lau' ? '劉' : '黃'}
+                    </div>
+
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <h2 className="font-serif text-xl sm:text-2xl font-medium text-ink group-hover:text-amberwarm transition-colors">
                           {pick(doc.name)}
                         </h2>
-                        <p className="text-xs text-ink-caption mt-1">{pick(doc.registration)}</p>
+                        <span className="text-xs text-amberwarm tracking-wide">
+                          {pick(doc.title)}
+                        </span>
                       </div>
+                      <p className="text-xs text-ink-caption">{pick(doc.registration)}</p>
+                      <p className="text-sm text-ink-muted pt-1">
+                        {doc.specialties
+                          .slice(0, 3)
+                          .map((sp) => pick(sp))
+                          .join(' · ')}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="inline-flex items-center gap-2 text-xs sm:text-sm tracking-wider text-ink-muted group-hover:text-ink shrink-0 min-h-[44px] self-start sm:self-center">
+                    <span>
+                      {isOpen
+                        ? language === 'zh-HK'
+                          ? '收合'
+                          : 'Collapse'
+                        : language === 'zh-HK'
+                          ? '展開詳情'
+                          : 'Expand'}
+                    </span>
+                    <span className="text-base text-amberwarm font-light">
+                      {isOpen ? '−' : '+'}
+                    </span>
+                  </span>
+                </button>
+
+                {/* Smoothly Expanding Details */}
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100 mt-8' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="pl-0 sm:pl-[84px] space-y-7 pt-2">
+                      <blockquote className="border-l-2 border-amberwarm pl-5 py-1 font-serif text-base sm:text-lg text-ink leading-[1.8]">
+                        {pick(doc.philosophy)}
+                      </blockquote>
+
+                      <p className="text-sm sm:text-base text-ink-muted leading-[1.85]">
+                        {pick(doc.bio)}
+                      </p>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-2 border-t border-rice-border">
+                        <div className="space-y-3">
+                          <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-ink-caption">
+                            {language === 'zh-HK' ? '學歷及專業資格' : 'Education & Credentials'}
+                          </h3>
+                          <ul className="space-y-2 text-sm text-ink">
+                            {doc.education.map((edu, i) => (
+                              <li key={i} className="flex items-start gap-2.5">
+                                <span className="w-1 h-1 rounded-full bg-amberwarm shrink-0 mt-2.5" />
+                                <span>{pick(edu)}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-ink-caption">
+                            {language === 'zh-HK' ? '重點診療領域' : 'Clinical Focus'}
+                          </h3>
+                          <ul className="space-y-2 text-sm text-ink">
+                            {doc.specialties.map((sp, i) => (
+                              <li key={i} className="flex items-start gap-2.5">
+                                <span className="w-1 h-1 rounded-full bg-amberwarm shrink-0 mt-2.5" />
+                                <span>{pick(sp)}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+
+                      {docCases.length > 0 && (
+                        <div className="pt-4 border-t border-rice-border space-y-2.5">
+                          <p className="text-xs font-medium uppercase tracking-[0.18em] text-ink-caption">
+                            {language === 'zh-HK' ? '主理臨床病案' : 'Documented Clinical Cases'}
+                          </p>
+                          <div className="flex flex-wrap gap-x-6 gap-y-2">
+                            {docCases.map((c) => (
+                              <Link
+                                key={c.id}
+                                to={`/cases/${c.slug}`}
+                                className="text-sm text-ink hover:text-amberwarm border-b border-rice-border hover:border-amberwarm pb-0.5 transition-colors"
+                              >
+                                {pick(c.title)} →
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      )}
 
                       <div className="pt-2">
                         <a
@@ -74,82 +171,14 @@ export const TeamPage: React.FC = () => {
                           })}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-goji hover:bg-goji-dark text-white text-sm font-medium transition-colors shadow-sm"
+                          className="inline-flex items-center justify-center px-6 py-3.5 bg-ink hover:bg-amberwarm text-rice text-sm tracking-wider transition-colors min-h-[44px]"
                         >
-                          <MessageCircle className="w-4 h-4" />
-                          <span>
-                            {language === 'zh-HK'
-                              ? `WhatsApp 預約${doc.id === 'lau' ? '劉' : '黃'}醫師`
-                              : `Book ${doc.id === 'lau' ? 'Dr. Lau' : 'Dr. Wong'}`}
-                          </span>
+                          {language === 'zh-HK'
+                            ? `WhatsApp 預約${doc.id === 'lau' ? '劉' : '黃'}醫師`
+                            : `Book ${doc.id === 'lau' ? 'Dr. Lau' : 'Dr. Wong'} via WhatsApp`}
                         </a>
                       </div>
                     </div>
-                  </div>
-
-                  {/* Right Detailed Credentials */}
-                  <div className="lg:col-span-8 space-y-6">
-                    <blockquote className="bg-pine-tint/70 border-l-4 border-pine px-5 py-4 rounded-r-xl font-serif text-sm sm:text-base text-pine leading-relaxed">
-                      {pick(doc.philosophy)}
-                    </blockquote>
-
-                    <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-                      {pick(doc.bio)}
-                    </p>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      <div>
-                        <h3 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-goji mb-3">
-                          <BookOpen className="w-4 h-4" />
-                          <span>{language === 'zh-HK' ? '學歷及專業資格' : 'Education & Credentials'}</span>
-                        </h3>
-                        <ul className="space-y-2 text-sm text-ink">
-                          {doc.education.map((edu, i) => (
-                            <li key={i} className="flex items-start gap-2">
-                              <Award className="w-4 h-4 text-bronze shrink-0 mt-0.5" />
-                              <span>{pick(edu)}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div>
-                        <h3 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-goji mb-3">
-                          <CheckCircle2 className="w-4 h-4" />
-                          <span>{language === 'zh-HK' ? '重點診療領域' : 'Clinical Focus'}</span>
-                        </h3>
-                        <ul className="space-y-2 text-sm text-ink">
-                          {doc.specialties.map((sp, i) => (
-                            <li key={i} className="flex items-start gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-pine shrink-0 mt-2" />
-                              <span>{pick(sp)}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    {docCases.length > 0 && (
-                      <div className="pt-4 border-t border-rice-border">
-                        <p className="text-xs font-semibold text-ink-caption mb-2.5 inline-flex items-center gap-1.5">
-                          <FileText className="w-3.5 h-3.5 text-bronze" />
-                          <span>
-                            {language === 'zh-HK' ? '主理臨床病案紀錄' : 'Documented Clinical Cases'}
-                          </span>
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {docCases.map((c) => (
-                            <Link
-                              key={c.id}
-                              to={`/cases/${c.slug}`}
-                              className="px-3 py-1.5 rounded-lg bg-rice hover:bg-pine-tint border border-rice-border text-xs font-medium text-pine transition-colors"
-                            >
-                              {pick(c.title)} →
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    )}
                   </div>
                 </div>
               </section>

@@ -18,7 +18,7 @@ export interface Doctor {
   specialtyIds: string[];
   philosophy: LocalizedText;
   bio: LocalizedText;
-  accentColor: 'pine' | 'goji';
+  accentColor: 'ink' | 'ochre';
 }
 
 export interface Specialty {
