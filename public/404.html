@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <title>杞子中醫診所 Great TCM</title>
+    <script>
+      // Single Page Apps for GitHub Pages / static hosts
+      // Automatically preserves root custom domains (0 segments) and project subpaths (1 segment).
+      (function () {
+        var l = window.location;
+        var knownRoutes = [
+          'about',
+          'services',
+          'cases',
+          'team',
+          'reviews',
+          'feedback',
+          'quiz',
+          'shop',
+          'booking',
+        ];
+        var segments = l.pathname.split('/').filter(Boolean);
+        var pathSegmentsToKeep =
+          l.hostname.endsWith('.github.io') &&
+          segments.length > 0 &&
+          knownRoutes.indexOf(segments[0]) === -1
+            ? 1
+            : 0;
+
+        l.replace(
+          l.protocol +
+            '//' +
+            l.hostname +
+            (l.port ? ':' + l.port : '') +
+            l.pathname
+              .split('/')
+              .slice(0, 1 + pathSegmentsToKeep)
+              .join('/') +
+            '/?/' +
+            l.pathname
+              .slice(1)
+              .split('/')
+              .slice(pathSegmentsToKeep)
+              .join('/')
+              .replace(/&/g, '~and~') +
+            (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+            l.hash
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

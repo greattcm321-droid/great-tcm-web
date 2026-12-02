@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" fill="none">
+  <rect width="600" height="440" rx="24" fill="#F2EFE7" />
+  <circle cx="480" cy="96" r="56" fill="#F7F0E6" />
+  <circle cx="480" cy="96" r="38" stroke="#C28E5C" stroke-width="1.5" stroke-dasharray="4 4" />
+  <path d="M90 360H510" stroke="#C28E5C" stroke-width="1.5" />
+  <path
+    d="M170 360V210C170 138 228 80 300 80C372 80 430 138 430 210V360"
+    fill="#F9F7F2"
+    stroke="#2C4C3B"
+    stroke-width="2"
+  />
+  <path
+    d="M196 360V216C196 158 242 112 300 112C358 112 404 158 404 216V360"
+    stroke="#C28E5C"
+    stroke-width="1"
+  />
+  <path
+    d="M300 165C280 205 272 250 282 292M300 165C320 205 328 250 318 292"
+    stroke="#2C4C3B"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+  <ellipse cx="268" cy="212" rx="14" ry="8" transform="rotate(-24 268 212)" fill="#2C4C3B" opacity="0.85" />
+  <ellipse cx="332" cy="226" rx="14" ry="8" transform="rotate(24 332 226)" fill="#2C4C3B" opacity="0.85" />
+  <ellipse cx="265" cy="254" rx="12" ry="7" transform="rotate(-18 265 254)" fill="#A84432" />
+  <ellipse cx="335" cy="264" rx="12" ry="7" transform="rotate(18 335 264)" fill="#A84432" />
+  <ellipse cx="300" cy="192" rx="10" ry="14" fill="#A84432" />
+  <rect x="242" y="316" width="116" height="24" rx="12" fill="#EBF1ED" />
+  <text x="300" y="332" text-anchor="middle" fill="#2C4C3B" font-size="11" font-family="serif">
+    上環新街一號・杞子中醫
+  </text>
+</svg>

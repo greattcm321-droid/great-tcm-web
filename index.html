@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>杞子中醫診所 Great TCM｜上環註冊中醫・針灸・內科・骨傷痛症・婦科調理</title>
+    <meta
+      name="description"
+      content="杞子中醫診所 Great TCM 位於香港上環新街 1 號地下。傳承古法，調和身心，一人一方精準辨證。提供針灸痛症、濕疹皮膚、婦科備孕、腸胃睡眠及兒少調理。"
+    />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Restore SPA path redirected by public/404.html (GitHub Pages fallback)
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      })(window.location);
+    </script>
+  </head>
+  <body class="bg-rice text-ink antialiased selection:bg-pine/15 selection:text-pine">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
