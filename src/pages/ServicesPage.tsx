@@ -70,7 +70,7 @@ export const ServicesPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 space-y-2.5">
             <div className="group aspect-[16/9] w-full overflow-hidden bg-clay">
               <img
                 src={`${import.meta.env.BASE_URL}images/clinic-treatment-room.jpg`}
@@ -84,6 +84,11 @@ export const ServicesPage: React.FC = () => {
                 className="w-full h-full object-cover wabi-photo transition-transform duration-[2000ms] ease-out group-hover:scale-[1.03]"
               />
             </div>
+            <p className="text-xs text-sumi-caption tracking-[0.14em]">
+              {language === 'zh-HK'
+                ? '上環診室 ─ 溫灸神燈與靜謐療癒空間'
+                : 'Sheung Wan Treatment Suite — Warm Moxibustion & Restorative Space'}
+            </p>
           </div>
         </header>
 
@@ -119,8 +124,8 @@ export const ServicesPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Focused Two-Column Editorial View for Active Specialty */}
-        <Reveal key={activeSpecialty.id}>
+        {/* Focused Two-Column Editorial View for Active Specialty (Fast Reveal on Tab Change) */}
+        <Reveal key={activeSpecialty.id} speed="fast">
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pb-12 border-b border-hairline">
             {/* Left Column: Intro & Symptoms */}
             <div className="lg:col-span-7 space-y-8">
@@ -147,7 +152,7 @@ export const ServicesPage: React.FC = () => {
                       key={i}
                       className="py-3 sm:border-b border-hairline text-sm text-sumi flex items-center gap-2.5"
                     >
-                      <span className="w-1 h-1 rounded-full bg-persimmon shrink-0" />
+                      <span className="text-xs text-persimmon shrink-0">◎</span>
                       <span>{pick(sym)}</span>
                     </li>
                   ))}
@@ -155,39 +160,42 @@ export const ServicesPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Column: Modalities, Doctors, Cases & Booking CTA */}
+            {/* Right Column: kiyasuya-style Hairline Spec Sheet */}
             <div className="lg:col-span-5 bg-clay p-6 sm:p-8 space-y-7 border border-hairline">
-              <div className="space-y-3">
-                <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-sumi-caption">
-                  {language === 'zh-HK' ? '核心治療方式' : 'Treatment Modalities'}
-                </h3>
-                <ul className="divide-y divide-hairline border-t border-hairline">
-                  {activeSpecialty.modalities.map((mod, i) => (
-                    <li key={i} className="py-3 text-sm text-sumi">
-                      {pick(mod)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="space-y-2.5 pt-2 border-t border-hairline">
-                <p className="text-xs uppercase tracking-[0.18em] text-sumi-caption">
-                  {t.common.attendingDoctor}
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  {assignedDoctors.map((doc) => (
-                    <Link
-                      key={doc.id}
-                      to="/team"
-                      className="text-sm text-sumi hover:text-persimmon border-b border-hairline hover:border-persimmon pb-0.5 transition-colors"
-                    >
-                      {pick(doc.name)}
-                    </Link>
-                  ))}
+              <dl className="divide-y divide-hairline border-y border-hairline text-sm">
+                <div className="py-4 space-y-2.5">
+                  <dt className="text-xs uppercase tracking-[0.18em] text-sumi-stone">
+                    {language === 'zh-HK' ? '核心治療方式' : 'Treatment Modalities'}
+                  </dt>
+                  <dd className="space-y-1.5">
+                    {activeSpecialty.modalities.map((mod, i) => (
+                      <p key={i} className="text-sumi leading-[1.8]">
+                        <span className="text-persimmon mr-2">◎</span>
+                        {pick(mod)}
+                      </p>
+                    ))}
+                  </dd>
                 </div>
-              </div>
 
-              <div className="pt-2 space-y-3">
+                <div className="py-4 space-y-2">
+                  <dt className="text-xs uppercase tracking-[0.18em] text-sumi-stone">
+                    {t.common.attendingDoctor}
+                  </dt>
+                  <dd className="flex flex-wrap gap-x-5 gap-y-2">
+                    {assignedDoctors.map((doc) => (
+                      <Link
+                        key={doc.id}
+                        to="/team"
+                        className="text-sm text-sumi hover:text-persimmon border-b border-hairline hover:border-persimmon pb-0.5 transition-colors"
+                      >
+                        {pick(doc.name)}
+                      </Link>
+                    ))}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="space-y-3">
                 <a
                   href={buildBookingWhatsAppUrl({
                     language,

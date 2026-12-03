@@ -197,7 +197,7 @@ export const CasesPage: React.FC = () => {
                   <div>
                     <Link
                       to={`/cases/${entry.slug}`}
-                      className="block aspect-[16/10] w-full overflow-hidden border border-hairline bg-clay mb-5"
+                      className="block aspect-[16/10] w-full overflow-hidden border border-hairline bg-clay mb-5 rounded-none"
                     >
                       {entry.coverImage ? (
                         <img
@@ -208,21 +208,26 @@ export const CasesPage: React.FC = () => {
                           className="w-full h-full object-cover wabi-photo transition-transform duration-[2000ms] ease-out group-hover:scale-[1.03]"
                         />
                       ) : (
-                        <div className="w-full h-full p-5 sm:p-6 flex flex-col justify-between bg-clay group-hover:bg-persimmon-tint/55 transition-colors">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-serif font-medium tracking-[0.2em] text-persimmon">
-                              {specialtyIndex >= 0
-                                ? formatSpecialtyNumeral(specialtyIndex, language)
-                                : '壹'}
-                            </span>
-                            <span className="text-[11px] tracking-wider text-sumi-caption">
-                              {typeLabel}
-                            </span>
-                          </div>
-                          <p className="font-serif text-base sm:text-lg font-medium text-sumi leading-snug line-clamp-2">
-                            {pick(entry.title)}
-                          </p>
-                          <div className="w-8 h-px bg-timber/50" />
+                        <div className="relative w-full h-full p-6 flex items-center justify-center bg-clay group-hover:bg-persimmon-tint/45 transition-colors">
+                          {/* Inset fine print border */}
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-3 border border-timber/20"
+                          />
+                          {/* Top-Right Specialty Kanji Numeral */}
+                          <span className="absolute top-5 right-6 font-serif text-xs font-medium tracking-[0.2em] text-persimmon">
+                            {specialtyIndex >= 0
+                              ? formatSpecialtyNumeral(specialtyIndex, language)
+                              : '壹'}
+                          </span>
+                          {/* Center: Specialty Name Only (zero duplicate long title) */}
+                          <span className="font-serif text-lg sm:text-xl font-medium tracking-[0.28em] text-sumi text-center px-4">
+                            {specialty ? pick(specialty.shortTitle) : t.cases.pageTitle}
+                          </span>
+                          {/* Bottom-Left Journal Sub-Label */}
+                          <span className="absolute bottom-5 left-6 text-[11px] tracking-[0.14em] text-sumi-stone">
+                            {t.cases.pageTitle} ─ {typeLabel}
+                          </span>
                         </div>
                       )}
                     </Link>

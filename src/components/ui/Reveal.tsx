@@ -4,21 +4,28 @@ interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
+  /** 'slow' = 1300ms mountain-mist reveal (Home); 'fast' = 400ms immediate subtle fade */
+  speed?: 'slow' | 'fast';
+  /** Bypass animation completely for immediate first-paint inner page sections */
+  instant?: boolean;
 }
 
-/**
- * Mountain-mist slow reveal: 28px upward drift + opacity fade over 1300ms.
- * Respects prefers-reduced-motion for accessibility.
- */
 export const Reveal: React.FC<RevealProps> = ({
   children,
   className = '',
   delayMs = 0,
+  speed = 'slow',
+  instant = false,
 }) => {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(instant || speed === 'fast');
 
   useEffect(() => {
+    if (instant || speed === 'fast') {
+      setVisible(true);
+      return;
+    }
+
     const el = ref.current;
     if (!el) return;
 
@@ -42,7 +49,22 @@ export const Reveal: React.FC<RevealProps> = ({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [instant, speed]);
+
+  if (instant) {
+    return <div className={className}>{children}</div>;
+  }
+
+  if (speed === 'fast') {
+    return (
+      <div
+        style={delayMs ? { animationDelay: `${delayMs}ms` } : undefined}
+        className={`animate-fade-fast ${className}`}
+      >
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div

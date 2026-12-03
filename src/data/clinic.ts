@@ -13,8 +13,8 @@ export const CLINIC_INFO = {
     en: 'G/F, 1 New Street, Sheung Wan, Hong Kong',
   },
   mtrHint: {
-    zh: '港鐵上環站 A2 出口步行約 6 分鐘（近荷李活道／普仁街交界）',
-    en: 'Approx. 6 min walk from Sheung Wan MTR Exit A2 (near Hollywood Rd / Po Yan St)',
+    zh: '港鐵西營盤站 A1 出口步行 5 分鐘（近普仁街、東華醫院方向）',
+    en: '5-min walk from Sai Ying Pun MTR Station Exit A1',
   },
   hours: {
     days: {

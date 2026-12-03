@@ -68,6 +68,22 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* kiyasuya-style Quiet Hospitality Notes */}
+        <div className="space-y-1.5 text-xs tracking-[0.06em] text-[#B4AA9B] leading-[1.85] -mt-8 sm:-mt-10 pb-2">
+          <p>
+            ●{' '}
+            {language === 'zh-HK'
+              ? '如欲查詢當日門診或急症痛症預約，歡迎直接透過 WhatsApp 聯絡診所姑娘。'
+              : 'For same-day consultations or acute pain inquiries, feel free to message our clinic reception via WhatsApp.'}
+          </p>
+          <p>
+            ●{' '}
+            {language === 'zh-HK'
+              ? '初診建議提前 5–10 分鐘到診，如有近期化驗或影像報告歡迎一併攜帶參考。'
+              : 'First-time visitors are kindly advised to arrive 5–10 minutes early and bring any recent lab or imaging reports.'}
+          </p>
+        </div>
+
         {/* Lower Brand, Links & Clinic Address */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[rgba(234,228,218,0.18)]">
           {/* Brand Column */}

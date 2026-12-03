@@ -76,13 +76,13 @@ export const AboutPage: React.FC = () => {
               {language === 'zh-HK' ? '關於我們・上環新街一號' : 'ABOUT GREAT TCM'}
             </p>
 
-            <div className="flex flex-col md:flex-row gap-8 items-start">
-              <h1 className="tategaki font-serif text-3xl sm:text-4xl font-medium text-sumi tracking-[0.22em] leading-[1.6] shrink-0">
+            <div className="flex flex-col md:flex-row gap-8 md:gap-10 items-start">
+              <h1 className="tategaki font-serif text-3xl sm:text-4xl font-medium text-sumi tracking-[0.22em] leading-[1.9] shrink-0">
                 {language === 'zh-HK' ? (
                   <>
-                    城市一隅
+                    上環一隅
                     <br />
-                    靜候歸心
+                    靜候疲憊歸心
                   </>
                 ) : (
                   'Classical TCM Rooted in Calm Modern Care'
@@ -138,8 +138,8 @@ export const AboutPage: React.FC = () => {
           </div>
         </section>
 
-        {/* 4-Step Flow */}
-        <Reveal>
+        {/* 4-Step Flow (Fast Inner-Page Reveal) */}
+        <Reveal speed="fast">
           <section>
             <SectionHeader
               eyebrow={language === 'zh-HK' ? '應診流程' : 'CONSULTATION FLOW'}
@@ -167,7 +167,7 @@ export const AboutPage: React.FC = () => {
         </Reveal>
 
         {/* Safety & Standards */}
-        <Reveal>
+        <Reveal speed="fast">
           <section className="bg-clay border border-hairline p-8 sm:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7 space-y-6">

@@ -21,7 +21,7 @@ export const TeamPage: React.FC = () => {
         : 'Practitioners｜Dr. Lau Ngai Chung & Dr. Wong Lik Hang – Great TCM',
     description:
       language === 'zh-HK'
-        ? '認識杞子中醫診所香港註冊中醫師團隊：創辦人劉毅聰醫師（註冊編號 009906）及駐診醫師黃歷恒醫師，均畢業於香港大學中醫學院。'
+        ? '認識杞子中醫診所香港註冊中醫師團隊：創辦人及主診註冊中醫師劉毅聰醫師與黃歷恒醫師，均畢業於香港大學中醫學院。'
         : 'Meet our HKU-trained Registered Chinese Medicine Practitioners at Great TCM Clinic in Sheung Wan.',
     canonicalPath: '/team',
   });
@@ -73,7 +73,6 @@ export const TeamPage: React.FC = () => {
                           {pick(doc.title)}
                         </span>
                       </div>
-                      <p className="text-xs text-sumi-caption">{pick(doc.registration)}</p>
                       <p className="text-sm text-sumi-stone pt-1">
                         {doc.specialties
                           .slice(0, 3)
@@ -146,18 +145,21 @@ export const TeamPage: React.FC = () => {
                       </div>
 
                       {docCases.length > 0 && (
-                        <div className="pt-4 border-t border-hairline space-y-2.5">
+                        <div className="pt-4 border-t border-hairline space-y-3">
                           <p className="text-xs font-medium uppercase tracking-[0.18em] text-sumi-caption">
                             {language === 'zh-HK' ? '主理醫道手記' : 'Authored Journal Entries'}
                           </p>
-                          <div className="flex flex-wrap gap-x-6 gap-y-2">
+                          <div className="divide-y divide-hairline border-y border-hairline">
                             {docCases.map((c) => (
                               <Link
                                 key={c.id}
                                 to={`/cases/${c.slug}`}
-                                className="text-sm text-sumi hover:text-persimmon border-b border-hairline hover:border-persimmon pb-0.5 transition-colors"
+                                className="group/item py-3 flex items-center justify-between gap-4 text-sm text-sumi hover:text-persimmon transition-colors"
                               >
-                                {pick(c.title)} →
+                                <span className="leading-snug">{pick(c.title)}</span>
+                                <span className="text-persimmon shrink-0 group-hover/item:translate-x-1 transition-transform">
+                                  →
+                                </span>
                               </Link>
                             ))}
                           </div>

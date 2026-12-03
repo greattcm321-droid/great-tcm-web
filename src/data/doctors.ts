@@ -9,13 +9,12 @@ export const DOCTORS: Doctor[] = [
     },
     title: {
       zh: '創辦人及主診註冊中醫師',
-      en: 'Founder & Lead Registered Chinese Medicine Practitioner',
+      en: 'Co-Founder & Chief Registered Chinese Medicine Practitioner',
     },
     registration: {
-      zh: '香港中醫藥管理委員會註冊中醫師（全科）｜註冊編號：009906',
-      en: 'Registered CMP (General Practice), CMCHK | Reg. No.: 009906',
+      zh: '香港中醫藥管理委員會註冊中醫師（全科）',
+      en: 'Registered CMP (General Practice), CMCHK',
     },
-    regNumber: '009906',
     education: [
       {
         zh: '香港大學中醫學學士 (BChinMed HKU)',
@@ -60,8 +59,8 @@ export const DOCTORS: Doctor[] = [
       en: 'Dr. Wong Lik Hang, Registered CMP',
     },
     title: {
-      zh: '駐診註冊中醫師',
-      en: 'Resident Registered Chinese Medicine Practitioner',
+      zh: '創辦人及主診註冊中醫師',
+      en: 'Co-Founder & Chief Registered Chinese Medicine Practitioner',
     },
     registration: {
       zh: '香港中醫藥管理委員會註冊中醫師（全科）',

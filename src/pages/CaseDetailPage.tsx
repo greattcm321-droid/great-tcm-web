@@ -228,7 +228,6 @@ export const CaseDetailPage: React.FC = () => {
               <div className="space-y-2">
                 <p className="section-label">{t.common.attendingDoctor}</p>
                 <h3 className="font-serif text-xl font-medium text-sumi">{pick(doctor.name)}</h3>
-                <p className="text-xs text-sumi-caption">{pick(doctor.registration)}</p>
                 <p className="text-sm text-sumi-stone italic pt-1">{pick(doctor.philosophy)}</p>
               </div>
 
