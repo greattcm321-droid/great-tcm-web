@@ -24,6 +24,7 @@ export const App: React.FC = () => {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/cases" element={<CasesPage />} />
+            <Route path="/cases/category/:categorySlug" element={<CasesPage />} />
             <Route path="/cases/:slug" element={<CaseDetailPage />} />
             <Route path="/team" element={<TeamPage />} />
             <Route path="/doctors" element={<TeamPage />} />

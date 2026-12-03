@@ -46,7 +46,7 @@ export const TeamPage: React.FC = () => {
         <div className="divide-y divide-rice-border border-y border-rice-border">
           {DOCTORS.map((doc) => {
             const isOpen = Boolean(expandedIds[doc.id]);
-            const docCases = CLINICAL_CASES.filter((c) => c.doctorId === doc.id);
+            const docCases = CLINICAL_CASES.filter((c) => c.doctorId === doc.id).slice(0, 4);
 
             return (
               <section key={doc.id} id={`doctor-${doc.id}`} className="py-8 sm:py-10">

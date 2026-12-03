@@ -199,7 +199,7 @@ export const ServicesPage: React.FC = () => {
                   {t.common.whatsappBook}
                 </a>
                 <Link
-                  to={`/cases?specialty=${activeSpecialty.id}`}
+                  to={`/cases/category/${activeSpecialty.slug}`}
                   className="w-full inline-flex items-center justify-center px-6 py-3 border border-rice-border hover:border-ink text-ink-muted hover:text-ink text-sm transition-colors min-h-[44px]"
                 >
                   {t.common.relatedCases} →

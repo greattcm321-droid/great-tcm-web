@@ -38,22 +38,49 @@ export interface Specialty {
     | 'Utensils'
     | 'MoonStar'
     | 'Sprout'
-    | 'ShieldPlus';
+    | 'ShieldPlus'
+    | 'Gauge'
+    | 'HeartPulse';
 }
 
-export interface ClinicalCase {
+export type KnowledgeEntryType = 'case' | 'article';
+
+export interface ArticleSection {
+  heading: LocalizedText;
+  body: LocalizedText;
+}
+
+export interface KnowledgeEntry {
   id: string;
   slug: string;
-  specialtyId: string;
-  doctorId: DoctorId;
+  type: KnowledgeEntryType;
+  categorySlug: string;
   title: LocalizedText;
-  subtitle: LocalizedText;
-  durationTag: LocalizedText;
-  patientProfile: LocalizedText;
-  tcmDiagnosis: LocalizedText;
-  treatmentPlan: LocalizedText;
-  outcomeAndNote: LocalizedText;
+  excerpt: LocalizedText;
+  seoTitle: LocalizedText;
+  seoDescription: LocalizedText;
+  keywords: string[];
+  coverImage?: string;
+  publishedAt: string;
+  doctorId: DoctorId;
+  durationTag?: LocalizedText;
+  readingTime?: LocalizedText;
+  content: {
+    // Structured 4-part clinical case fields (used when type === 'case')
+    patientProfile?: LocalizedText;
+    tcmDiagnosis?: LocalizedText;
+    treatmentPlan?: LocalizedText;
+    outcomeAndNote?: LocalizedText;
+    // Long-form editorial article sections (used when type === 'article')
+    intro?: LocalizedText;
+    sections?: ArticleSection[];
+    keyTakeaway?: LocalizedText;
+    closingNote?: LocalizedText;
+  };
 }
+
+/** Backwards-compatible alias */
+export type ClinicalCase = KnowledgeEntry;
 
 export interface PatientReview {
   id: string;

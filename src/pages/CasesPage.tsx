@@ -1,184 +1,250 @@
 import React, { useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { CLINICAL_CASES } from '../data/cases';
-import { SPECIALTIES } from '../data/specialties';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { KNOWLEDGE_ENTRIES } from '../data/cases';
+import { SPECIALTIES, getSpecialtyById } from '../data/specialties';
 import { DOCTORS } from '../data/doctors';
+import { KnowledgeEntryType } from '../types';
 import { useLanguage } from '../context/LanguageContext';
-import { useSEO } from '../hooks/useSEO';
-import { SectionHeader } from '../components/ui/SectionHeader';
+import { usePageMeta } from '../hooks/useSEO';
 
 export const CasesPage: React.FC = () => {
   const { language, t, pick } = useLanguage();
+  const { categorySlug } = useParams<{ categorySlug?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
-  const selectedSpecialty = searchParams.get('specialty') || 'all';
-  const selectedDoctor = searchParams.get('doctor') || 'all';
+  const navigate = useNavigate();
 
-  useSEO({
-    title:
-      language === 'zh-HK'
-        ? '臨床病案分享｜針灸痛症・濕疹・婦科・失眠實錄 – 杞子中醫診所'
-        : 'Clinical Case Studies｜Great TCM Clinic Sheung Wan',
-    description:
-      language === 'zh-HK'
-        ? '閱讀杞子中醫診所真實臨床辨證紀錄：網球肘針灸、成人濕疹祛濕、痛經四期調理及高壓失眠治療方案。'
-        : 'Read documented TCM clinical case studies on tennis elbow, eczema, menstrual cramps, and insomnia.',
+  // Support both /cases/category/:categorySlug and legacy ?specialty=...
+  const legacySpecialty = searchParams.get('specialty') || '';
+  const activeCategorySlug = categorySlug || (legacySpecialty !== 'all' ? legacySpecialty : '');
+  const activeSpecialty = activeCategorySlug ? getSpecialtyById(activeCategorySlug) : undefined;
+
+  const typeParam = searchParams.get('type');
+  const activeType: 'all' | KnowledgeEntryType =
+    typeParam === 'case' || typeParam === 'article' ? typeParam : 'all';
+
+  const pageTitle = activeSpecialty
+    ? `${pick(activeSpecialty.title)}｜${t.cases.pageTitle} – 杞子中醫診所 Great TCM`
+    : language === 'zh-HK'
+      ? '病案與科普｜十大專科臨床紀錄與中醫專文 – 杞子中醫診所 Great TCM'
+      : 'Cases & Insights｜Clinical Case Studies & TCM Articles – Great TCM';
+
+  const pageDesc = activeSpecialty
+    ? pick(activeSpecialty.summary)
+    : t.cases.pageSubtitle;
+
+  usePageMeta({
+    title: pageTitle,
+    description: pageDesc,
+    canonicalPath: activeSpecialty ? `/cases/category/${activeSpecialty.slug}` : '/cases',
   });
 
-  const filteredCases = useMemo(() => {
-    return CLINICAL_CASES.filter((c) => {
-      const matchSp = selectedSpecialty === 'all' || c.specialtyId === selectedSpecialty;
-      const matchDoc = selectedDoctor === 'all' || c.doctorId === selectedDoctor;
-      return matchSp && matchDoc;
+  const filteredEntries = useMemo(() => {
+    return KNOWLEDGE_ENTRIES.filter((entry) => {
+      const matchCategory = !activeSpecialty || entry.categorySlug === activeSpecialty.slug;
+      const matchType = activeType === 'all' || entry.type === activeType;
+      return matchCategory && matchType;
     });
-  }, [selectedSpecialty, selectedDoctor]);
+  }, [activeSpecialty, activeType]);
 
-  const updateFilter = (key: 'specialty' | 'doctor', val: string) => {
+  const handleSelectType = (nextType: 'all' | KnowledgeEntryType) => {
     const next = new URLSearchParams(searchParams);
-    if (val === 'all') {
-      next.delete(key);
+    if (nextType === 'all') {
+      next.delete('type');
     } else {
-      next.set(key, val);
+      next.set('type', nextType);
     }
     setSearchParams(next, { replace: true });
   };
 
+  const handleSelectCategory = (slug: string | null) => {
+    const querySuffix = activeType !== 'all' ? `?type=${activeType}` : '';
+    if (!slug) {
+      navigate(`/cases${querySuffix}`);
+      return;
+    }
+    navigate(`/cases/category/${slug}${querySuffix}`);
+  };
+
   return (
     <div className="py-14 sm:py-24">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
-        <SectionHeader
-          eyebrow={language === 'zh-HK' ? '臨床筆記與辨證思考' : 'CLINICAL CASE ARCHIVE'}
-          title={language === 'zh-HK' ? '中醫病案分享' : 'Clinical Case Studies'}
-          subtitle={
-            language === 'zh-HK'
-              ? '每宗個案均按「主訴背景 → 中醫辨證 → 調理方案 → 進度與醫囑」結構記錄，協助你了解實際診療邏輯。'
-              : 'Structured into Patient Profile, TCM Differentiation, Treatment Plan, and Clinical Outcome so you know what to expect.'
-          }
-        />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+        {/* Centered Header & Breadcrumb */}
+        <header className="max-w-3xl mx-auto text-center space-y-4">
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-amberwarm">
+            {language === 'zh-HK' ? '十大專科知識庫' : 'CLINICAL ARCHIVE & JOURNAL'}
+          </p>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-ink tracking-wide">
+            {activeSpecialty ? pick(activeSpecialty.title) : t.cases.pageTitle}
+          </h1>
 
-        {/* Hairline Filters */}
+          {/* Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center justify-center gap-2 text-xs text-ink-caption pt-1"
+          >
+            <Link to="/" className="hover:text-amberwarm transition-colors">
+              {t.cases.breadcrumbHome}
+            </Link>
+            <span>›</span>
+            {activeSpecialty ? (
+              <>
+                <Link to="/cases" className="hover:text-amberwarm transition-colors">
+                  {t.cases.breadcrumbHub}
+                </Link>
+                <span>›</span>
+                <span className="text-ink font-medium">{pick(activeSpecialty.title)}</span>
+              </>
+            ) : (
+              <span className="text-ink font-medium">{t.cases.breadcrumbHub}</span>
+            )}
+          </nav>
+
+          <p className="text-sm sm:text-base text-ink-muted leading-[1.8] pt-2">{pageDesc}</p>
+        </header>
+
+        {/* Dual-Layer Minimal Filter Bar */}
         <div className="border-y border-rice-border py-5 space-y-4">
-          <div className="flex items-center gap-4 overflow-x-auto whitespace-nowrap no-scrollbar">
-            <span className="text-xs uppercase tracking-[0.16em] text-ink-caption shrink-0">
-              {language === 'zh-HK' ? '專科' : 'Specialty'}
+          {/* Layer A: Type Switch (All | Case Studies | TCM Articles) */}
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-6">
+              {[
+                { id: 'all' as const, label: t.cases.typeAll },
+                { id: 'case' as const, label: t.cases.typeCase },
+                { id: 'article' as const, label: t.cases.typeArticle },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSelectType(item.id)}
+                  className={`py-1.5 text-xs sm:text-sm tracking-wide border-b-2 transition-colors min-h-[40px] ${
+                    activeType === item.id
+                      ? 'border-amberwarm text-ink font-medium'
+                      : 'border-transparent text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <span className="text-xs text-ink-caption">
+              {language === 'zh-HK'
+                ? `共 ${filteredEntries.length} 篇內容`
+                : `${filteredEntries.length} entries`}
             </span>
-            <button
-              type="button"
-              onClick={() => updateFilter('specialty', 'all')}
-              className={`py-1.5 text-xs sm:text-sm border-b-2 transition-colors shrink-0 ${
-                selectedSpecialty === 'all'
-                  ? 'border-amberwarm text-ink font-medium'
-                  : 'border-transparent text-ink-muted hover:text-ink'
-              }`}
-            >
-              {t.common.allFilter}
-            </button>
-            {SPECIALTIES.map((sp) => (
-              <button
-                key={sp.id}
-                type="button"
-                onClick={() => updateFilter('specialty', sp.id)}
-                className={`py-1.5 text-xs sm:text-sm border-b-2 transition-colors shrink-0 ${
-                  selectedSpecialty === sp.id
-                    ? 'border-amberwarm text-ink font-medium'
-                    : 'border-transparent text-ink-muted hover:text-ink'
-                }`}
-              >
-                {pick(sp.shortTitle)}
-              </button>
-            ))}
           </div>
 
-          <div className="pt-3 border-t border-rice-border/60 flex flex-wrap items-center gap-5">
-            <span className="text-xs uppercase tracking-[0.16em] text-ink-caption">
-              {language === 'zh-HK' ? '醫師' : 'Practitioner'}
-            </span>
+          {/* Layer B: 10 Specialties Horizontal Category Strip */}
+          <div className="pt-3 border-t border-rice-border/70 flex items-center gap-6 overflow-x-auto whitespace-nowrap no-scrollbar">
             <button
               type="button"
-              onClick={() => updateFilter('doctor', 'all')}
-              className={`py-1 text-xs sm:text-sm border-b-2 transition-colors ${
-                selectedDoctor === 'all'
+              onClick={() => handleSelectCategory(null)}
+              className={`py-2 text-xs sm:text-sm border-b-2 transition-colors shrink-0 min-h-[44px] ${
+                !activeSpecialty
                   ? 'border-amberwarm text-ink font-medium'
                   : 'border-transparent text-ink-muted hover:text-ink'
               }`}
             >
-              {t.common.allFilter}
+              {t.cases.allCategories}
             </button>
-            {DOCTORS.map((doc) => (
-              <button
-                key={doc.id}
-                type="button"
-                onClick={() => updateFilter('doctor', doc.id)}
-                className={`py-1 text-xs sm:text-sm border-b-2 transition-colors ${
-                  selectedDoctor === doc.id
-                    ? 'border-amberwarm text-ink font-medium'
-                    : 'border-transparent text-ink-muted hover:text-ink'
-                }`}
-              >
-                {pick(doc.name)}
-              </button>
-            ))}
+            {SPECIALTIES.map((sp) => {
+              const selected = activeSpecialty?.slug === sp.slug;
+              return (
+                <button
+                  key={sp.id}
+                  type="button"
+                  onClick={() => handleSelectCategory(sp.slug)}
+                  className={`py-2 text-xs sm:text-sm border-b-2 transition-colors shrink-0 min-h-[44px] ${
+                    selected
+                      ? 'border-amberwarm text-ink font-medium'
+                      : 'border-transparent text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {pick(sp.shortTitle)}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Results */}
-        {filteredCases.length === 0 ? (
+        {/* 3-Column Editorial Article Grid */}
+        {filteredEntries.length === 0 ? (
           <div className="py-16 text-center border-b border-rice-border space-y-4">
-            <p className="text-sm text-ink-muted">
-              {language === 'zh-HK'
-                ? '此專科的新病案正在整理上傳中，歡迎先查看其他分科案例或直接向醫師查詢。'
-                : 'More cases for this specialty are being documented. View all cases or message our clinic directly.'}
-            </p>
+            <p className="text-sm text-ink-muted">{t.cases.emptyState}</p>
             <button
               type="button"
-              onClick={() => setSearchParams({})}
-              className="px-5 py-2.5 bg-ink text-rice text-sm tracking-wide min-h-[44px]"
+              onClick={() => navigate('/cases')}
+              className="px-6 py-2.5 bg-ink text-rice text-sm tracking-wide min-h-[44px]"
             >
-              {t.common.viewAll}
+              {t.cases.allCategories}
             </button>
           </div>
         ) : (
-          <div className="divide-y divide-rice-border border-b border-rice-border">
-            {filteredCases.map((item, idx) => {
-              const specialty = SPECIALTIES.find((s) => s.id === item.specialtyId);
-              const doctor = DOCTORS.find((d) => d.id === item.doctorId);
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 pb-8 border-b border-rice-border">
+            {filteredEntries.map((entry) => {
+              const specialtyIndex = SPECIALTIES.findIndex(
+                (s) => s.slug === entry.categorySlug
+              );
+              const specialty = specialtyIndex >= 0 ? SPECIALTIES[specialtyIndex] : undefined;
+              const doctor = DOCTORS.find((d) => d.id === entry.doctorId);
+              const typeLabel =
+                entry.type === 'case' ? t.cases.typeCase : t.cases.typeArticle;
 
               return (
-                <article key={item.id} className="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                  <div className="lg:col-span-3 space-y-1.5 text-xs">
-                    <p className="text-amberwarm font-medium tracking-[0.18em]">
-                      CASE {String(idx + 1).padStart(2, '0')}
+                <article key={entry.id} className="group flex flex-col justify-between">
+                  <div>
+                    {/* 16:10 Editorial Cover or Pure Typography Rice-Paper Cover */}
+                    <Link
+                      to={`/cases/${entry.slug}`}
+                      className="block aspect-[16/10] w-full overflow-hidden border border-rice-border bg-rice-secondary mb-5"
+                    >
+                      {entry.coverImage ? (
+                        <img
+                          src={`${import.meta.env.BASE_URL}${entry.coverImage.replace(/^\//, '')}`}
+                          alt={pick(entry.title)}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full p-5 sm:p-6 flex flex-col justify-between bg-rice-secondary group-hover:bg-amberwarm-tint/40 transition-colors">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-medium tracking-[0.2em] text-amberwarm">
+                              {specialtyIndex >= 0
+                                ? String(specialtyIndex + 1).padStart(2, '0')
+                                : '00'}
+                            </span>
+                            <span className="text-[11px] tracking-wider text-ink-caption">
+                              {typeLabel}
+                            </span>
+                          </div>
+                          <p className="font-serif text-base sm:text-lg font-medium text-ink leading-snug line-clamp-2">
+                            {pick(entry.title)}
+                          </p>
+                          <div className="w-8 h-px bg-amberwarm/60" />
+                        </div>
+                      )}
+                    </Link>
+
+                    {/* Meta Tag */}
+                    <p className="text-xs text-amberwarm tracking-wide mb-2">
+                      {specialty ? pick(specialty.shortTitle) : ''} · {typeLabel}
                     </p>
-                    {specialty && <p className="text-ink font-medium">{pick(specialty.title)}</p>}
-                    <p className="text-ink-caption">{pick(item.durationTag)}</p>
-                    <p className="text-ink-muted pt-1">
-                      {doctor ? pick(doctor.name) : ''}
+
+                    {/* Title */}
+                    <h2 className="font-serif text-lg sm:text-xl font-medium text-ink group-hover:text-amberwarm transition-colors leading-snug line-clamp-2 mb-2.5">
+                      <Link to={`/cases/${entry.slug}`}>{pick(entry.title)}</Link>
+                    </h2>
+
+                    {/* 2-line Excerpt */}
+                    <p className="text-sm text-ink-muted leading-[1.75] line-clamp-2">
+                      {pick(entry.excerpt)}
                     </p>
                   </div>
 
-                  <div className="lg:col-span-9 space-y-3">
-                    <h2 className="font-serif text-xl sm:text-2xl font-medium text-ink">
-                      <Link
-                        to={`/cases/${item.slug}`}
-                        className="hover:text-amberwarm transition-colors"
-                      >
-                        {pick(item.title)}
-                      </Link>
-                    </h2>
-                    <p className="text-sm sm:text-base text-ink-muted leading-[1.8]">
-                      {pick(item.subtitle)}
-                    </p>
-                    <p className="text-xs sm:text-sm text-ink-muted/90 leading-[1.75] line-clamp-2">
-                      {pick(item.patientProfile)}
-                    </p>
-                    <div className="pt-2">
-                      <Link
-                        to={`/cases/${item.slug}`}
-                        className="inline-flex items-center gap-1.5 text-sm text-ink hover:text-amberwarm border-b border-rice-border hover:border-amberwarm pb-0.5 transition-colors"
-                      >
-                        <span>{t.common.readMore}</span>
-                        <span>→</span>
-                      </Link>
-                    </div>
+                  {/* Author & Date */}
+                  <div className="mt-4 pt-3 border-t border-rice-border/70 flex items-center justify-between text-xs text-ink-caption">
+                    <span>{doctor ? pick(doctor.name) : ''}</span>
+                    <span>{entry.publishedAt}</span>
                   </div>
                 </article>
               );

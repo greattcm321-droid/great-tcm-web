@@ -244,6 +244,68 @@ export const SPECIALTIES: Specialty[] = [
     doctorIds: ['lau'],
     iconName: 'ShieldPlus',
   },
+  {
+    id: 'endocrine-metabolism',
+    slug: 'endocrine-metabolism',
+    title: {
+      zh: '內分泌代謝',
+      en: 'Endocrine & Metabolism',
+    },
+    shortTitle: {
+      zh: '內分泌代謝',
+      en: 'Endocrine',
+    },
+    summary: {
+      zh: '從疏肝理氣、健脾化痰與調整臟腑氣機入手，改善甲狀腺機能失衡、代謝減慢水腫及荷爾蒙波動。',
+      en: 'Regulates Liver Qi, Spleen transformation, and internal fluid metabolism to balance thyroid function, weight metabolism, and hormones.',
+    },
+    symptoms: [
+      { zh: '甲狀腺機能亢進／減退', en: 'Hyperthyroidism / Hypothyroidism' },
+      { zh: '甲狀腺結節調理', en: 'Thyroid Nodules Care' },
+      { zh: '代謝循環減重與防復胖', en: 'Metabolic Weight & Rebound Care' },
+      { zh: '血糖與血脂偏高調理', en: 'Blood Sugar & Lipid Regulation' },
+      { zh: '多囊性卵巢與荷爾蒙失調', en: 'PCOS & Hormonal Imbalance' },
+      { zh: '易倦水腫', en: 'Fatigue & Fluid Retention' },
+    ],
+    modalities: [
+      { zh: '個人化濃縮中藥調氣化痰', en: 'Qi-Regulating & Phlegm-Resolving Herbs' },
+      { zh: '精準針灸促代謝循環', en: 'Metabolic-Boosting Acupuncture' },
+      { zh: '飲食與作息體質指導', en: 'Dietary & Circadian Constitution Plan' },
+    ],
+    doctorIds: ['lau', 'wong'],
+    iconName: 'Gauge',
+  },
+  {
+    id: 'cardiovascular',
+    slug: 'cardiovascular',
+    title: {
+      zh: '心臟血管',
+      en: 'Cardiovascular Health',
+    },
+    shortTitle: {
+      zh: '心臟血管',
+      en: 'Cardiovascular',
+    },
+    summary: {
+      zh: '著重益氣養心、活血通絡與溫陽固本，協助改善心悸氣短、血壓波動、頭暈耳鳴及末梢微循環不暢。',
+      en: 'Nourishes Heart Qi and activates meridian circulation to ease palpitations, blood pressure fluctuations, dizziness, and cold extremities.',
+    },
+    symptoms: [
+      { zh: '心悸胸悶氣短', en: 'Palpitations, Chest Tightness & Shortness of Breath' },
+      { zh: '血壓波動調理', en: 'Blood Pressure Fluctuation Support' },
+      { zh: '氣血循環欠佳', en: 'Sluggish Qi & Blood Circulation' },
+      { zh: '頭暈耳鳴', en: 'Dizziness & Tinnitus' },
+      { zh: '手腳冰冷麻痺', en: 'Cold or Numb Extremities' },
+      { zh: '心血管慢性調養與術後扶正', en: 'Chronic Cardiovascular & Post-Op Recovery' },
+    ],
+    modalities: [
+      { zh: '益氣活血通絡中藥處方', en: 'Qi-Tonifying & Blood-Activating Formulas' },
+      { zh: '安神定悸針灸調理', en: 'Heart-Calming & Rhythm Acupuncture' },
+      { zh: '溫灸扶陽', en: 'Yang-Warming Moxibustion' },
+    ],
+    doctorIds: ['lau', 'wong'],
+    iconName: 'HeartPulse',
+  },
 ];
 
 export const getSpecialtyById = (id: string): Specialty | undefined =>

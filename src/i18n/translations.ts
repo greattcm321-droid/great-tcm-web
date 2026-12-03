@@ -16,12 +16,6 @@ export const TRANSLATIONS: Record<
       menuOpen: string;
       menuClose: string;
     };
-    status: {
-      open: string;
-      lunch: string;
-      closed: string;
-      whatsapp24h: string;
-    };
     common: {
       readMore: string;
       bookNow: string;
@@ -54,6 +48,19 @@ export const TRANSLATIONS: Record<
       quizShopDesc: string;
       quizBtn: string;
       shopBtn: string;
+    };
+    cases: {
+      pageTitle: string;
+      pageSubtitle: string;
+      breadcrumbHome: string;
+      breadcrumbHub: string;
+      typeAll: string;
+      typeCase: string;
+      typeArticle: string;
+      allCategories: string;
+      relatedReading: string;
+      authorBy: string;
+      emptyState: string;
     };
     feedback: {
       pageTitle: string;
@@ -95,7 +102,6 @@ export const TRANSLATIONS: Record<
       filterByDoctor: string;
       filterBySpecialty: string;
       loadingSheet: string;
-      sheetConnectedBadge: string;
       emptyFiltered: string;
     };
     footer: {
@@ -111,7 +117,7 @@ export const TRANSLATIONS: Record<
     nav: {
       about: '關於杞子',
       services: '分科療程',
-      cases: '病案分享',
+      cases: '病案與科普',
       team: '醫師團隊',
       reviews: '臨床口碑',
       quiz: '體質分析',
@@ -121,21 +127,15 @@ export const TRANSLATIONS: Record<
       menuOpen: '開啟選單',
       menuClose: '關閉選單',
     },
-    status: {
-      open: '現正應診中',
-      lunch: '午休時段 (13:30–15:00)',
-      closed: '今日應診已結束',
-      whatsapp24h: 'WhatsApp 隨時接收預約查詢',
-    },
     common: {
-      readMore: '查看詳情',
+      readMore: '閱讀全文',
       bookNow: '立即預約診症',
       whatsappBook: 'WhatsApp 預約',
       viewAll: '瀏覽全部',
       backToList: '返回列表',
       allFilter: '全部',
-      attendingDoctor: '主診醫師',
-      relatedCases: '相關臨床病案',
+      attendingDoctor: '主診／撰文醫師',
+      relatedCases: '相關病案與科普',
       learnMore: '了解更多',
       disclaimerShort:
         '醫療資訊僅供參考，個別病況及用藥須由香港註冊中醫師四診合參後面診評估。',
@@ -150,11 +150,11 @@ export const TRANSLATIONS: Record<
       philosophyTitle: '一人一方，如杞子般溫潤入微。',
       philosophyBody:
         '杞子性平味甘，滋補而不燥滯。我們相信理想的中醫治療不單止消除表面疼痛或疹癢，更透過望聞問切找出體質失衡根源，在安靜留白的空間裡，陪你重拾身體原有的自癒節律。',
-      specialtiesTitle: '八大患者導向專科',
+      specialtiesTitle: '十大患者導向專科',
       specialtiesSubtitle:
         '按你的不適徵狀點選專科，查看治療重點與臨床方向。',
-      casesTitle: '精選臨床病案',
-      casesSubtitle: '如實記錄中醫辨證思路、針藥配搭與康復進度。',
+      casesTitle: '精選病案與科普',
+      casesSubtitle: '如實記錄中醫辨證思路、針藥配搭與養生知識。',
       teamTitle: '註冊中醫師團隊',
       teamSubtitle: '香港大學中醫學院出身，沉著細心的一對一面診。',
       reviewsTitle: '患者真實口碑',
@@ -165,13 +165,27 @@ export const TRANSLATIONS: Record<
       quizBtn: '開始體質分析',
       shopBtn: '瀏覽杞子商店',
     },
+    cases: {
+      pageTitle: '病案與科普',
+      pageSubtitle:
+        '結集真實臨床辨證實錄與香港註冊中醫師撰寫之中醫科普專文，按十大專科分類索引。',
+      breadcrumbHome: '首頁',
+      breadcrumbHub: '病案與科普',
+      typeAll: '全部',
+      typeCase: '臨床病案',
+      typeArticle: '中醫科普',
+      allCategories: '全部專科',
+      relatedReading: '同專科延伸閱讀',
+      authorBy: '撰文／主診',
+      emptyState: '此分類的文章正在陸續整理中，歡迎先瀏覽其他專科內容或直接向醫師查詢。',
+    },
     feedback: {
       pageTitle: '診症體驗與就診回饋',
       pageSubtitle:
         '多謝你抽空分享對杞子中醫診所的意見。你的真實感想能幫助更多受同樣症狀困擾的人找到合適方向。',
       stepAuthTitle: '步驟 1：Google 帳戶驗證（防止機械人刷評）',
       stepAuthDesc:
-        '為確保每則評價來自真實訪客，請先登入 Google 帳戶。你的電郵僅供內部核實，絕不會公開顯示。',
+        '為確保每則評價來自真實訪客，請先登入 Google 帳戶。你的電郵僅供內部確認，絕不會公開顯示。',
       demoAuthBtn: 'Demo Sign-In (Local Preview) / 本地預覽模擬登入',
       demoNotice:
         '目前處於本地預覽模式（未設定 VITE_GOOGLE_CLIENT_ID），生產環境將顯示官方 Sign in with Google 按鈕。',
@@ -191,7 +205,7 @@ export const TRANSLATIONS: Record<
       submittingBtn: '正在提交回饋⋯⋯',
       successTitle: '感謝回饋！你的評價已自動複製到剪貼簿',
       successSubtitle:
-        '我們已收到你的寶貴意見並會交由診所團隊審閱。若方便的話，誠邀你花 3 秒於 Google Maps 貼上剛才的感想，支持我們做得更好：',
+        '我們已收到你的寶貴意見。若方便的話，誠邀你花 3 秒於 Google Maps 貼上剛才的感想，支持我們做得更好：',
       copiedBanner: '已成功自動複製到剪貼簿！直接前往 Google Maps 貼上即可。',
       copyFailedBanner:
         '你的瀏覽器限制了自動複製，請點擊下方「再次複製文字」按鈕。',
@@ -208,14 +222,13 @@ export const TRANSLATIONS: Record<
       generalConsultation: '一般綜合調理',
     },
     reviews: {
-      pageTitle: '患者回饋與口碑牆',
+      pageTitle: '臨床口碑與患者回饋',
       pageSubtitle:
-        '每一則回饋均經實名電郵核實並隱藏個人私隱資料後展示，記錄治療路上真實的改變。',
+        '由到診患者真實分享，並已隱藏個人私隱資料，記錄治療路上真實的改變。',
       googleMapsBtn: '瀏覽 Google Maps 全部真實評價',
       filterByDoctor: '按醫師篩選',
       filterBySpecialty: '按分科篩選',
-      loadingSheet: '正在同步最新經審核的患者回饋⋯⋯',
-      sheetConnectedBadge: '已連結實時審核資料庫',
+      loadingSheet: '正在載入患者回饋⋯⋯',
       emptyFiltered: '暫無符合此篩選條件的回饋紀錄，歡迎查看全部評價。',
     },
     footer: {
@@ -231,7 +244,7 @@ export const TRANSLATIONS: Record<
     nav: {
       about: 'About',
       services: 'Specialties',
-      cases: 'Cases',
+      cases: 'Cases & Insights',
       team: 'Practitioners',
       reviews: 'Reviews',
       quiz: 'Body Quiz',
@@ -241,21 +254,15 @@ export const TRANSLATIONS: Record<
       menuOpen: 'Open menu',
       menuClose: 'Close menu',
     },
-    status: {
-      open: 'Open Now',
-      lunch: 'Lunch Break (13:30–15:00)',
-      closed: 'Closed Now',
-      whatsapp24h: '24/7 WhatsApp Booking Available',
-    },
     common: {
-      readMore: 'View Details',
+      readMore: 'Read Full Article',
       bookNow: 'Book Consultation',
       whatsappBook: 'Book via WhatsApp',
       viewAll: 'View All',
       backToList: 'Back to List',
       allFilter: 'All',
-      attendingDoctor: 'Attending CMP',
-      relatedCases: 'Related Cases',
+      attendingDoctor: 'Author / Attending CMP',
+      relatedCases: 'Related Cases & Insights',
       learnMore: 'Learn More',
       disclaimerShort:
         'Health content is for educational reference only; individualized prescriptions require an in-person Registered CMP assessment.',
@@ -270,23 +277,37 @@ export const TRANSLATIONS: Record<
       philosophyTitle: 'One Patient, One Formula — Gentle Yet Decisive.',
       philosophyBody:
         'Named after the Goji berry—nourishing without harshness—Great TCM looks beyond surface relief to identify root imbalances through Four-Examination diagnostics in a tranquil Sheung Wan sanctuary.',
-      specialtiesTitle: 'Eight Clinical Specialties',
+      specialtiesTitle: 'Ten Clinical Specialties',
       specialtiesSubtitle:
         'Select your concern to explore targeted treatments and clinical direction.',
-      casesTitle: 'Selected Case Studies',
+      casesTitle: 'Selected Cases & Insights',
       casesSubtitle:
-        'Transparent documentation of TCM diagnostics, treatment methods, and patient progress.',
+        'Transparent documentation of TCM diagnostics, treatment methods, and patient education.',
       teamTitle: 'Registered Practitioners',
       teamSubtitle:
         'HKU-trained Registered CMPs offering unhurried, attentive one-on-one consultations.',
       reviewsTitle: 'Patient Reviews',
       reviewsSubtitle:
-        'Verified words from visitors who trusted us along their recovery journey.',
+        'Genuine words from visitors who trusted us along their recovery journey.',
       quizShopTitle: 'Not sure which constitution fits you best?',
       quizShopDesc:
         'Take our 3-minute Body Constitution Quiz for tailored dietary notes and Goji Shop tea pairings.',
       quizBtn: 'Start Body Quiz',
       shopBtn: 'Browse Goji Shop',
+    },
+    cases: {
+      pageTitle: 'Clinical Cases & TCM Insights',
+      pageSubtitle:
+        'Curated clinical case studies and physician-authored health articles organized across our ten specialties.',
+      breadcrumbHome: 'Home',
+      breadcrumbHub: 'Cases & Insights',
+      typeAll: 'All',
+      typeCase: 'Case Studies',
+      typeArticle: 'TCM Articles',
+      allCategories: 'All Specialties',
+      relatedReading: 'Further Reading in This Specialty',
+      authorBy: 'Author / CMP',
+      emptyState: 'Articles for this specialty are being prepared—explore other categories or message our clinic.',
     },
     feedback: {
       pageTitle: 'Share Your Clinic Experience',
@@ -294,7 +315,7 @@ export const TRANSLATIONS: Record<
         'Thank you for taking a moment to share how your treatment went—your story helps others navigating similar symptoms.',
       stepAuthTitle: 'Step 1: Verify via Google Sign-In',
       stepAuthDesc:
-        'Sign in with Google to verify genuine visits. Your email is used strictly for private clinic moderation and never displayed publicly.',
+        'Sign in with Google to confirm genuine visits. Your email is used strictly for private clinic confirmation and never displayed publicly.',
       demoAuthBtn: 'Demo Sign-In (Local Preview)',
       demoNotice:
         'Local preview mode (VITE_GOOGLE_CLIENT_ID not set). Production renders the official Sign in with Google button.',
@@ -314,7 +335,7 @@ export const TRANSLATIONS: Record<
       submittingBtn: 'Submitting Feedback...',
       successTitle: 'Thank You! Your review has been copied to your clipboard',
       successSubtitle:
-        'Our clinic team has received your feedback for review. If you have 3 seconds, tap below to paste your review directly onto Google Maps:',
+        'Our clinic team has received your feedback. If you have 3 seconds, tap below to paste your review directly onto Google Maps:',
       copiedBanner: 'Copied to clipboard! Ready to paste on Google Maps.',
       copyFailedBanner:
         'Your browser blocked auto-copy—tap "Copy Text Again" below before opening Maps.',
@@ -333,12 +354,11 @@ export const TRANSLATIONS: Record<
     reviews: {
       pageTitle: 'Patient Reviews Wall',
       pageSubtitle:
-        'Every displayed review is verified and moderated for privacy before publication.',
+        'Shared by visiting patients with personal privacy protected, documenting genuine progress along their recovery.',
       googleMapsBtn: 'View All Reviews on Google Maps',
       filterByDoctor: 'Filter by Practitioner',
       filterBySpecialty: 'Filter by Specialty',
-      loadingSheet: 'Syncing latest approved reviews...',
-      sheetConnectedBadge: 'Live Moderated Sheet Connected',
+      loadingSheet: 'Loading patient feedback...',
       emptyFiltered: 'No reviews match this filter yet—try selecting All.',
     },
     footer: {

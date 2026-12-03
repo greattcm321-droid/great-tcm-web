@@ -142,7 +142,7 @@ export const HomePage: React.FC = () => {
               subtitle={t.home.specialtiesSubtitle}
             />
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-rice-border">
+            <div className="grid grid-cols-2 lg:grid-cols-5 border-b border-rice-border">
               {SPECIALTIES.map((specialty, index) => (
                 <SpecialtyCard key={specialty.id} specialty={specialty} index={index} />
               ))}
@@ -264,7 +264,10 @@ export const HomePage: React.FC = () => {
                       to={`/cases/${item.slug}`}
                       className="block py-5 group"
                     >
-                      <p className="text-xs text-amberwarm mb-1">{pick(item.durationTag)}</p>
+                      <p className="text-xs text-amberwarm mb-1">
+                        {item.type === 'article' ? t.cases.typeArticle : t.cases.typeCase} ·{' '}
+                        {item.publishedAt}
+                      </p>
                       <h3 className="font-serif text-base sm:text-lg font-medium text-ink group-hover:text-amberwarm transition-colors leading-snug">
                         {pick(item.title)}
                       </h3>

@@ -40,6 +40,8 @@ export const DOCTORS: Doctor[] = [
       'gastrointestinal',
       'pediatrics',
       'internal-andrology-oncology',
+      'endocrine-metabolism',
+      'cardiovascular',
     ],
     philosophy: {
       zh: '「辨證須細緻入微，用藥如杞子般溫潤而有力，助患者在不傷正氣的前提下穩步康復。」',
@@ -89,6 +91,8 @@ export const DOCTORS: Doctor[] = [
       'fertility',
       'sleep-emotional',
       'gastrointestinal',
+      'endocrine-metabolism',
+      'cardiovascular',
     ],
     philosophy: {
       zh: '「治病求本，無論筋骨錯縫或氣血失衡，皆從結構與週期節律着手，陪你走過康復每一步。」',
