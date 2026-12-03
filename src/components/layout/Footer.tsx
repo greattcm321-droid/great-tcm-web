@@ -9,11 +9,11 @@ export const Footer: React.FC = () => {
   const quickLinks = [
     { to: '/about', label: t.nav.about },
     { to: '/services', label: t.nav.services },
-    { to: '/cases', label: t.nav.cases },
     { to: '/team', label: t.nav.team },
     { to: '/reviews', label: t.nav.reviews },
     { to: '/quiz', label: t.nav.quiz },
     { to: '/shop', label: t.nav.shop },
+    { to: '/cases', label: t.nav.cases },
     { to: '/booking', label: t.nav.bookCta },
   ];
 

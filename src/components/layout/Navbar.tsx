@@ -40,12 +40,9 @@ export const Navbar: React.FC = () => {
     };
   }, []);
 
-  const beforeCasesLinks = [
+  const primaryLinks = [
     { to: '/about', label: t.nav.about },
     { to: '/services', label: t.nav.services },
-  ];
-
-  const afterCasesLinks = [
     { to: '/team', label: t.nav.team },
     { to: '/reviews', label: t.nav.reviews },
     { to: '/quiz', label: t.nav.quiz },
@@ -74,9 +71,9 @@ export const Navbar: React.FC = () => {
           </span>
         </Link>
 
-        {/* Center: 7 Single-Row Editorial Items (Desktop) */}
-        <div className="hidden lg:flex items-center gap-4 xl:gap-6">
-          {beforeCasesLinks.map((item) => (
+        {/* Center: 6 Uniform Links + Journal (7th rightmost item with right-aligned dropdown) */}
+        <div className="hidden lg:flex items-center gap-5 xl:gap-7">
+          {primaryLinks.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -90,14 +87,14 @@ export const Navbar: React.FC = () => {
             </NavLink>
           ))}
 
-          {/* Cases & Insights with Minimal Hover / Click Dropdown */}
+          {/* 7th Item: Journal (/cases) with Right-Aligned Minimal Dropdown */}
           <div
             ref={dropdownRef}
             className="relative"
             onMouseEnter={() => setDesktopDropdownOpen(true)}
             onMouseLeave={() => setDesktopDropdownOpen(false)}
           >
-            <div className="flex items-center gap-0.5">
+            <div className="inline-flex items-center gap-1">
               <NavLink
                 to="/cases"
                 className={`nav-underline py-1 text-[13px] xl:text-sm tracking-wide whitespace-nowrap transition-colors ${
@@ -110,12 +107,10 @@ export const Navbar: React.FC = () => {
                 type="button"
                 aria-expanded={desktopDropdownOpen}
                 aria-label={
-                  language === 'zh-HK'
-                    ? '展開病案與科普專科分類'
-                    : 'Toggle cases specialty menu'
+                  language === 'zh-HK' ? '展開醫道手記專科分類' : 'Toggle journal specialty menu'
                 }
                 onClick={() => setDesktopDropdownOpen((prev) => !prev)}
-                className="p-1 text-ink-muted hover:text-ink transition-colors"
+                className="p-0.5 text-ink-muted hover:text-ink transition-colors"
               >
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
@@ -126,16 +121,14 @@ export const Navbar: React.FC = () => {
             </div>
 
             {desktopDropdownOpen && (
-              <div className="absolute left-0 top-full pt-3 z-50 w-72">
+              <div className="absolute right-0 top-full pt-3 z-50 w-64 xl:w-72">
                 <div className="bg-rice border border-rice-border shadow-sm py-2">
                   <Link
                     to="/cases"
                     onClick={() => setDesktopDropdownOpen(false)}
                     className="flex items-center justify-between px-4 py-2.5 text-xs tracking-wider font-medium text-ink hover:bg-rice-secondary hover:text-amberwarm border-b border-rice-border transition-colors"
                   >
-                    <span>
-                      {language === 'zh-HK' ? '全部病案與科普文章' : 'All Cases & Articles'}
-                    </span>
+                    <span>{language === 'zh-HK' ? '瀏覽全部文章' : 'All Articles'}</span>
                     <span className="text-amberwarm">→</span>
                   </Link>
 
@@ -158,20 +151,6 @@ export const Navbar: React.FC = () => {
               </div>
             )}
           </div>
-
-          {afterCasesLinks.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `nav-underline py-1 text-[13px] xl:text-sm tracking-wide whitespace-nowrap transition-colors ${
-                  isActive ? 'text-ink font-medium' : 'text-ink-muted hover:text-ink'
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
         </div>
 
         {/* Right: Minimal Language Toggle + Charcoal Ink Booking CTA + Mobile Hamburger */}
@@ -211,11 +190,11 @@ export const Navbar: React.FC = () => {
         </div>
       </nav>
 
-      {/* Mobile Clean Rice-Paper Drawer */}
+      {/* Mobile Clean Rice-Paper Drawer (Journal as last menu item with collapsible 10 specialties) */}
       {mobileOpen && (
         <div className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-50 bg-rice border-t border-rice-border px-6 py-8 flex flex-col justify-between overflow-y-auto">
           <div className="divide-y divide-rice-border border-b border-rice-border">
-            {beforeCasesLinks.map((item) => (
+            {primaryLinks.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -231,7 +210,7 @@ export const Navbar: React.FC = () => {
               </NavLink>
             ))}
 
-            {/* Collapsible Cases & Insights Submenu */}
+            {/* 7th Item (Bottom): Collapsible Journal Submenu */}
             <div className="py-1">
               <div className="flex items-center justify-between min-h-[50px]">
                 <NavLink
@@ -263,7 +242,7 @@ export const Navbar: React.FC = () => {
                     onClick={() => setMobileOpen(false)}
                     className="min-h-[44px] flex items-center text-sm font-medium text-ink hover:text-amberwarm"
                   >
-                    {language === 'zh-HK' ? '全部文章與病案' : 'All Cases & Articles'}
+                    {language === 'zh-HK' ? '瀏覽全部文章' : 'All Articles'}
                   </Link>
                   {SPECIALTIES.map((sp, idx) => (
                     <Link
@@ -281,22 +260,6 @@ export const Navbar: React.FC = () => {
                 </div>
               )}
             </div>
-
-            {afterCasesLinks.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `min-h-[52px] flex items-center justify-between text-base tracking-wide transition-colors ${
-                    isActive ? 'text-ink font-medium' : 'text-ink-muted hover:text-ink'
-                  }`
-                }
-              >
-                <span>{item.label}</span>
-                <span className="text-xs text-amberwarm">→</span>
-              </NavLink>
-            ))}
           </div>
 
           <div className="pt-8 space-y-4">

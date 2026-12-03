@@ -117,7 +117,7 @@ export const TRANSLATIONS: Record<
     nav: {
       about: '關於杞子',
       services: '分科療程',
-      cases: '病案與科普',
+      cases: '醫道手記',
       team: '醫師團隊',
       reviews: '臨床口碑',
       quiz: '體質分析',
@@ -135,7 +135,7 @@ export const TRANSLATIONS: Record<
       backToList: '返回列表',
       allFilter: '全部',
       attendingDoctor: '主診／撰文醫師',
-      relatedCases: '相關病案與科普',
+      relatedCases: '相關醫道手記',
       learnMore: '了解更多',
       disclaimerShort:
         '醫療資訊僅供參考，個別病況及用藥須由香港註冊中醫師四診合參後面診評估。',
@@ -153,7 +153,7 @@ export const TRANSLATIONS: Record<
       specialtiesTitle: '十大患者導向專科',
       specialtiesSubtitle:
         '按你的不適徵狀點選專科，查看治療重點與臨床方向。',
-      casesTitle: '精選病案與科普',
+      casesTitle: '精選醫道手記',
       casesSubtitle: '如實記錄中醫辨證思路、針藥配搭與養生知識。',
       teamTitle: '註冊中醫師團隊',
       teamSubtitle: '香港大學中醫學院出身，沉著細心的一對一面診。',
@@ -166,11 +166,11 @@ export const TRANSLATIONS: Record<
       shopBtn: '瀏覽杞子商店',
     },
     cases: {
-      pageTitle: '病案與科普',
+      pageTitle: '醫道手記',
       pageSubtitle:
         '結集真實臨床辨證實錄與香港註冊中醫師撰寫之中醫科普專文，按十大專科分類索引。',
       breadcrumbHome: '首頁',
-      breadcrumbHub: '病案與科普',
+      breadcrumbHub: '醫道手記',
       typeAll: '全部',
       typeCase: '臨床病案',
       typeArticle: '中醫科普',
@@ -244,7 +244,7 @@ export const TRANSLATIONS: Record<
     nav: {
       about: 'About',
       services: 'Specialties',
-      cases: 'Cases & Insights',
+      cases: 'Journal',
       team: 'Practitioners',
       reviews: 'Reviews',
       quiz: 'Body Quiz',
@@ -262,7 +262,7 @@ export const TRANSLATIONS: Record<
       backToList: 'Back to List',
       allFilter: 'All',
       attendingDoctor: 'Author / Attending CMP',
-      relatedCases: 'Related Cases & Insights',
+      relatedCases: 'Related Journal',
       learnMore: 'Learn More',
       disclaimerShort:
         'Health content is for educational reference only; individualized prescriptions require an in-person Registered CMP assessment.',
@@ -280,7 +280,7 @@ export const TRANSLATIONS: Record<
       specialtiesTitle: 'Ten Clinical Specialties',
       specialtiesSubtitle:
         'Select your concern to explore targeted treatments and clinical direction.',
-      casesTitle: 'Selected Cases & Insights',
+      casesTitle: 'Selected Journal',
       casesSubtitle:
         'Transparent documentation of TCM diagnostics, treatment methods, and patient education.',
       teamTitle: 'Registered Practitioners',
@@ -296,11 +296,11 @@ export const TRANSLATIONS: Record<
       shopBtn: 'Browse Goji Shop',
     },
     cases: {
-      pageTitle: 'Clinical Cases & TCM Insights',
+      pageTitle: 'Journal',
       pageSubtitle:
         'Curated clinical case studies and physician-authored health articles organized across our ten specialties.',
       breadcrumbHome: 'Home',
-      breadcrumbHub: 'Cases & Insights',
+      breadcrumbHub: 'Journal',
       typeAll: 'All',
       typeCase: 'Case Studies',
       typeArticle: 'TCM Articles',

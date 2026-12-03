@@ -100,8 +100,8 @@ export const ReviewsPage: React.FC = () => {
               </span>
               <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                 {language === 'zh-HK'
-                  ? '每則回饋均由到診患者分享並隱藏個人資料；亦可瀏覽臨床病案與科普或 Google Maps 公開評價。'
-                  : 'All feedback is shared by visiting patients with privacy protected; also explore clinical cases or Google Maps reviews.'}
+                  ? '每則回饋均由到診患者分享並隱藏個人資料；亦可瀏覽醫道手記或 Google Maps 公開評價。'
+                  : 'All feedback is shared by visiting patients with privacy protected; also explore our Journal or Google Maps reviews.'}
               </p>
               {isLoading && (
                 <p className="text-xs text-ink-caption transition-opacity duration-500">

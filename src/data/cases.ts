@@ -1,7 +1,7 @@
 import { KnowledgeEntry } from '../types';
 
 /**
- * 杞子中醫「病案與科普」內容資料庫 (Cases & TCM Insights)
+ * 杞子中醫「醫道手記」內容資料庫 (Journal: Clinical Cases & TCM Articles)
  *
  * 【日後新增文章／病案教學】
  * 只需複製下方任一物件格式並貼到 KNOWLEDGE_ENTRIES 陣列頂部即可自動顯示：

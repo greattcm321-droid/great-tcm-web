@@ -243,7 +243,7 @@ export const HomePage: React.FC = () => {
                 <div className="flex items-end justify-between gap-4">
                   <div>
                     <p className="text-xs font-medium uppercase tracking-[0.22em] text-amberwarm mb-2">
-                      {language === 'zh-HK' ? '臨床筆記' : 'CASE NOTES'}
+                      {language === 'zh-HK' ? '醫道文摘' : 'JOURNAL'}
                     </p>
                     <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ink">
                       {t.home.casesTitle}

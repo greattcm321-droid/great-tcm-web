@@ -25,7 +25,9 @@ export const CaseDetailPage: React.FC = () => {
   usePageMeta({
     title: entry
       ? `${pick(entry.seoTitle)}｜杞子中醫診所 Great TCM`
-      : '病案與科普｜杞子中醫診所 Great TCM',
+      : language === 'zh-HK'
+        ? '醫道手記｜杞子中醫診所 Great TCM'
+        : 'Journal｜Great TCM Clinic',
     description: entry ? pick(entry.seoDescription) : '',
     keywords: entry?.keywords,
     canonicalPath: entry ? `/cases/${entry.slug}` : '/cases',

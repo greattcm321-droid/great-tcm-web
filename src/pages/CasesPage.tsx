@@ -25,8 +25,8 @@ export const CasesPage: React.FC = () => {
   const pageTitle = activeSpecialty
     ? `${pick(activeSpecialty.title)}｜${t.cases.pageTitle} – 杞子中醫診所 Great TCM`
     : language === 'zh-HK'
-      ? '病案與科普｜十大專科臨床紀錄與中醫專文 – 杞子中醫診所 Great TCM'
-      : 'Cases & Insights｜Clinical Case Studies & TCM Articles – Great TCM';
+      ? '醫道手記｜十大專科臨床紀錄與中醫專文 – 杞子中醫診所 Great TCM'
+      : 'Journal｜Clinical Case Studies & TCM Articles – Great TCM';
 
   const pageDesc = activeSpecialty
     ? pick(activeSpecialty.summary)
