@@ -4,14 +4,14 @@ import { CLINIC_INFO } from '../data/clinic';
 import { DOCTORS } from '../data/doctors';
 import { SPECIALTIES } from '../data/specialties';
 import { useLanguage } from '../context/LanguageContext';
-import { useSEO } from '../hooks/useSEO';
+import { usePageMeta } from '../hooks/useSEO';
 import { buildBookingWhatsAppUrl } from '../services/whatsapp';
 import { SectionHeader } from '../components/ui/SectionHeader';
 
 export const BookingPage: React.FC = () => {
   const { language, t, pick } = useLanguage();
 
-  useSEO({
+  usePageMeta({
     title:
       language === 'zh-HK'
         ? '預約診症與聯絡我們｜上環新街 1 號地下 – 杞子中醫診所 Great TCM'
@@ -20,6 +20,7 @@ export const BookingPage: React.FC = () => {
       language === 'zh-HK'
         ? '即時透過 WhatsApp (+852) 9056-6516 預約劉毅聰或黃歷恒註冊中醫師。診所地址：香港上環新街 1 號地下。'
         : 'Book an appointment at Great TCM Clinic (G/F, 1 New Street, Sheung Wan) via WhatsApp (+852) 9056-6516.',
+    canonicalPath: '/booking',
   });
 
   const [patientName, setPatientName] = useState('');
@@ -67,7 +68,7 @@ export const BookingPage: React.FC = () => {
   };
 
   return (
-    <div className="py-14 sm:py-24">
+    <div className="py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
         <SectionHeader
           eyebrow={language === 'zh-HK' ? '預約及交通指引' : 'APPOINTMENTS & LOCATION'}
@@ -83,15 +84,15 @@ export const BookingPage: React.FC = () => {
           {/* Clean Editorial Booking Form */}
           <form
             onSubmit={handleBookingSubmit}
-            className="lg:col-span-7 border-t border-rice-border pt-8 space-y-6"
+            className="lg:col-span-7 border-t border-hairline pt-8 space-y-6"
           >
-            <h2 className="font-serif text-2xl font-medium text-ink">
+            <h2 className="font-serif text-2xl font-medium text-sumi">
               {language === 'zh-HK' ? '預約表格（一鍵傳送 WhatsApp）' : 'Quick WhatsApp Booking'}
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label htmlFor="book-name" className="block text-sm font-medium text-ink mb-1.5">
+                <label htmlFor="book-name" className="block text-sm font-medium text-sumi mb-1.5">
                   {language === 'zh-HK' ? '閣下稱呼' : 'Your Name'}
                 </label>
                 <input
@@ -101,11 +102,11 @@ export const BookingPage: React.FC = () => {
                   value={patientName}
                   onChange={(e) => setPatientName(e.target.value)}
                   placeholder={language === 'zh-HK' ? '例如：陳先生／李小姐' : 'e.g., Alex Chan'}
-                  className="w-full border border-rice-border bg-rice px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
+                  className="w-full border border-hairline bg-washi px-4 py-2.5 text-sm text-sumi focus:border-sumi focus:outline-none min-h-[44px]"
                 />
               </div>
               <div>
-                <label htmlFor="book-phone" className="block text-sm font-medium text-ink mb-1.5">
+                <label htmlFor="book-phone" className="block text-sm font-medium text-sumi mb-1.5">
                   {language === 'zh-HK' ? '聯絡電話 / WhatsApp' : 'Phone / WhatsApp'}
                 </label>
                 <input
@@ -115,7 +116,7 @@ export const BookingPage: React.FC = () => {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="9XXX XXXX"
-                  className="w-full border border-rice-border bg-rice px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
+                  className="w-full border border-hairline bg-washi px-4 py-2.5 text-sm text-sumi focus:border-sumi focus:outline-none min-h-[44px]"
                 />
               </div>
             </div>
@@ -124,7 +125,7 @@ export const BookingPage: React.FC = () => {
               <div>
                 <label
                   htmlFor="book-doctor"
-                  className="block text-sm font-medium text-ink mb-1.5"
+                  className="block text-sm font-medium text-sumi mb-1.5"
                 >
                   {language === 'zh-HK' ? '期望醫師' : 'Preferred Practitioner'}
                 </label>
@@ -132,7 +133,7 @@ export const BookingPage: React.FC = () => {
                   id="book-doctor"
                   value={doctorId}
                   onChange={(e) => setDoctorId(e.target.value)}
-                  className="w-full border border-rice-border bg-rice px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
+                  className="w-full border border-hairline bg-washi px-3.5 py-2.5 text-sm text-sumi focus:border-sumi focus:outline-none min-h-[44px]"
                 >
                   <option value="clinic">
                     {language === 'zh-HK' ? '由診所按症狀安排' : 'Clinic Recommendation'}
@@ -147,7 +148,7 @@ export const BookingPage: React.FC = () => {
               <div>
                 <label
                   htmlFor="book-specialty"
-                  className="block text-sm font-medium text-ink mb-1.5"
+                  className="block text-sm font-medium text-sumi mb-1.5"
                 >
                   {language === 'zh-HK' ? '就診專科／需求' : 'Specialty / Concern'}
                 </label>
@@ -155,7 +156,7 @@ export const BookingPage: React.FC = () => {
                   id="book-specialty"
                   value={specialtyId}
                   onChange={(e) => setSpecialtyId(e.target.value)}
-                  className="w-full border border-rice-border bg-rice px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
+                  className="w-full border border-hairline bg-washi px-3.5 py-2.5 text-sm text-sumi focus:border-sumi focus:outline-none min-h-[44px]"
                 >
                   {SPECIALTIES.map((sp) => (
                     <option key={sp.id} value={sp.id}>
@@ -168,7 +169,7 @@ export const BookingPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label htmlFor="book-date" className="block text-sm font-medium text-ink mb-1.5">
+                <label htmlFor="book-date" className="block text-sm font-medium text-sumi mb-1.5">
                   {language === 'zh-HK' ? '期望預約日期' : 'Preferred Date'}
                 </label>
                 <input
@@ -176,18 +177,18 @@ export const BookingPage: React.FC = () => {
                   type="date"
                   value={preferredDate}
                   onChange={(e) => setPreferredDate(e.target.value)}
-                  className="w-full border border-rice-border bg-rice px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
+                  className="w-full border border-hairline bg-washi px-4 py-2.5 text-sm text-sumi focus:border-sumi focus:outline-none min-h-[44px]"
                 />
               </div>
               <div>
-                <label htmlFor="book-slot" className="block text-sm font-medium text-ink mb-1.5">
+                <label htmlFor="book-slot" className="block text-sm font-medium text-sumi mb-1.5">
                   {language === 'zh-HK' ? '期望時段' : 'Preferred Session'}
                 </label>
                 <select
                   id="book-slot"
                   value={sessionSlot}
                   onChange={(e) => setSessionSlot(e.target.value)}
-                  className="w-full border border-rice-border bg-rice px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
+                  className="w-full border border-hairline bg-washi px-3.5 py-2.5 text-sm text-sumi focus:border-sumi focus:outline-none min-h-[44px]"
                 >
                   <option value="morning">
                     {language === 'zh-HK' ? '早診 (09:30 – 13:30)' : 'Morning (09:30 – 13:30)'}
@@ -202,7 +203,7 @@ export const BookingPage: React.FC = () => {
             </div>
 
             <div>
-              <label htmlFor="book-notes" className="block text-sm font-medium text-ink mb-1.5">
+              <label htmlFor="book-notes" className="block text-sm font-medium text-sumi mb-1.5">
                 {language === 'zh-HK' ? '主要症狀或備註（選填）' : 'Symptoms or Notes (Optional)'}
               </label>
               <textarea
@@ -215,13 +216,13 @@ export const BookingPage: React.FC = () => {
                     ? '簡述痛處位置、不適持續時間、是否想查詢針灸或中藥調理⋯⋯'
                     : 'Briefly describe your symptoms, duration, or preferred treatment...'
                 }
-                className="w-full border border-rice-border bg-rice px-4 py-3 text-sm text-ink focus:border-ink focus:outline-none"
+                className="w-full border border-hairline bg-washi px-4 py-3 text-sm text-sumi focus:border-sumi focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center px-6 py-4 bg-ink hover:bg-amberwarm text-rice text-sm sm:text-base tracking-wider transition-colors min-h-[48px]"
+              className="w-full inline-flex items-center justify-center px-6 py-4 bg-roast hover:bg-persimmon text-sumi-light text-sm sm:text-base tracking-[0.14em] transition-colors min-h-[48px]"
             >
               {t.common.whatsappBook}
             </button>
@@ -229,40 +230,40 @@ export const BookingPage: React.FC = () => {
 
           {/* Clinic Info + Map */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="bg-rice-secondary border border-rice-border p-6 sm:p-8 space-y-5">
-              <h2 className="font-serif text-xl font-medium text-ink">
+            <div className="bg-clay border border-hairline p-6 sm:p-8 space-y-5">
+              <h2 className="font-serif text-xl font-medium text-sumi">
                 {language === 'zh-HK' ? '診所資料與交通' : 'Clinic Details & Directions'}
               </h2>
 
-              <dl className="divide-y divide-rice-border border-t border-rice-border text-sm">
+              <dl className="divide-y divide-hairline border-t border-hairline text-sm">
                 <div className="py-3.5 space-y-0.5">
-                  <dt className="text-xs text-ink-caption">
+                  <dt className="text-xs text-sumi-caption">
                     {language === 'zh-HK' ? '地址' : 'Address'}
                   </dt>
-                  <dd className="text-ink font-medium">{pick(CLINIC_INFO.address)}</dd>
-                  <dd className="text-xs text-ink-muted">{pick(CLINIC_INFO.mtrHint)}</dd>
+                  <dd className="text-sumi font-medium">{pick(CLINIC_INFO.address)}</dd>
+                  <dd className="text-xs text-sumi-stone">{pick(CLINIC_INFO.mtrHint)}</dd>
                 </div>
                 <div className="py-3.5 space-y-0.5">
-                  <dt className="text-xs text-ink-caption">WhatsApp / Tel</dt>
-                  <dd className="text-ink font-medium">{CLINIC_INFO.phoneDisplay}</dd>
+                  <dt className="text-xs text-sumi-caption">WhatsApp / Tel</dt>
+                  <dd className="text-sumi font-medium">{CLINIC_INFO.phoneDisplay}</dd>
                 </div>
                 <div className="py-3.5 space-y-0.5">
-                  <dt className="text-xs text-ink-caption">Email</dt>
+                  <dt className="text-xs text-sumi-caption">Email</dt>
                   <dd>
                     <a
                       href={`mailto:${CLINIC_INFO.email}`}
-                      className="text-ink hover:text-amberwarm transition-colors"
+                      className="text-sumi hover:text-persimmon transition-colors"
                     >
                       {CLINIC_INFO.email}
                     </a>
                   </dd>
                 </div>
                 <div className="py-3.5 space-y-0.5">
-                  <dt className="text-xs text-ink-caption">
+                  <dt className="text-xs text-sumi-caption">
                     {language === 'zh-HK' ? '應診時間' : 'Opening Hours'}
                   </dt>
-                  <dd className="text-ink">{pick(CLINIC_INFO.hours.days)}</dd>
-                  <dd className="text-xs text-ink-muted">{pick(CLINIC_INFO.hours.summary)}</dd>
+                  <dd className="text-sumi">{pick(CLINIC_INFO.hours.days)}</dd>
+                  <dd className="text-xs text-sumi-stone">{pick(CLINIC_INFO.hours.summary)}</dd>
                 </div>
               </dl>
 
@@ -270,7 +271,7 @@ export const BookingPage: React.FC = () => {
                 href={CLINIC_INFO.googleMapsShortUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-ink hover:text-amberwarm border-b border-rice-border hover:border-amberwarm pb-0.5 transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm text-sumi hover:text-persimmon border-b border-hairline hover:border-persimmon pb-0.5 transition-colors"
               >
                 <span>
                   {language === 'zh-HK' ? '於 Google Maps 開啟導航' : 'Open in Google Maps'}
@@ -279,7 +280,7 @@ export const BookingPage: React.FC = () => {
               </a>
             </div>
 
-            <div className="border border-rice-border overflow-hidden bg-rice-secondary">
+            <div className="border border-hairline overflow-hidden bg-clay">
               <iframe
                 title="Great TCM Clinic Sheung Wan Location Map"
                 src={CLINIC_INFO.googleMapsEmbedUrl}

@@ -13,7 +13,7 @@ import { CLINIC_INFO } from '../data/clinic';
 import { DOCTORS } from '../data/doctors';
 import { SPECIALTIES } from '../data/specialties';
 import { useLanguage } from '../context/LanguageContext';
-import { useSEO } from '../hooks/useSEO';
+import { usePageMeta } from '../hooks/useSEO';
 import {
   decodeGoogleJwt,
   isGasConfigured,
@@ -91,12 +91,13 @@ export const FeedbackFormPage: React.FC = () => {
   const [searchParams] = useSearchParams();
 
   // Strictly unlisted & noindex
-  useSEO({
+  usePageMeta({
     title:
       language === 'zh-HK'
         ? '診症回饋｜杞子中醫診所 Great TCM'
         : 'Patient Feedback｜Great TCM Clinic',
     description: 'Private patient feedback form for Great TCM Clinic.',
+    canonicalPath: '/feedback',
     noindex: true,
   });
 
@@ -297,30 +298,29 @@ export const FeedbackFormPage: React.FC = () => {
   // Success Bridge Screen
   if (submittedState) {
     return (
-      <div className="py-14 sm:py-24">
+      <div className="py-16 sm:py-24">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          <div className="bg-rice-secondary border border-rice-border p-6 sm:p-10 space-y-6">
+          <div className="bg-clay border border-hairline p-6 sm:p-10 space-y-6">
             <div className="text-center space-y-3">
-              <div className="w-14 h-14 mx-auto border border-amberwarm text-amberwarm flex items-center justify-center">
+              <div className="w-14 h-14 mx-auto border border-persimmon text-persimmon flex items-center justify-center bg-washi">
                 <CheckCircle2 className="w-7 h-7 stroke-[1.5]" />
               </div>
-              <h1 className="font-serif text-2xl sm:text-3xl font-medium text-ink">
+              <h1 className="font-serif text-2xl sm:text-3xl font-medium text-sumi">
                 {t.feedback.successTitle}
               </h1>
-              <p className="text-sm sm:text-base text-ink-muted leading-[1.8]">
+              <p className="text-sm sm:text-base text-sumi-stone leading-[1.9]">
                 {t.feedback.successSubtitle}
               </p>
             </div>
 
-            {/* Auto-copy status banner */}
             <div
               className={`px-4 py-3 text-xs sm:text-sm flex items-center gap-2 border ${
                 submittedState.copiedOnSubmit || manualCopied
-                  ? 'bg-amberwarm-tint text-ink border-amberwarm/40'
-                  : 'bg-ochre-tint text-ochre border-ochre/30'
+                  ? 'bg-persimmon-tint text-sumi border-persimmon/40'
+                  : 'bg-reishi-tint text-reishi border-reishi/30'
               }`}
             >
-              <Check className="w-4 h-4 shrink-0 text-amberwarm" />
+              <Check className="w-4 h-4 shrink-0 text-persimmon" />
               <span>
                 {submittedState.copiedOnSubmit || manualCopied
                   ? t.feedback.copiedBanner
@@ -328,7 +328,6 @@ export const FeedbackFormPage: React.FC = () => {
               </span>
             </div>
 
-            {/* Read-only submitted text box + backup copy button */}
             <div className="space-y-3">
               <textarea
                 readOnly
@@ -336,34 +335,33 @@ export const FeedbackFormPage: React.FC = () => {
                 rows={4}
                 aria-label="Submitted feedback text"
                 onClick={(e) => e.currentTarget.select()}
-                className="w-full bg-rice border border-rice-border p-4 text-sm text-ink leading-[1.8] focus:outline-none"
+                className="w-full bg-washi border border-hairline p-4 text-sm text-sumi leading-[1.9] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleCopyAgain}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 border border-rice-border hover:border-ink text-ink text-sm transition-colors min-h-[44px]"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 border border-hairline bg-washi/60 hover:border-sumi text-sumi text-sm transition-colors min-h-[44px]"
               >
                 <ClipboardCopy className="w-4 h-4" />
                 <span>{manualCopied ? t.feedback.copiedDoneBtn : t.feedback.copyAgainBtn}</span>
               </button>
             </div>
 
-            {/* Primary High-Conversion Google Maps CTA */}
             <div className="pt-2 space-y-3">
               <a
                 href={CLINIC_INFO.googleMapsReviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-ink hover:bg-amberwarm text-rice text-sm sm:text-base tracking-wider transition-colors text-center min-h-[48px]"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-roast hover:bg-persimmon text-sumi-light text-sm sm:text-base tracking-wider transition-colors text-center min-h-[48px]"
               >
                 <span>{t.feedback.googleMapsCta}</span>
                 <ExternalLink className="w-4 h-4 shrink-0" />
               </a>
-              <p className="text-xs text-center text-ink-muted leading-relaxed">
+              <p className="text-xs text-center text-sumi-stone leading-relaxed">
                 {t.feedback.googleMapsStepGuide}
               </p>
               {submittedState.isSimulated && (
-                <p className="text-[11px] text-center text-ink-caption">
+                <p className="text-[11px] text-center text-sumi-caption">
                   {t.feedback.demoSubmitNote}
                 </p>
               )}
@@ -375,59 +373,61 @@ export const FeedbackFormPage: React.FC = () => {
   }
 
   return (
-    <div className="py-14 sm:py-24">
+    <div className="py-16 sm:py-24">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 space-y-10">
         {/* Header */}
         <div className="text-center space-y-3">
-          <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.2em] text-amberwarm">
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.2em] text-persimmon">
             <Lock className="w-3.5 h-3.5" />
             <span>{CLINIC_INFO.brandZh} · Great TCM</span>
           </p>
-          <h1 className="font-serif text-2xl sm:text-3xl font-medium text-ink tracking-wide">
+          <h1 className="font-serif text-2xl sm:text-3xl font-medium text-sumi tracking-[0.12em]">
             {t.feedback.pageTitle}
           </h1>
-          <p className="text-sm sm:text-base text-ink-muted leading-[1.8]">
+          <p className="text-sm sm:text-base text-sumi-stone leading-[1.9]">
             {t.feedback.pageSubtitle}
           </p>
         </div>
 
-        {/* Step 1: Google Sign-In Verification Gate */}
-        <section className="bg-rice-secondary border border-rice-border p-6 sm:p-8 space-y-4">
+        {/* Step 1: Google Sign-In Verification Gate (keep OAuth UI untouched by photo filters) */}
+        <section className="bg-clay border border-hairline p-6 sm:p-8 space-y-4">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-amberwarm shrink-0 mt-0.5" />
+            <ShieldCheck className="w-5 h-5 text-persimmon shrink-0 mt-0.5" />
             <div>
-              <h2 className="font-serif text-lg font-medium text-ink">{t.feedback.stepAuthTitle}</h2>
-              <p className="text-xs sm:text-sm text-ink-muted mt-1 leading-[1.75]">
+              <h2 className="font-serif text-lg font-medium text-sumi">
+                {t.feedback.stepAuthTitle}
+              </h2>
+              <p className="text-xs sm:text-sm text-sumi-stone mt-1 leading-[1.8]">
                 {t.feedback.stepAuthDesc}
               </p>
             </div>
           </div>
 
           {authUser ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-rice border border-rice-border px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-washi border border-hairline px-4 py-3">
               <div className="flex items-center gap-3">
                 {authUser.picture ? (
                   <img
                     src={authUser.picture}
                     alt={authUser.name}
-                    className="w-9 h-9 rounded-full border border-rice-border"
+                    className="w-9 h-9 rounded-full border border-hairline"
                   />
                 ) : (
-                  <div className="w-9 h-9 border border-ochre text-ochre flex items-center justify-center text-sm font-serif">
+                  <div className="w-9 h-9 border border-reishi text-reishi flex items-center justify-center text-sm font-serif">
                     {authUser.name.slice(0, 1).toUpperCase()}
                   </div>
                 )}
                 <div className="text-xs sm:text-sm">
-                  <p className="font-medium text-ink">
+                  <p className="font-medium text-sumi">
                     {t.feedback.signedInAs}: {authUser.name}
                   </p>
-                  <p className="text-ink-caption">{authUser.email}</p>
+                  <p className="text-sumi-caption">{authUser.email}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="text-xs font-medium text-ochre hover:underline"
+                className="text-xs font-medium text-reishi hover:underline"
               >
                 {t.feedback.switchAccount}
               </button>
@@ -441,11 +441,11 @@ export const FeedbackFormPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleDemoSignIn}
-                className="w-full px-4 py-3 border border-dashed border-amberwarm bg-rice hover:bg-amberwarm-tint text-ink text-sm font-medium transition-colors min-h-[44px]"
+                className="w-full px-4 py-3 border border-dashed border-persimmon bg-washi hover:bg-persimmon-tint text-sumi text-sm font-medium transition-colors min-h-[44px]"
               >
                 {t.feedback.demoAuthBtn}
               </button>
-              <p className="text-xs text-ink-caption text-center">{t.feedback.demoNotice}</p>
+              <p className="text-xs text-sumi-caption text-center">{t.feedback.demoNotice}</p>
             </div>
           )}
         </section>
@@ -453,14 +453,13 @@ export const FeedbackFormPage: React.FC = () => {
         {/* Step 2: Feedback Form */}
         <form
           onSubmit={handleSubmit}
-          className={`border-t border-rice-border pt-8 space-y-6 transition-opacity ${
+          className={`border-t border-hairline pt-8 space-y-6 transition-opacity ${
             authUser ? 'opacity-100' : 'opacity-45 pointer-events-none select-none'
           }`}
           aria-disabled={!authUser}
         >
-          {/* Star Rating */}
           <div>
-            <label className="block text-sm font-medium text-ink mb-2">
+            <label className="block text-sm font-medium text-sumi mb-2">
               {t.feedback.ratingLabel}
             </label>
             <div className="flex items-center gap-1.5">
@@ -475,27 +474,26 @@ export const FeedbackFormPage: React.FC = () => {
                   <Star
                     className={`w-7 h-7 transition-colors ${
                       star <= rating
-                        ? 'fill-amberwarm text-amberwarm'
-                        : 'text-rice-border fill-transparent'
+                        ? 'fill-persimmon text-persimmon'
+                        : 'text-timber/30 fill-transparent'
                     }`}
                   />
                 </button>
               ))}
-              <span className="ml-2 text-sm font-medium text-amberwarm">{rating} / 5</span>
+              <span className="ml-2 text-sm font-medium text-persimmon">{rating} / 5</span>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {/* Attending Doctor */}
             <div>
-              <label htmlFor="feedback-doctor" className="block text-sm font-medium text-ink mb-1.5">
+              <label htmlFor="feedback-doctor" className="block text-sm font-medium text-sumi mb-1.5">
                 {t.feedback.doctorLabel}
               </label>
               <select
                 id="feedback-doctor"
                 value={doctorId}
                 onChange={(e) => setDoctorId(e.target.value)}
-                className="w-full border border-rice-border bg-rice px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
+                className="w-full border border-hairline bg-washi px-3.5 py-2.5 text-sm text-sumi focus:border-sumi focus:outline-none min-h-[44px]"
               >
                 {DOCTORS.map((doc) => (
                   <option key={doc.id} value={doc.id}>
@@ -506,11 +504,10 @@ export const FeedbackFormPage: React.FC = () => {
               </select>
             </div>
 
-            {/* Specialty */}
             <div>
               <label
                 htmlFor="feedback-specialty"
-                className="block text-sm font-medium text-ink mb-1.5"
+                className="block text-sm font-medium text-sumi mb-1.5"
               >
                 {t.feedback.specialtyLabel}
               </label>
@@ -518,7 +515,7 @@ export const FeedbackFormPage: React.FC = () => {
                 id="feedback-specialty"
                 value={specialtyId}
                 onChange={(e) => setSpecialtyId(e.target.value)}
-                className="w-full border border-rice-border bg-rice px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
+                className="w-full border border-hairline bg-washi px-3.5 py-2.5 text-sm text-sumi focus:border-sumi focus:outline-none min-h-[44px]"
               >
                 {SPECIALTIES.map((sp) => (
                   <option key={sp.id} value={sp.id}>
@@ -530,9 +527,8 @@ export const FeedbackFormPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Public Alias */}
           <div>
-            <label htmlFor="feedback-alias" className="block text-sm font-medium text-ink mb-1.5">
+            <label htmlFor="feedback-alias" className="block text-sm font-medium text-sumi mb-1.5">
               {t.feedback.aliasLabel}
             </label>
             <input
@@ -542,15 +538,14 @@ export const FeedbackFormPage: React.FC = () => {
               value={publicAlias}
               onChange={(e) => setPublicAlias(e.target.value)}
               placeholder={t.feedback.aliasPlaceholder}
-              className="w-full border border-rice-border bg-rice px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none min-h-[44px]"
+              className="w-full border border-hairline bg-washi px-4 py-2.5 text-sm text-sumi focus:border-sumi focus:outline-none min-h-[44px]"
             />
           </div>
 
-          {/* Feedback Textarea */}
           <div>
             <label
               htmlFor="feedback-content"
-              className="block text-sm font-medium text-ink mb-1.5"
+              className="block text-sm font-medium text-sumi mb-1.5"
             >
               {t.feedback.contentLabel}
             </label>
@@ -561,13 +556,13 @@ export const FeedbackFormPage: React.FC = () => {
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder={t.feedback.contentPlaceholder}
-              className="w-full border border-rice-border bg-rice px-4 py-3 text-sm text-ink leading-[1.8] focus:border-ink focus:outline-none"
+              className="w-full border border-hairline bg-washi px-4 py-3 text-sm text-sumi leading-[1.9] focus:border-sumi focus:outline-none"
             />
-            <p className="mt-1.5 text-xs text-ink-caption">{t.feedback.contentHelper}</p>
+            <p className="mt-1.5 text-xs text-sumi-caption">{t.feedback.contentHelper}</p>
           </div>
 
           {formError && (
-            <div className="bg-ochre-tint border border-ochre/30 px-4 py-3 text-xs sm:text-sm text-ochre">
+            <div className="bg-reishi-tint border border-reishi/30 px-4 py-3 text-xs sm:text-sm text-reishi">
               {formError}
             </div>
           )}
@@ -575,14 +570,14 @@ export const FeedbackFormPage: React.FC = () => {
           <button
             type="submit"
             disabled={!authUser || isSubmitting}
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-ink hover:bg-amberwarm disabled:opacity-45 text-rice text-sm sm:text-base tracking-wider transition-colors min-h-[48px]"
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-roast hover:bg-persimmon disabled:opacity-45 text-sumi-light text-sm sm:text-base tracking-[0.14em] transition-colors min-h-[48px]"
           >
             <ClipboardCopy className="w-4 h-4" />
             <span>{isSubmitting ? t.feedback.submittingBtn : t.feedback.submitBtn}</span>
           </button>
 
           {!isGasConfigured() && (
-            <p className="text-[11px] text-center text-ink-caption">
+            <p className="text-[11px] text-center text-sumi-caption">
               {language === 'zh-HK'
                 ? '目前未設定 VITE_GAS_WEBAPP_URL，送出將執行本地模擬並測試自動複製＋Google Maps 引導流程。'
                 : 'VITE_GAS_WEBAPP_URL is unset: submission simulates locally while running real auto-copy & Google Maps redirect.'}

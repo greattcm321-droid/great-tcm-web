@@ -7,8 +7,8 @@ interface RevealProps {
 }
 
 /**
- * Restrained editorial scroll reveal: gentle opacity + 12px translateY over 550ms.
- * Respects prefers-reduced-motion and renders immediately once visible.
+ * Mountain-mist slow reveal: 28px upward drift + opacity fade over 1300ms.
+ * Respects prefers-reduced-motion for accessibility.
  */
 export const Reveal: React.FC<RevealProps> = ({
   children,
@@ -37,7 +37,7 @@ export const Reveal: React.FC<RevealProps> = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
     );
 
     observer.observe(el);
@@ -48,8 +48,8 @@ export const Reveal: React.FC<RevealProps> = ({
     <div
       ref={ref}
       style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`transition-all duration-500 ease-out will-change-transform ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+      className={`transition-all duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-7'
       } ${className}`}
     >
       {children}

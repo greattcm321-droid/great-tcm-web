@@ -18,15 +18,15 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   return (
     <div className={`max-w-2xl mb-12 sm:mb-16 ${alignClasses}`}>
       {eyebrow && (
-        <p className="text-xs font-medium uppercase tracking-[0.22em] text-amberwarm mb-3">
-          {eyebrow}
-        </p>
+        <div className={`mb-3 ${align === 'center' ? 'flex justify-center' : ''}`}>
+          <p className="section-label">{eyebrow}</p>
+        </div>
       )}
-      <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-ink leading-snug tracking-wide">
+      <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-sumi leading-snug tracking-[0.14em]">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-sm sm:text-base text-ink-muted leading-[1.8]">
+        <p className="mt-4 text-sm sm:text-base text-sumi-stone leading-[1.9] tracking-[0.04em]">
           {subtitle}
         </p>
       )}

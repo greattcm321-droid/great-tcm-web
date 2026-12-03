@@ -5,29 +5,51 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Combination A: 焦茶・柿澀本草 (Wabi-Sabi Palette)
+        washi: '#F6F2EA',
+        clay: '#ECE5D8',
+        roast: '#2F2620',
+        sumi: {
+          DEFAULT: '#2B241E',
+          stone: '#686057',
+          caption: '#8E8579',
+          light: '#EAE4DA',
+        },
+        persimmon: {
+          DEFAULT: '#B56E3B',
+          tint: '#F3E7DC',
+        },
+        reishi: {
+          DEFAULT: '#7E3529',
+          tint: '#F3E6E3',
+        },
+        timber: '#8A7560',
+        hairline: 'rgba(138, 117, 96, 0.25)',
+
+        // Semantic aliases mapped cleanly to Combination A (zero green)
         rice: {
-          DEFAULT: '#FAF8F5',
-          secondary: '#F2EFE9',
-          border: '#E5E0D8',
+          DEFAULT: '#F6F2EA',
+          secondary: '#ECE5D8',
+          border: 'rgba(138, 117, 96, 0.25)',
         },
         ink: {
-          DEFAULT: '#1C1B19',
-          muted: '#5C5852',
-          caption: '#8A847C',
+          DEFAULT: '#2B241E',
+          muted: '#686057',
+          caption: '#8E8579',
         },
         amberwarm: {
-          DEFAULT: '#C67D3B',
-          tint: '#F5ECE3',
+          DEFAULT: '#B56E3B',
+          tint: '#F3E7DC',
         },
         ochre: {
-          DEFAULT: '#8C3B2B',
-          dark: '#722E21',
-          tint: '#F6EBE8',
+          DEFAULT: '#7E3529',
+          dark: '#63281E',
+          tint: '#F3E6E3',
         },
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', '"Noto Serif TC"', 'Georgia', 'serif'],
-        sans: ['"Inter"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        serif: ['"Shippori Mincho"', '"Noto Serif TC"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"Noto Sans TC"', '"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
     },
   },

@@ -72,7 +72,7 @@ export const ReviewsPage: React.FC = () => {
   }, [allReviews]);
 
   return (
-    <div className="py-14 sm:py-24">
+    <div className="py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
         <SectionHeader
           eyebrow={language === 'zh-HK' ? '患者實錄與口碑' : 'PATIENT STORIES'}
@@ -81,30 +81,30 @@ export const ReviewsPage: React.FC = () => {
         />
 
         {/* Editorial Rating Summary Strip */}
-        <div className="bg-rice-secondary border border-rice-border p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-clay border border-hairline p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-6">
-            <div className="pr-6 border-r border-rice-border text-center shrink-0">
-              <p className="font-serif text-4xl font-medium text-ink">{averageRating}</p>
-              <div className="flex items-center justify-center gap-0.5 text-amberwarm mt-1">
+            <div className="pr-6 border-r border-hairline text-center shrink-0">
+              <p className="font-serif text-4xl font-medium text-sumi">{averageRating}</p>
+              <div className="flex items-center justify-center gap-0.5 text-persimmon mt-1">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="w-3.5 h-3.5 fill-amberwarm" />
+                  <Star key={i} className="w-3.5 h-3.5 fill-persimmon" />
                 ))}
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <span className="block font-serif text-lg sm:text-xl font-medium text-ink">
+              <span className="block font-serif text-lg sm:text-xl font-medium text-sumi">
                 {language === 'zh-HK'
                   ? `${allReviews.length} 則患者真實回饋`
                   : `${allReviews.length} Patient Reviews`}
               </span>
-              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              <p className="text-xs sm:text-sm text-sumi-stone leading-relaxed">
                 {language === 'zh-HK'
                   ? '每則回饋均由到診患者分享並隱藏個人資料；亦可瀏覽醫道手記或 Google Maps 公開評價。'
                   : 'All feedback is shared by visiting patients with privacy protected; also explore our Journal or Google Maps reviews.'}
               </p>
               {isLoading && (
-                <p className="text-xs text-ink-caption transition-opacity duration-500">
+                <p className="text-xs text-sumi-caption transition-opacity duration-500">
                   {t.reviews.loadingSheet}
                 </p>
               )}
@@ -114,7 +114,7 @@ export const ReviewsPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/cases"
-              className="inline-flex items-center justify-center px-4 py-3 border border-rice-border hover:border-ink text-ink text-xs sm:text-sm transition-colors min-h-[44px]"
+              className="inline-flex items-center justify-center px-4 py-3 border border-hairline bg-washi/60 hover:border-sumi text-sumi text-xs sm:text-sm transition-colors min-h-[44px]"
             >
               {t.nav.cases} →
             </Link>
@@ -122,7 +122,7 @@ export const ReviewsPage: React.FC = () => {
               href={CLINIC_INFO.googleMapsShortUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-ink hover:bg-amberwarm text-rice text-xs sm:text-sm tracking-wider transition-colors min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-roast hover:bg-persimmon text-sumi-light text-xs sm:text-sm tracking-wider transition-colors min-h-[44px]"
             >
               <span>{t.reviews.googleMapsBtn}</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -130,10 +130,10 @@ export const ReviewsPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Hairline Filters (Includes All 10 Specialties) */}
-        <div className="border-y border-rice-border py-5 space-y-4">
+        {/* Hairline Filters (All 10 Specialties) */}
+        <div className="border-y border-hairline py-5 space-y-4">
           <div className="flex flex-wrap items-center gap-5">
-            <span className="text-xs uppercase tracking-[0.16em] text-ink-caption">
+            <span className="text-xs uppercase tracking-[0.16em] text-sumi-caption">
               {t.reviews.filterByDoctor}
             </span>
             <button
@@ -141,8 +141,8 @@ export const ReviewsPage: React.FC = () => {
               onClick={() => setDoctorFilter('all')}
               className={`py-1 text-xs sm:text-sm border-b-2 transition-colors ${
                 doctorFilter === 'all'
-                  ? 'border-amberwarm text-ink font-medium'
-                  : 'border-transparent text-ink-muted hover:text-ink'
+                  ? 'border-persimmon text-sumi font-medium'
+                  : 'border-transparent text-sumi-stone hover:text-sumi'
               }`}
             >
               {t.common.allFilter}
@@ -154,8 +154,8 @@ export const ReviewsPage: React.FC = () => {
                 onClick={() => setDoctorFilter(doc.id)}
                 className={`py-1 text-xs sm:text-sm border-b-2 transition-colors ${
                   doctorFilter === doc.id
-                    ? 'border-amberwarm text-ink font-medium'
-                    : 'border-transparent text-ink-muted hover:text-ink'
+                    ? 'border-persimmon text-sumi font-medium'
+                    : 'border-transparent text-sumi-stone hover:text-sumi'
                 }`}
               >
                 {pick(doc.name)}
@@ -163,8 +163,8 @@ export const ReviewsPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="pt-3 border-t border-rice-border/60 flex items-center gap-5 overflow-x-auto whitespace-nowrap no-scrollbar">
-            <span className="text-xs uppercase tracking-[0.16em] text-ink-caption shrink-0">
+          <div className="pt-3 border-t border-hairline flex items-center gap-5 overflow-x-auto whitespace-nowrap no-scrollbar">
+            <span className="text-xs uppercase tracking-[0.16em] text-sumi-caption shrink-0">
               {t.reviews.filterBySpecialty}
             </span>
             <button
@@ -172,8 +172,8 @@ export const ReviewsPage: React.FC = () => {
               onClick={() => setSpecialtyFilter('all')}
               className={`py-1 text-xs sm:text-sm border-b-2 transition-colors shrink-0 ${
                 specialtyFilter === 'all'
-                  ? 'border-amberwarm text-ink font-medium'
-                  : 'border-transparent text-ink-muted hover:text-ink'
+                  ? 'border-persimmon text-sumi font-medium'
+                  : 'border-transparent text-sumi-stone hover:text-sumi'
               }`}
             >
               {t.common.allFilter}
@@ -185,8 +185,8 @@ export const ReviewsPage: React.FC = () => {
                 onClick={() => setSpecialtyFilter(sp.id)}
                 className={`py-1 text-xs sm:text-sm border-b-2 transition-colors shrink-0 ${
                   specialtyFilter === sp.id
-                    ? 'border-amberwarm text-ink font-medium'
-                    : 'border-transparent text-ink-muted hover:text-ink'
+                    ? 'border-persimmon text-sumi font-medium'
+                    : 'border-transparent text-sumi-stone hover:text-sumi'
                 }`}
               >
                 {pick(sp.shortTitle)}
@@ -197,21 +197,21 @@ export const ReviewsPage: React.FC = () => {
 
         {/* Review Grid */}
         {filteredReviews.length === 0 ? (
-          <div className="py-14 text-center border-b border-rice-border space-y-4">
-            <p className="text-sm text-ink-muted">{t.reviews.emptyFiltered}</p>
+          <div className="py-14 text-center border-b border-hairline space-y-4">
+            <p className="text-sm text-sumi-stone">{t.reviews.emptyFiltered}</p>
             <button
               type="button"
               onClick={() => {
                 setDoctorFilter('all');
                 setSpecialtyFilter('all');
               }}
-              className="px-5 py-2.5 bg-ink text-rice text-sm min-h-[44px]"
+              className="px-5 py-2.5 bg-roast text-sumi-light text-sm min-h-[44px]"
             >
               {t.common.allFilter}
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 border-b border-rice-border">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 border-b border-hairline">
             {filteredReviews.map((review) => (
               <ReviewCard key={review.id} review={review} />
             ))}

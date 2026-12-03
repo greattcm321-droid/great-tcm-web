@@ -4,10 +4,9 @@ import { CLINIC_INFO } from '../data/clinic';
 import { SPECIALTIES } from '../data/specialties';
 import { DOCTORS } from '../data/doctors';
 import { SEED_REVIEWS } from '../data/seedReviews';
-import { CLINICAL_CASES } from '../data/cases';
+import { KNOWLEDGE_ENTRIES } from '../data/cases';
 import { useLanguage } from '../context/LanguageContext';
-import { useSEO } from '../hooks/useSEO';
-import { buildBookingWhatsAppUrl } from '../services/whatsapp';
+import { usePageMeta } from '../hooks/useSEO';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { SpecialtyCard } from '../components/ui/SpecialtyCard';
 import { ReviewCard } from '../components/ui/ReviewCard';
@@ -16,340 +15,480 @@ import { Reveal } from '../components/ui/Reveal';
 export const HomePage: React.FC = () => {
   const { language, t, pick } = useLanguage();
 
-  useSEO({
+  usePageMeta({
     title:
       language === 'zh-HK'
         ? '杞子中醫診所 Great TCM｜上環註冊中醫・針灸・內科・骨傷痛症・婦科調理'
         : 'Great TCM Clinic｜Sheung Wan Registered TCM・Acupuncture・Internal & Pain Care',
     description:
       language === 'zh-HK'
-        ? '位於香港上環新街 1 號地下。傳承古法，調和身心，一人一方精準辨證。提供針灸痛症、濕疹皮膚、婦科備孕、腸胃睡眠及兒少調理。'
+        ? '位於香港上環新街 1 號地下。傳承古法，調和身心，一人一方精準辨證。提供針灸痛症、濕疹皮膚、婦科備孕、內分泌代謝、心血管及兒少調理。'
         : 'Registered Chinese Medicine clinic in Sheung Wan, Hong Kong. Individualized acupuncture, structural tuina, and concentrated herbal prescriptions.',
+    canonicalPath: '/',
     includeClinicJsonLd: true,
   });
 
+  const coreModalities = [
+    {
+      kanji: '壹',
+      enNum: '01',
+      title: { zh: '一人一方濃縮中藥', en: 'Individualized Herbal Granules' },
+      desc: {
+        zh: '按當下舌脈四診處方，選用檢驗合格之即沖濃縮本草顆粒，溫潤調養臟腑。',
+        en: 'GMP-certified concentrated herbal prescriptions tailored per consultation to harmonize internal organs.',
+      },
+      image: 'images/clinic-reishi-desk.jpg',
+    },
+    {
+      kanji: '貳',
+      enNum: '02',
+      title: { zh: '精準針灸與古法溫灸', en: 'Acupuncture & Warm Moxibustion' },
+      desc: {
+        zh: '即棄無菌微針疏通經絡瘀阻，配合艾灸溫煦下焦與肩頸筋膜，平穩氣血節律。',
+        en: 'Single-use sterile needles paired with gentle moxa to calm stress, pain, and cold stagnation.',
+      },
+      image: 'images/clinic-treatment-room.jpg',
+    },
+    {
+      kanji: '參',
+      enNum: '03',
+      title: { zh: '跌打正骨與經絡理筋', en: 'Structural Tuina & Orthopedics' },
+      desc: {
+        zh: '循序鬆解深層肌腱結節與關節錯縫，無須暴力扳按，改善長期勞損與脊柱負荷。',
+        en: 'Gentle biomechanical myofascial release restoring joint alignment without forceful manipulation.',
+      },
+      image: 'images/clinic-zen-water.jpg',
+    },
+  ];
+
+  const latestJournal = KNOWLEDGE_ENTRIES.slice(0, 4);
+
   return (
     <div>
-      {/* Section 1: Centered Symmetrical Hero */}
-      <section className="py-20 sm:py-28 lg:py-32">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
-          <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-amberwarm">
-            {t.home.eyebrow}
-          </p>
+      {/* ACT 1: 100vh Full-Bleed Tranquil Hero */}
+      <section className="relative min-h-screen w-full flex items-end sm:items-center overflow-hidden bg-roast text-washi">
+        <div className="absolute inset-0 overflow-hidden">
+          <img
+            src={`${import.meta.env.BASE_URL}images/clinic-reishi-desk.jpg`}
+            alt={
+              language === 'zh-HK'
+                ? '杞子中醫診所接待處與靈芝原木空間'
+                : 'Great TCM Clinic reception and timber sanctuary'
+            }
+            decoding="async"
+            className="w-full h-full object-cover wabi-photo animate-slow-breathe"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(to bottom, rgba(47,38,32,0.52) 0%, rgba(47,38,32,0.25) 48%, rgba(47,38,32,0.62) 100%)',
+            }}
+          />
+        </div>
 
-          <h1 className="font-serif text-3xl sm:text-5xl font-medium text-ink leading-[1.35] tracking-wider">
-            {language === 'zh-HK' ? (
-              <>
-                <span className="inline-block">杞子中醫</span>
-                <span className="mx-2 sm:mx-3 text-amberwarm/75">—</span>
-                <span className="inline-block">傳承古法，調和身心</span>
-              </>
-            ) : (
-              t.home.heroTitle
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 pt-28 pb-24 sm:py-28 flex flex-col sm:flex-row sm:items-end justify-between gap-10">
+          {/* Bottom-left subtle hairline links */}
+          <div className="order-2 sm:order-1 space-y-5 max-w-md">
+            <p className="text-xs tracking-[0.24em] text-sumi-light/85 uppercase">
+              {language === 'zh-HK'
+                ? '香港上環・新街一號地下'
+                : 'G/F, 1 New Street, Sheung Wan'}
+            </p>
+            {language === 'en-US' && (
+              <div className="space-y-3">
+                <h1 className="font-serif text-4xl sm:text-5xl font-medium text-washi leading-[1.2] tracking-wide">
+                  Classical Wisdom, Modern Balance
+                </h1>
+                <p className="text-sm sm:text-base text-sumi-light/85 leading-[1.9]">
+                  Quiet one-on-one consultations in Sheung Wan — individualized herbal medicine, acupuncture, and structural care.
+                </p>
+              </div>
             )}
-          </h1>
-
-          <p className="text-sm sm:text-base text-ink-muted max-w-xl mx-auto leading-[1.85]">
-            {t.home.heroSubtitle}
-          </p>
-
-          <div className="pt-4 flex flex-col items-center gap-4">
-            <Link
-              to="/booking"
-              className="inline-flex items-center justify-center px-8 py-3.5 bg-ink hover:bg-amberwarm text-rice text-sm tracking-[0.16em] transition-colors min-h-[44px]"
-            >
-              {t.home.heroCtaPrimary}
-            </Link>
-            <Link
-              to="/quiz"
-              className="text-xs sm:text-sm tracking-wide text-ink-muted hover:text-amberwarm transition-colors py-1"
-            >
-              {t.home.heroCtaSecondary}
-            </Link>
+            <div className="flex flex-wrap items-center gap-6 pt-1">
+              <Link
+                to="/booking"
+                className="inline-flex items-center justify-center px-6 py-3 border border-washi/75 text-washi hover:bg-persimmon hover:border-persimmon text-xs sm:text-sm tracking-[0.18em] transition-colors min-h-[44px]"
+              >
+                {t.home.heroCtaPrimary}
+              </Link>
+              <Link
+                to="/quiz"
+                className="text-xs sm:text-sm tracking-[0.12em] text-sumi-light/85 hover:text-persimmon border-b border-sumi-light/35 hover:border-persimmon pb-1 transition-colors"
+              >
+                {t.home.heroCtaSecondary}
+              </Link>
+            </div>
           </div>
+
+          {/* Right-side vertical poetry (vertical on ZH mobile & desktop, horizontal on EN) */}
+          {language === 'zh-HK' && (
+            <div className="order-1 sm:order-2 flex items-start justify-end gap-5 sm:gap-8 self-end sm:self-center">
+              <p className="tategaki-hero font-serif text-xs sm:text-sm text-sumi-light/85 tracking-[0.28em] leading-loose pt-6">
+                上環一隅　靜心問診 ・ 一人一方的本草療癒
+              </p>
+              <h1 className="tategaki-hero font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-washi tracking-[0.28em] leading-[1.55]">
+                傳承古法
+                <br />
+                如草木般調和身心
+              </h1>
+            </div>
+          )}
         </div>
+
+        {/* Bottom Center Scroll Indicator */}
+        <a
+          href="#philosophy"
+          aria-label={language === 'zh-HK' ? '往下探索' : 'Scroll down'}
+          className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-sumi-light/80 hover:text-washi transition-colors"
+        >
+          <span className="text-[10px] tracking-[0.28em] uppercase">
+            {language === 'zh-HK' ? '往下探索' : 'SCROLL'}
+          </span>
+          <span className="relative w-px h-[44px] bg-sumi-light/25 overflow-hidden">
+            <span className="absolute left-0 top-0 w-px h-3 bg-washi animate-scroll-drop" />
+          </span>
+        </a>
       </section>
 
-      {/* Section 2: Editorial Clinic Space Banner */}
-      <section className="pb-16 sm:pb-28">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden bg-rice-secondary">
-            <img
-              src={`${import.meta.env.BASE_URL}images/clinic-reishi-desk.jpg`}
-              alt={
-                language === 'zh-HK'
-                  ? '杞子中醫診所接待處與靈芝原木空間'
-                  : 'Great TCM Clinic reception and timber sanctuary'
-              }
-              decoding="async"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Section 3: Brand Philosophy (Asymmetrical Split) */}
-      <section className="py-16 sm:py-28 bg-rice-secondary border-y border-rice-border">
+      {/* ACT 2: Space & Intention (Asymmetrical Staggered Dual Photos) */}
+      <section id="philosophy" className="py-20 sm:py-32">
         <Reveal>
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-5">
-              <div className="aspect-[4/5] w-full overflow-hidden bg-rice">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Left Column: Vertical Heading + Two Warm Narrative Paragraphs */}
+            <div className="lg:col-span-6 space-y-8">
+              <p className="section-label">
+                {language === 'zh-HK' ? '空間與心意' : 'SPACE & INTENTION'}
+              </p>
+
+              <div className="flex flex-col md:flex-row gap-8 md:gap-10 items-start">
+                <h2 className="tategaki font-serif text-2xl sm:text-3xl font-medium text-sumi tracking-[0.22em] leading-[1.7] shrink-0">
+                  {language === 'zh-HK' ? (
+                    <>
+                      上環一隅
+                      <br />
+                      靜候疲憊歸心
+                    </>
+                  ) : (
+                    'A Quiet Corner in Sheung Wan for Restorative Care'
+                  )}
+                </h2>
+
+                <div className="space-y-5 text-sm sm:text-[15px] text-sumi-stone leading-[2.05] tracking-[0.08em]">
+                  <p>
+                    {language === 'zh-HK'
+                      ? '推開新街一號的木門，城市喧囂隨即輕輕退後。杞子性平味甘、滋補而不燥滯，這正是我們看待診療的心意——不求急功近利的猛藥，而透過望聞問切的細微觀察，找出痛症與體質失衡的根本脈絡。'
+                      : 'Step inside 1 New Street and leave the urban rush behind. Like the Goji berry—gentle, steady, and never harsh—our clinical approach honors unhurried Four-Examination diagnostics to uncover root patterns.'}
+                  </p>
+                  <p>
+                    {language === 'zh-HK'
+                      ? '「一人一方・精準辨證」，在微暖木色與流水聲伴隨下，每位來訪者皆享有充裕的一對一問診時間，讓身心慢慢回到本來從容的自癒節奏。'
+                      : 'Guided by “One Patient, One Formula,” every consultation reserves quiet, unhurried time so body and mind can regain their natural rhythm.'}
+                  </p>
+                  <div className="pt-2">
+                    <Link
+                      to="/about"
+                      className="inline-flex items-center gap-2 text-xs sm:text-sm tracking-[0.14em] text-sumi hover:text-persimmon border-b border-timber/40 hover:border-persimmon pb-1 transition-colors"
+                    >
+                      <span>{t.nav.about}</span>
+                      <span>→</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Staggered Dual Photos */}
+            <div className="lg:col-span-6 relative pb-10 sm:pb-14">
+              <div className="group ml-auto w-full sm:w-[84%] aspect-[4/5] overflow-hidden bg-clay">
                 <img
                   src={`${import.meta.env.BASE_URL}images/clinic-zen-water.jpg`}
                   alt={
                     language === 'zh-HK'
-                      ? '杞子中醫靜謐茶水角落'
-                      : 'Calm herbal detail inside Great TCM Clinic'
+                      ? '杞子中醫黑陶流水與木百葉光影'
+                      : 'Black ceramic water basin and timber light at Great TCM'
                   }
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover wabi-photo transition-transform duration-[2000ms] ease-out group-hover:scale-[1.03]"
                 />
               </div>
+
+              <div className="group w-[48%] sm:w-[44%] aspect-square p-2 bg-washi -mt-20 sm:-mt-28 ml-auto sm:ml-0 relative z-10">
+                <div className="w-full h-full overflow-hidden bg-clay">
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/clinic-storefront.jpg`}
+                    alt={
+                      language === 'zh-HK'
+                        ? '杞子中醫上環新街門面'
+                        : 'Great TCM Clinic Sheung Wan storefront'
+                    }
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover wabi-photo transition-transform duration-[2000ms] ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ACT 3: Seasonal Modalities & Ten Specialties (#ECE5D8 Clay Background) */}
+      <section className="py-20 sm:py-32 bg-clay border-y border-hairline">
+        <Reveal>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-16 sm:space-y-20">
+            {/* Editorial 2-Column Header */}
+            <header className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 border-b border-hairline">
+              <div className="lg:col-span-6 space-y-3">
+                <p className="section-label">
+                  {language === 'zh-HK' ? '診療與分科' : 'TREATMENT & SPECIALTIES'}
+                </p>
+                <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-sumi tracking-[0.16em]">
+                  {language === 'zh-HK'
+                    ? '辨證論治・標本兼治'
+                    : 'Pattern Differentiation · Root & Branch'}
+                </h2>
+              </div>
+              <div className="lg:col-span-6">
+                <p className="text-sm sm:text-base text-sumi-stone leading-[1.9] tracking-[0.04em]">
+                  {language === 'zh-HK'
+                    ? '融合傳統內服本草、無痛微針與溫和理筋手法，按身體當下真實反應配伍施治，照應都市人十大常見健康需要。'
+                    : 'Integrating customized herbal granules, targeted acupuncture, and gentle structural tuina across ten patient-centered clinical specialties.'}
+                </p>
+              </div>
+            </header>
+
+            {/* Upper Half: 3-Column Vertical Core Modalities with Kanji Badges 壹 貳 參 */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+              {coreModalities.map((item) => (
+                <article key={item.kanji} className="group space-y-4">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-washi">
+                    <img
+                      src={`${import.meta.env.BASE_URL}${item.image}`}
+                      alt={pick(item.title)}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover wabi-photo transition-transform duration-[2000ms] ease-out group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute top-4 right-4 px-2 py-2.5 bg-washi/95 border border-hairline font-serif text-xs tracking-[0.2em] text-persimmon tategaki-hero">
+                      {language === 'zh-HK' ? item.kanji : item.enNum}
+                    </span>
+                  </div>
+                  <div className="space-y-1.5 pt-1">
+                    <h3 className="font-serif text-lg sm:text-xl font-medium text-sumi">
+                      {pick(item.title)}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-sumi-stone leading-[1.85]">
+                      {pick(item.desc)}
+                    </p>
+                  </div>
+                </article>
+              ))}
             </div>
 
-            <div className="lg:col-span-7 space-y-6">
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-amberwarm">
-                {language === 'zh-HK' ? '診所理念' : 'CLINIC PHILOSOPHY'}
+            {/* Lower Half: 10 Specialties Minimal Grid (5x2 Desktop / 2x5 Mobile) */}
+            <div className="pt-8 border-t border-hairline space-y-8">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <h3 className="font-serif text-xl sm:text-2xl font-medium text-sumi tracking-[0.14em]">
+                  {t.home.specialtiesTitle}
+                </h3>
+                <Link
+                  to="/services"
+                  className="text-xs sm:text-sm tracking-wide text-sumi-stone hover:text-persimmon transition-colors"
+                >
+                  {t.common.viewAll} {t.nav.services} →
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-2 lg:grid-cols-5 border-b border-hairline">
+                {SPECIALTIES.map((specialty, index) => (
+                  <SpecialtyCard key={specialty.id} specialty={specialty} index={index} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ACT 4: Lead Practitioners & Clinical Philosophy */}
+      <section className="py-20 sm:py-32">
+        <Reveal>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-3">
+                <p className="section-label">
+                  {language === 'zh-HK' ? '主理醫師' : 'LEAD PRACTITIONERS'}
+                </p>
+                <h2 className="font-serif text-2xl sm:text-3xl font-medium text-sumi tracking-[0.14em]">
+                  {t.home.teamTitle}
+                </h2>
+              </div>
+              <Link
+                to="/team"
+                className="text-xs sm:text-sm tracking-wide text-sumi-stone hover:text-persimmon transition-colors"
+              >
+                {language === 'zh-HK' ? '檢視完整履歷 →' : 'View Full Profiles →'}
+              </Link>
+            </div>
+
+            <div className="bg-clay/45 border border-hairline grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-hairline">
+              {DOCTORS.map((doc) => (
+                <Link
+                  key={doc.id}
+                  to="/team"
+                  className="group p-7 sm:p-10 space-y-6 hover:bg-clay/70 transition-colors block"
+                >
+                  <div className="flex items-start gap-5">
+                    {/* Reserved portrait / Reishi Ochre Chinese surname seal container */}
+                    <div className="w-14 h-14 shrink-0 border border-reishi text-reishi bg-washi flex items-center justify-center font-serif text-2xl font-medium">
+                      {doc.id === 'lau' ? '劉' : '黃'}
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="font-serif text-xl sm:text-2xl font-medium text-sumi group-hover:text-persimmon transition-colors">
+                        {pick(doc.name)}
+                      </h3>
+                      <p className="text-xs text-persimmon tracking-wider">{pick(doc.title)}</p>
+                      <p className="text-xs text-sumi-caption">{pick(doc.registration)}</p>
+                    </div>
+                  </div>
+
+                  <blockquote className="border-l border-timber pl-4 py-0.5 font-serif text-sm sm:text-base text-sumi leading-[1.9] tracking-[0.06em]">
+                    {pick(doc.philosophy)}
+                  </blockquote>
+
+                  <p className="text-xs sm:text-sm text-sumi-stone leading-[1.85]">
+                    {doc.specialties
+                      .slice(0, 4)
+                      .map((s) => pick(s))
+                      .join(' · ')}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ACT 5: 醫道手記 — Journal Editorial List (kiyasuya.jp Notice Layout) */}
+      <section className="py-20 sm:py-28 bg-clay/50 border-y border-hairline">
+        <Reveal>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col lg:flex-row gap-10 lg:gap-16 items-start">
+            {/* Left Narrow Column (220px) */}
+            <div className="lg:w-[220px] shrink-0 space-y-4">
+              <p className="section-label">
+                {language === 'zh-HK' ? '醫道手記' : 'JOURNAL'}
               </p>
-              <h2 className="font-serif text-2xl sm:text-4xl font-medium text-ink leading-[1.4] tracking-wide">
-                {t.home.philosophyTitle}
+              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-sumi tracking-[0.14em]">
+                {language === 'zh-HK' ? '臨床與科普' : 'Cases & Insights'}
               </h2>
-              <p className="text-sm sm:text-base text-ink-muted leading-[1.85] max-w-2xl">
-                {t.home.philosophyBody}
+              <p className="text-xs text-sumi-stone leading-[1.8]">
+                {t.home.casesSubtitle}
               </p>
               <div className="pt-2">
                 <Link
-                  to="/about"
-                  className="inline-flex items-center gap-2 text-sm tracking-wide text-ink hover:text-amberwarm border-b border-ink/30 hover:border-amberwarm pb-1 transition-colors"
+                  to="/cases"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm tracking-wide text-sumi hover:text-persimmon border-b border-timber/40 hover:border-persimmon pb-0.5 transition-colors"
                 >
-                  <span>{t.nav.about}</span>
+                  <span>{t.common.viewAll}</span>
                   <span>→</span>
                 </Link>
               </div>
             </div>
+
+            {/* Right Clean Hairline List */}
+            <div className="flex-1 w-full divide-y divide-hairline border-y border-hairline">
+              {latestJournal.map((item) => {
+                const sp = SPECIALTIES.find((s) => s.slug === item.categorySlug);
+                const typeText =
+                  item.type === 'case' ? t.cases.typeCase : t.cases.typeArticle;
+
+                return (
+                  <Link
+                    key={item.id}
+                    to={`/cases/${item.slug}`}
+                    className="group py-6 px-2 sm:px-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 hover:bg-clay/75 transition-colors"
+                  >
+                    <span className="text-xs text-sumi-caption w-24 shrink-0">
+                      {item.publishedAt}
+                    </span>
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      {sp && (
+                        <span className="px-2 py-0.5 border border-timber/40 text-[11px] text-timber">
+                          {pick(sp.shortTitle)}
+                        </span>
+                      )}
+                      <span className="px-2 py-0.5 border border-persimmon/40 text-[11px] text-persimmon">
+                        {typeText}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-base sm:text-lg font-medium text-sumi group-hover:text-persimmon group-hover:translate-x-1.5 transition-all duration-300 leading-snug flex-1">
+                      {pick(item.title)}
+                    </h3>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
       </section>
 
-      {/* Section 4: Eight-Specialty Minimal Grid */}
-      <section className="py-16 sm:py-28">
-        <Reveal>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-            <SectionHeader
-              eyebrow={language === 'zh-HK' ? '專科診療矩陣' : 'CLINICAL SPECIALTIES'}
-              title={t.home.specialtiesTitle}
-              subtitle={t.home.specialtiesSubtitle}
-            />
-
-            <div className="grid grid-cols-2 lg:grid-cols-5 border-b border-rice-border">
-              {SPECIALTIES.map((specialty, index) => (
-                <SpecialtyCard key={specialty.id} specialty={specialty} index={index} />
-              ))}
-            </div>
-
-            <div className="mt-10 text-center">
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-2 text-sm tracking-wide text-ink-muted hover:text-amberwarm transition-colors"
-              >
-                <span>
-                  {t.common.viewAll} {t.nav.services}
-                </span>
-                <span>→</span>
-              </Link>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* Section 5A: Practitioners & Reviews & Cases Spotlight */}
-      <section className="py-16 sm:py-28 bg-rice-secondary border-t border-rice-border">
+      {/* ACT 6: Patient Real Stories + Sheung Wan Visit Guide */}
+      <section className="py-20 sm:py-32">
         <Reveal>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-20">
-            {/* Practitioners Preview */}
             <div>
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.22em] text-amberwarm mb-2">
-                    {language === 'zh-HK' ? '專業團隊' : 'PRACTITIONERS'}
-                  </p>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ink tracking-wide">
-                    {t.home.teamTitle}
-                  </h2>
-                </div>
+                <SectionHeader
+                  align="left"
+                  eyebrow={language === 'zh-HK' ? '患者真實口碑' : 'PATIENT STORIES'}
+                  title={t.home.reviewsTitle}
+                  subtitle={t.home.reviewsSubtitle}
+                />
                 <Link
-                  to="/team"
-                  className="text-sm text-ink-muted hover:text-amberwarm transition-colors"
+                  to="/reviews"
+                  className="text-xs sm:text-sm tracking-wide text-sumi-stone hover:text-persimmon shrink-0 mb-12"
                 >
-                  {t.common.viewAll} →
+                  {language === 'zh-HK' ? '瀏覽全部口碑 →' : 'View All Reviews →'}
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-b border-rice-border pb-10">
-                {DOCTORS.map((doc) => (
-                  <div
-                    key={doc.id}
-                    className="pt-6 border-t border-rice-border flex items-start gap-5"
-                  >
-                    <div className="w-12 h-12 shrink-0 border border-ochre text-ochre flex items-center justify-center font-serif text-xl font-medium">
-                      {doc.id === 'lau' ? '劉' : '黃'}
-                    </div>
-                    <div className="space-y-2 flex-1">
-                      <h3 className="font-serif text-xl font-medium text-ink">
-                        {pick(doc.name)}
-                      </h3>
-                      <p className="text-xs text-ink-caption">{pick(doc.registration)}</p>
-                      <p className="text-sm text-ink-muted leading-[1.75]">
-                        {doc.specialties
-                          .slice(0, 3)
-                          .map((s) => pick(s))
-                          .join(' · ')}
-                      </p>
-                    </div>
-                  </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 border-b border-hairline">
+                {SEED_REVIEWS.slice(0, 3).map((rev) => (
+                  <ReviewCard key={rev.id} review={rev} />
                 ))}
               </div>
             </div>
 
-            {/* Selected Reviews & Cases */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-              <div className="lg:col-span-7 space-y-6">
-                <div className="flex items-end justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.22em] text-amberwarm mb-2">
-                      {language === 'zh-HK' ? '患者口碑' : 'PATIENT VOICES'}
-                    </p>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ink">
-                      {t.home.reviewsTitle}
-                    </h2>
-                  </div>
-                  <Link
-                    to="/reviews"
-                    className="text-sm text-ink-muted hover:text-amberwarm transition-colors"
-                  >
-                    {t.common.viewAll} →
-                  </Link>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-b border-rice-border">
-                  {SEED_REVIEWS.slice(0, 2).map((rev) => (
-                    <ReviewCard key={rev.id} review={rev} />
-                  ))}
-                </div>
+            {/* Sheung Wan Visit Strip */}
+            <div className="pt-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-3">
+                <p className="section-label">
+                  {language === 'zh-HK' ? '上環到診指引' : 'VISITING THE CLINIC'}
+                </p>
+                <h2 className="font-serif text-2xl sm:text-3xl font-medium text-sumi tracking-[0.14em]">
+                  {pick(CLINIC_INFO.address)}
+                </h2>
+                <p className="text-sm text-sumi-stone leading-[1.9]">
+                  {pick(CLINIC_INFO.mtrHint)} · {pick(CLINIC_INFO.hours.summary)}
+                </p>
               </div>
 
-              <div className="lg:col-span-5 space-y-6">
-                <div className="flex items-end justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.22em] text-amberwarm mb-2">
-                      {language === 'zh-HK' ? '醫道文摘' : 'JOURNAL'}
-                    </p>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ink">
-                      {t.home.casesTitle}
-                    </h2>
-                  </div>
-                  <Link
-                    to="/cases"
-                    className="text-sm text-ink-muted hover:text-amberwarm transition-colors"
-                  >
-                    {t.common.viewAll} →
-                  </Link>
-                </div>
-
-                <div className="divide-y divide-rice-border border-y border-rice-border">
-                  {CLINICAL_CASES.slice(0, 3).map((item) => (
-                    <Link
-                      key={item.id}
-                      to={`/cases/${item.slug}`}
-                      className="block py-5 group"
-                    >
-                      <p className="text-xs text-amberwarm mb-1">
-                        {item.type === 'article' ? t.cases.typeArticle : t.cases.typeCase} ·{' '}
-                        {item.publishedAt}
-                      </p>
-                      <h3 className="font-serif text-base sm:text-lg font-medium text-ink group-hover:text-amberwarm transition-colors leading-snug">
-                        {pick(item.title)}
-                      </h3>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* Section 5B: Closing Clinic Hours, Address & Storefront */}
-      <section className="py-16 sm:py-28 border-t border-rice-border">
-        <Reveal>
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-amberwarm">
-                {language === 'zh-HK' ? '診症資訊與地址' : 'VISIT & HOURS'}
-              </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ink tracking-wide">
-                {language === 'zh-HK'
-                  ? '上環新街一號地下・靜候閣下'
-                  : 'G/F, 1 New Street, Sheung Wan'}
-              </h2>
-
-              <dl className="divide-y divide-rice-border border-y border-rice-border text-sm">
-                <div className="py-4 flex flex-col sm:flex-row sm:justify-between gap-1">
-                  <dt className="text-ink-caption">
-                    {language === 'zh-HK' ? '應診時間' : 'Opening Hours'}
-                  </dt>
-                  <dd className="text-ink">{pick(CLINIC_INFO.hours.summary)}</dd>
-                </div>
-                <div className="py-4 flex flex-col sm:flex-row sm:justify-between gap-1">
-                  <dt className="text-ink-caption">
-                    {language === 'zh-HK' ? '診所地址' : 'Address'}
-                  </dt>
-                  <dd className="text-ink">{pick(CLINIC_INFO.address)}</dd>
-                </div>
-                <div className="py-4 flex flex-col sm:flex-row sm:justify-between gap-1">
-                  <dt className="text-ink-caption">
-                    {language === 'zh-HK' ? '交通指引' : 'Directions'}
-                  </dt>
-                  <dd className="text-ink-muted sm:text-right">{pick(CLINIC_INFO.mtrHint)}</dd>
-                </div>
-                <div className="py-4 flex flex-col sm:flex-row sm:justify-between gap-1">
-                  <dt className="text-ink-caption">WhatsApp / Tel</dt>
-                  <dd className="text-ink">{CLINIC_INFO.phoneDisplay}</dd>
-                </div>
-              </dl>
-
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-4">
                 <Link
                   to="/booking"
-                  className="inline-flex items-center justify-center px-6 py-3 bg-ink hover:bg-amberwarm text-rice text-sm tracking-wider transition-colors min-h-[44px]"
+                  className="inline-flex items-center justify-center px-6 py-3.5 bg-roast hover:bg-persimmon text-sumi-light text-xs sm:text-sm tracking-[0.16em] transition-colors min-h-[44px]"
                 >
                   {t.nav.bookCta}
                 </Link>
                 <a
-                  href={buildBookingWhatsAppUrl({ language })}
+                  href={CLINIC_INFO.googleMapsShortUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-6 py-3 border border-rice-border hover:border-ink text-ink text-sm tracking-wide transition-colors min-h-[44px]"
+                  className="inline-flex items-center justify-center px-6 py-3.5 border border-timber/45 hover:border-sumi text-sumi text-xs sm:text-sm tracking-wide transition-colors min-h-[44px]"
                 >
-                  {t.common.whatsappBook}
+                  {language === 'zh-HK' ? '查看上環地圖 →' : 'View Clinic Map →'}
                 </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="aspect-[4/3] w-full overflow-hidden bg-rice-secondary">
-                <img
-                  src={`${import.meta.env.BASE_URL}images/clinic-storefront.jpg`}
-                  alt={
-                    language === 'zh-HK'
-                      ? '杞子中醫診所上環新街門面'
-                      : 'Great TCM Clinic storefront at New Street Sheung Wan'
-                  }
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
               </div>
             </div>
           </div>

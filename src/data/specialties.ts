@@ -1,4 +1,13 @@
-import { Specialty } from '../types';
+import { Language, Specialty } from '../types';
+
+export const KANJI_NUMERALS = ['壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖', '拾'] as const;
+
+export function formatSpecialtyNumeral(index: number, language: Language): string {
+  if (language === 'zh-HK') {
+    return KANJI_NUMERALS[index] ?? String(index + 1);
+  }
+  return String(index + 1).padStart(2, '0');
+}
 
 export const SPECIALTIES: Specialty[] = [
   {

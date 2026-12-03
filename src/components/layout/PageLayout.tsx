@@ -18,7 +18,7 @@ export const PageLayout: React.FC<{ children: React.ReactNode }> = ({ children }
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-rice text-ink">
+    <div className="min-h-screen flex flex-col bg-washi text-sumi">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

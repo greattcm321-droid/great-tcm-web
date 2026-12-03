@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { DOCTORS } from '../data/doctors';
 import { CLINICAL_CASES } from '../data/cases';
 import { useLanguage } from '../context/LanguageContext';
-import { useSEO } from '../hooks/useSEO';
+import { usePageMeta } from '../hooks/useSEO';
 import { buildBookingWhatsAppUrl } from '../services/whatsapp';
 import { SectionHeader } from '../components/ui/SectionHeader';
 
@@ -14,7 +14,7 @@ export const TeamPage: React.FC = () => {
     wong: false,
   });
 
-  useSEO({
+  usePageMeta({
     title:
       language === 'zh-HK'
         ? '醫師團隊｜劉毅聰、黃歷恒香港註冊中醫師 – 杞子中醫診所 Great TCM'
@@ -23,6 +23,7 @@ export const TeamPage: React.FC = () => {
       language === 'zh-HK'
         ? '認識杞子中醫診所香港註冊中醫師團隊：創辦人劉毅聰醫師（註冊編號 009906）及駐診醫師黃歷恒醫師，均畢業於香港大學中醫學院。'
         : 'Meet our HKU-trained Registered Chinese Medicine Practitioners at Great TCM Clinic in Sheung Wan.',
+    canonicalPath: '/team',
   });
 
   const toggleExpand = (id: string) => {
@@ -30,7 +31,7 @@ export const TeamPage: React.FC = () => {
   };
 
   return (
-    <div className="py-14 sm:py-24">
+    <div className="py-16 sm:py-24">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12 sm:space-y-16">
         <SectionHeader
           eyebrow={language === 'zh-HK' ? '香港註冊全科醫師' : 'REGISTERED PRACTITIONERS'}
@@ -43,7 +44,7 @@ export const TeamPage: React.FC = () => {
         />
 
         {/* Minimal Hairline Accordion List */}
-        <div className="divide-y divide-rice-border border-y border-rice-border">
+        <div className="divide-y divide-hairline border-y border-hairline">
           {DOCTORS.map((doc) => {
             const isOpen = Boolean(expandedIds[doc.id]);
             const docCases = CLINICAL_CASES.filter((c) => c.doctorId === doc.id).slice(0, 4);
@@ -58,22 +59,22 @@ export const TeamPage: React.FC = () => {
                   className="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-5 group"
                 >
                   <div className="flex items-start sm:items-center gap-5">
-                    {/* Reserved portrait / Chinese surname seal container (ready for future real portrait <img>) */}
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 border border-ochre text-ochre flex items-center justify-center font-serif text-2xl font-medium bg-rice">
+                    {/* Reserved portrait / Reishi Ochre Chinese surname seal container */}
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 border border-reishi text-reishi flex items-center justify-center font-serif text-2xl font-medium bg-washi">
                       {doc.id === 'lau' ? '劉' : '黃'}
                     </div>
 
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h2 className="font-serif text-xl sm:text-2xl font-medium text-ink group-hover:text-amberwarm transition-colors">
+                        <h2 className="font-serif text-xl sm:text-2xl font-medium text-sumi group-hover:text-persimmon transition-colors">
                           {pick(doc.name)}
                         </h2>
-                        <span className="text-xs text-amberwarm tracking-wide">
+                        <span className="text-xs text-persimmon tracking-wide">
                           {pick(doc.title)}
                         </span>
                       </div>
-                      <p className="text-xs text-ink-caption">{pick(doc.registration)}</p>
-                      <p className="text-sm text-ink-muted pt-1">
+                      <p className="text-xs text-sumi-caption">{pick(doc.registration)}</p>
+                      <p className="text-sm text-sumi-stone pt-1">
                         {doc.specialties
                           .slice(0, 3)
                           .map((sp) => pick(sp))
@@ -82,7 +83,7 @@ export const TeamPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <span className="inline-flex items-center gap-2 text-xs sm:text-sm tracking-wider text-ink-muted group-hover:text-ink shrink-0 min-h-[44px] self-start sm:self-center">
+                  <span className="inline-flex items-center gap-2 text-xs sm:text-sm tracking-wider text-sumi-stone group-hover:text-sumi shrink-0 min-h-[44px] self-start sm:self-center">
                     <span>
                       {isOpen
                         ? language === 'zh-HK'
@@ -92,7 +93,7 @@ export const TeamPage: React.FC = () => {
                           ? '展開詳情'
                           : 'Expand'}
                     </span>
-                    <span className="text-base text-amberwarm font-light">
+                    <span className="text-base text-persimmon font-light">
                       {isOpen ? '−' : '+'}
                     </span>
                   </span>
@@ -106,23 +107,23 @@ export const TeamPage: React.FC = () => {
                 >
                   <div className="overflow-hidden">
                     <div className="pl-0 sm:pl-[84px] space-y-7 pt-2">
-                      <blockquote className="border-l-2 border-amberwarm pl-5 py-1 font-serif text-base sm:text-lg text-ink leading-[1.8]">
+                      <blockquote className="border-l border-timber pl-5 py-1 font-serif text-base sm:text-lg text-sumi leading-[1.95] tracking-[0.06em]">
                         {pick(doc.philosophy)}
                       </blockquote>
 
-                      <p className="text-sm sm:text-base text-ink-muted leading-[1.85]">
+                      <p className="text-sm sm:text-base text-sumi-stone leading-[1.95] tracking-[0.04em]">
                         {pick(doc.bio)}
                       </p>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-2 border-t border-rice-border">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4 border-t border-hairline">
                         <div className="space-y-3">
-                          <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-ink-caption">
+                          <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-sumi-caption">
                             {language === 'zh-HK' ? '學歷及專業資格' : 'Education & Credentials'}
                           </h3>
-                          <ul className="space-y-2 text-sm text-ink">
+                          <ul className="space-y-2 text-sm text-sumi">
                             {doc.education.map((edu, i) => (
                               <li key={i} className="flex items-start gap-2.5">
-                                <span className="w-1 h-1 rounded-full bg-amberwarm shrink-0 mt-2.5" />
+                                <span className="w-1 h-1 rounded-full bg-persimmon shrink-0 mt-2.5" />
                                 <span>{pick(edu)}</span>
                               </li>
                             ))}
@@ -130,13 +131,13 @@ export const TeamPage: React.FC = () => {
                         </div>
 
                         <div className="space-y-3">
-                          <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-ink-caption">
+                          <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-sumi-caption">
                             {language === 'zh-HK' ? '重點診療領域' : 'Clinical Focus'}
                           </h3>
-                          <ul className="space-y-2 text-sm text-ink">
+                          <ul className="space-y-2 text-sm text-sumi">
                             {doc.specialties.map((sp, i) => (
                               <li key={i} className="flex items-start gap-2.5">
-                                <span className="w-1 h-1 rounded-full bg-amberwarm shrink-0 mt-2.5" />
+                                <span className="w-1 h-1 rounded-full bg-persimmon shrink-0 mt-2.5" />
                                 <span>{pick(sp)}</span>
                               </li>
                             ))}
@@ -145,16 +146,16 @@ export const TeamPage: React.FC = () => {
                       </div>
 
                       {docCases.length > 0 && (
-                        <div className="pt-4 border-t border-rice-border space-y-2.5">
-                          <p className="text-xs font-medium uppercase tracking-[0.18em] text-ink-caption">
-                            {language === 'zh-HK' ? '主理臨床病案' : 'Documented Clinical Cases'}
+                        <div className="pt-4 border-t border-hairline space-y-2.5">
+                          <p className="text-xs font-medium uppercase tracking-[0.18em] text-sumi-caption">
+                            {language === 'zh-HK' ? '主理醫道手記' : 'Authored Journal Entries'}
                           </p>
                           <div className="flex flex-wrap gap-x-6 gap-y-2">
                             {docCases.map((c) => (
                               <Link
                                 key={c.id}
                                 to={`/cases/${c.slug}`}
-                                className="text-sm text-ink hover:text-amberwarm border-b border-rice-border hover:border-amberwarm pb-0.5 transition-colors"
+                                className="text-sm text-sumi hover:text-persimmon border-b border-hairline hover:border-persimmon pb-0.5 transition-colors"
                               >
                                 {pick(c.title)} →
                               </Link>
@@ -171,7 +172,7 @@ export const TeamPage: React.FC = () => {
                           })}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center px-6 py-3.5 bg-ink hover:bg-amberwarm text-rice text-sm tracking-wider transition-colors min-h-[44px]"
+                          className="inline-flex items-center justify-center px-6 py-3.5 bg-roast hover:bg-persimmon text-sumi-light text-sm tracking-[0.14em] transition-colors min-h-[44px]"
                         >
                           {language === 'zh-HK'
                             ? `WhatsApp 預約${doc.id === 'lau' ? '劉' : '黃'}醫師`
