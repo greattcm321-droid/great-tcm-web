@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /feedback
 
-Sitemap: https://greattcm.com/sitemap.xml
+Sitemap: https://www.greattcm.com/sitemap.xml

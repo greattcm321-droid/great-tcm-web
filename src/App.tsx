@@ -34,6 +34,8 @@ export const App: React.FC = () => {
             <Route path="/quiz" element={<QuizPage />} />
             <Route path="/shop" element={<ShopPage />} />
             <Route path="/booking" element={<BookingPage />} />
+            <Route path="/zh" element={<Navigate to="/" replace />} />
+            <Route path="/zh/*" element={<Navigate to="/" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </PageLayout>

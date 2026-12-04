@@ -23,7 +23,7 @@ This folder powers the 100% static **Patient Feedback (`/feedback`) → Moderati
    - **Authorized JavaScript origins** (add every origin where the site runs):
      - `http://localhost:5173` (local Vite dev)
      - `https://<your-github-username>.github.io` (GitHub Pages)
-     - `https://greattcm.com` (production custom domain)
+     - `https://www.greattcm.com` (production custom domain)
 4. Copy the **Client ID** (`xxxxxx.apps.googleusercontent.com`).
 
 ---
@@ -55,9 +55,9 @@ VITE_GAS_WEBAPP_URL=https://script.google.com/macros/s/your-deployment-id/exec
 
 ## Step 5: Clinic Daily Moderation Workflow
 1. Send patients the unlisted link after consultation (via WhatsApp):
-   - Dr. Lau: `https://greattcm.com/feedback?doctor=lau`
-   - Dr. Wong: `https://greattcm.com/feedback?doctor=wong`
-   - Pre-fill specialty too: `https://greattcm.com/feedback?doctor=lau&specialty=acupuncture-pain`
+   - Dr. Lau: `https://www.greattcm.com/feedback?doctor=lau`
+   - Dr. Wong: `https://www.greattcm.com/feedback?doctor=wong`
+   - Pre-fill specialty too: `https://www.greattcm.com/feedback?doctor=lau&specialty=acupuncture-pain`
 2. When a patient submits:
    - Their review text is **copied to their clipboard synchronously** and they are guided to paste it onto Google Maps in 3 seconds.
    - Simultaneously, a row is saved to Google Sheets (`Approved = FALSE`) and an email alert arrives at `great.tcm321@gmail.com`.

@@ -34,6 +34,16 @@ function upsertMetaTag(name: string, content: string): void {
   el.content = content;
 }
 
+function upsertPropertyMeta(property: string, content: string): void {
+  let el = document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute('property', property);
+    document.head.appendChild(el);
+  }
+  el.content = content;
+}
+
 export function usePageMeta({
   title,
   description,
@@ -68,7 +78,7 @@ export function usePageMeta({
       metaRobots.remove();
     }
 
-    // Dynamic canonical URL
+    // Dynamic canonical URL & Open Graph URLs (https://www.greattcm.com)
     const path =
       canonicalPath ??
       (typeof window !== 'undefined' ? window.location.pathname : '/');
@@ -81,6 +91,16 @@ export function usePageMeta({
       document.head.appendChild(linkCanonical);
     }
     linkCanonical.href = canonicalHref;
+
+    upsertPropertyMeta('og:site_name', `${CLINIC_INFO.brandZh} ${CLINIC_INFO.shortBrandEn}`);
+    upsertPropertyMeta('og:type', articleJsonLd ? 'article' : 'website');
+    upsertPropertyMeta('og:url', canonicalHref);
+    upsertPropertyMeta('og:title', title);
+    upsertPropertyMeta('og:description', description);
+    upsertPropertyMeta(
+      'og:image',
+      articleJsonLd?.image ?? `${CLINIC_INFO.websiteUrl}/images/clinic-reishi-desk.jpg`
+    );
 
     // MedicalClinic JSON-LD
     if (includeClinicJsonLd) {

@@ -7,7 +7,7 @@ export const CLINIC_INFO = {
   phoneRaw: '85290566516',
   whatsappBaseUrl: 'https://wa.me/85290566516',
   email: 'great.tcm321@gmail.com',
-  websiteUrl: 'https://greattcm.com',
+  websiteUrl: 'https://www.greattcm.com',
   address: {
     zh: '香港上環新街 1 號地下',
     en: 'G/F, 1 New Street, Sheung Wan, Hong Kong',

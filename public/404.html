@@ -4,46 +4,31 @@
     <meta charset="utf-8" />
     <title>杞子中醫診所 Great TCM</title>
     <script>
-      // Single Page Apps for GitHub Pages / static hosts
-      // Automatically preserves root custom domains (0 segments) and project subpaths (1 segment).
+      // Single Page Apps for GitHub Pages (custom domain https://www.greattcm.com/)
+      // 1) Redirects legacy /zh or /zh/* paths seamlessly to root paths
+      // 2) Encodes SPA paths so index.html restores React Router routes cleanly
       (function () {
         var l = window.location;
-        var knownRoutes = [
-          'about',
-          'services',
-          'cases',
-          'team',
-          'doctors',
-          'reviews',
-          'feedback',
-          'quiz',
-          'shop',
-          'booking',
-        ];
-        var segments = l.pathname.split('/').filter(Boolean);
-        var pathSegmentsToKeep =
-          l.hostname.endsWith('.github.io') &&
-          segments.length > 0 &&
-          knownRoutes.indexOf(segments[0]) === -1
-            ? 1
-            : 0;
+        var origin = l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '');
+
+        var pathname = l.pathname;
+        if (/^\/zh(\/|$)/i.test(pathname)) {
+          pathname = pathname.replace(/^\/zh(?=\/|$)/i, '') || '/';
+          if (pathname === '/') {
+            l.replace(origin + '/' + (l.search || '') + (l.hash || ''));
+            return;
+          }
+        }
+
+        // Remove trailing slash (except root) for clean SPA route matching
+        if (pathname.length > 1 && pathname.endsWith('/')) {
+          pathname = pathname.slice(0, -1);
+        }
 
         l.replace(
-          l.protocol +
-            '//' +
-            l.hostname +
-            (l.port ? ':' + l.port : '') +
-            l.pathname
-              .split('/')
-              .slice(0, 1 + pathSegmentsToKeep)
-              .join('/') +
+          origin +
             '/?/' +
-            l.pathname
-              .slice(1)
-              .split('/')
-              .slice(pathSegmentsToKeep)
-              .join('/')
-              .replace(/&/g, '~and~') +
+            pathname.slice(1).replace(/&/g, '~and~') +
             (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
             l.hash
         );
