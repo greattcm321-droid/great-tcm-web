@@ -1,12 +1,14 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CLINIC_INFO } from '../data/clinic';
 import { SPECIALTIES } from '../data/specialties';
 import { DOCTORS } from '../data/doctors';
 import { SEED_REVIEWS } from '../data/seedReviews';
 import { KNOWLEDGE_ENTRIES } from '../data/cases';
+import { PatientReview } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { usePageMeta } from '../hooks/useSEO';
+import { fetchApprovedReviews } from '../services/reviewsSheetApi';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { SpecialtyCard } from '../components/ui/SpecialtyCard';
 import { ReviewCard } from '../components/ui/ReviewCard';
@@ -14,6 +16,20 @@ import { Reveal } from '../components/ui/Reveal';
 
 export const HomePage: React.FC = () => {
   const { language, t, pick } = useLanguage();
+  const [remoteReviews, setRemoteReviews] = useState<PatientReview[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetchApprovedReviews().then((res) => {
+      if (!active) return;
+      setRemoteReviews(res.reviews);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const displayedReviews = [...remoteReviews, ...SEED_REVIEWS].slice(0, 3);
 
   usePageMeta({
     title:
@@ -507,7 +523,7 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 border-b border-hairline">
-                {SEED_REVIEWS.slice(0, 3).map((rev) => (
+                {displayedReviews.map((rev) => (
                   <ReviewCard key={rev.id} review={rev} />
                 ))}
               </div>

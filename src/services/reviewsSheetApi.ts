@@ -1,7 +1,6 @@
 import { FeedbackSubmissionPayload, PatientReview } from '../types';
 
 const GAS_WEBAPP_URL = (import.meta.env.VITE_GAS_WEBAPP_URL ?? '').trim();
-const SESSION_CACHE_KEY = 'great_tcm_approved_reviews_v1';
 
 export interface FetchReviewsResult {
   reviews: PatientReview[];
@@ -89,20 +88,12 @@ export async function fetchApprovedReviews(): Promise<FetchReviewsResult> {
   }
 
   try {
-    const cached = window.sessionStorage.getItem(SESSION_CACHE_KEY);
-    if (cached) {
-      const parsed = JSON.parse(cached) as PatientReview[];
-      if (Array.isArray(parsed)) {
-        return { reviews: parsed, isLiveConnected: true };
-      }
-    }
-  } catch {
-    // Ignore cache parse issues
-  }
+    const requestUrl = new URL(GAS_WEBAPP_URL, window.location.origin);
+    requestUrl.searchParams.set('t', String(Date.now()));
 
-  try {
-    const response = await fetch(GAS_WEBAPP_URL, {
+    const response = await fetch(requestUrl.toString(), {
       method: 'GET',
+      cache: 'no-store',
       redirect: 'follow',
     });
 
@@ -117,12 +108,6 @@ export async function fetchApprovedReviews(): Promise<FetchReviewsResult> {
         ? data.reviews
         : [];
     const normalized = normalizeRemoteReviews(list);
-
-    try {
-      window.sessionStorage.setItem(SESSION_CACHE_KEY, JSON.stringify(normalized));
-    } catch {
-      // Ignore storage quota issues
-    }
 
     return { reviews: normalized, isLiveConnected: true };
   } catch {
@@ -165,12 +150,6 @@ export async function submitPatientFeedback(
         isSimulated: false,
         error: result.error ?? 'Submission rejected',
       };
-    }
-
-    try {
-      window.sessionStorage.removeItem(SESSION_CACHE_KEY);
-    } catch {
-      // Ignore cache clear failure
     }
 
     return { ok: true, isSimulated: false };
