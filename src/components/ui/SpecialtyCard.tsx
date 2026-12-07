@@ -15,7 +15,7 @@ export const SpecialtyCard: React.FC<SpecialtyCardProps> = ({ specialty, index }
 
   return (
     <Link
-      to={`/services?tab=${specialty.slug}`}
+      to={`/services/${specialty.slug}`}
       className="group block py-6 sm:py-8 px-1 sm:px-4 border-t border-hairline hover:bg-washi/65 transition-colors"
     >
       <span className="block font-serif text-xs sm:text-sm font-medium tracking-[0.2em] text-persimmon mb-2.5">

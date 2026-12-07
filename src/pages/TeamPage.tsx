@@ -24,6 +24,7 @@ export const TeamPage: React.FC = () => {
         ? '認識杞子中醫診所香港註冊中醫師團隊：創辦人及主診註冊中醫師劉毅聰醫師與黃歷恒醫師，均畢業於香港大學中醫學院。'
         : 'Meet our HKU-trained Registered Chinese Medicine Practitioners at Great TCM Clinic in Sheung Wan.',
     canonicalPath: '/team',
+    includePhysicianJsonLd: true,
   });
 
   const toggleExpand = (id: string) => {

@@ -14,20 +14,20 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
-function getInitialLanguage(): Language {
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'zh-HK' || saved === 'en-US') {
-      return saved;
-    }
-  } catch {
-    // Ignore storage read failures in restricted contexts
-  }
-  return 'zh-HK';
-}
-
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>(getInitialLanguage);
+  // Always initialize as 'zh-HK' so initial client render matches pre-rendered SSR HTML cleanly
+  const [language, setLanguageState] = useState<Language>('zh-HK');
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved === 'en-US') {
+        setLanguageState('en-US');
+      }
+    } catch {
+      // Ignore storage read failures in restricted contexts
+    }
+  }, []);
 
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);

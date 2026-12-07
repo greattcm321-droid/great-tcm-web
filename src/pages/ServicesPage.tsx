@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { SPECIALTIES, formatSpecialtyNumeral } from '../data/specialties';
 import { DOCTORS } from '../data/doctors';
 import { useLanguage } from '../context/LanguageContext';
@@ -9,46 +9,57 @@ import { Reveal } from '../components/ui/Reveal';
 
 export const ServicesPage: React.FC = () => {
   const { language, t, pick } = useLanguage();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const { specialtySlug } = useParams<{ specialtySlug?: string }>();
+  const [searchParams] = useSearchParams();
   const { hash } = useLocation();
+  const navigate = useNavigate();
 
-  usePageMeta({
-    title:
-      language === 'zh-HK'
-        ? '分科療程｜十大患者導向專科 – 杞子中醫診所 Great TCM'
-        : 'Specialties & Treatments｜Great TCM Clinic Sheung Wan',
-    description:
-      language === 'zh-HK'
-        ? '涵蓋傷科針灸痛症、濕疹皮膚、婦科調經、男女備孕、腸胃消化、失眠情志、兒少體質、腫瘤術後、內分泌代謝及心臟血管十大專科。'
-        : 'Explore 10 TCM specialties at Great TCM: Acupuncture & Pain, Dermatology, Gynecology, Fertility, Digestive, Sleep, Pediatrics, Internal Medicine, Endocrine, and Cardiovascular.',
-    canonicalPath: '/services',
-  });
+  const tabParam = (searchParams.get('tab') ?? '').trim().toLowerCase();
+  const hashParam = hash.replace(/^#/, '').trim().toLowerCase();
+  const requestedSlug = (specialtySlug ?? '').trim().toLowerCase() || tabParam || hashParam;
 
   const activeSpecialty = useMemo(() => {
-    const tabParam = (searchParams.get('tab') ?? '').trim().toLowerCase();
-    const hashParam = hash.replace(/^#/, '').trim().toLowerCase();
-    const candidate = tabParam || hashParam;
-    if (candidate) {
+    if (requestedSlug) {
       const matched = SPECIALTIES.find(
-        (s) => s.slug.toLowerCase() === candidate || s.id.toLowerCase() === candidate
+        (s) => s.slug.toLowerCase() === requestedSlug || s.id.toLowerCase() === requestedSlug
       );
       if (matched) return matched;
     }
     return SPECIALTIES[0];
-  }, [searchParams, hash]);
+  }, [requestedSlug]);
 
-  // Sync legacy #hash visits cleanly to ?tab=
+  const isSpecialtySubroute = Boolean(requestedSlug);
+
+  usePageMeta({
+    title: isSpecialtySubroute
+      ? language === 'zh-HK'
+        ? `${pick(activeSpecialty.title)}｜分科療程 – 杞子中醫診所 Great TCM`
+        : `${pick(activeSpecialty.title)}｜Specialties – Great TCM Clinic`
+      : language === 'zh-HK'
+        ? '分科療程｜十大患者導向專科 – 杞子中醫診所 Great TCM'
+        : 'Specialties & Treatments｜Great TCM Clinic Sheung Wan',
+    description: isSpecialtySubroute
+      ? `${pick(activeSpecialty.summary)}（常見症狀：${activeSpecialty.symptoms
+          .map((s) => pick(s))
+          .join('、')}）`
+      : language === 'zh-HK'
+        ? '涵蓋傷科針灸痛症、濕疹皮膚、婦科調經、男女備孕、腸胃消化、失眠情志、兒少體質、腫瘤術後、內分泌代謝及心臟血管十大專科。'
+        : 'Explore 10 TCM specialties at Great TCM: Acupuncture & Pain, Dermatology, Gynecology, Fertility, Digestive, Sleep, Pediatrics, Internal Medicine, Endocrine, and Cardiovascular.',
+    canonicalPath: isSpecialtySubroute ? `/services/${activeSpecialty.slug}` : '/services',
+  });
+
+  // Sync legacy #hash or ?tab= visits cleanly to pre-rendered /services/:slug URL
   useEffect(() => {
-    if (hash && !searchParams.get('tab')) {
-      setSearchParams({ tab: activeSpecialty.slug }, { replace: true });
+    if (!specialtySlug && (hash || tabParam)) {
+      navigate(`/services/${activeSpecialty.slug}`, { replace: true });
     }
-  }, [hash, searchParams, activeSpecialty.slug, setSearchParams]);
+  }, [specialtySlug, hash, tabParam, activeSpecialty.slug, navigate]);
 
   const activeIndex = SPECIALTIES.findIndex((s) => s.id === activeSpecialty.id);
   const assignedDoctors = DOCTORS.filter((d) => activeSpecialty.doctorIds.includes(d.id));
 
   const selectTab = (slug: string) => {
-    setSearchParams({ tab: slug }, { replace: true });
+    navigate(`/services/${slug}`);
   };
 
   return (
@@ -124,10 +135,9 @@ export const ServicesPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Focused Two-Column Editorial View for Active Specialty (Fast Reveal on Tab Change) */}
+        {/* Focused Two-Column Editorial View for Active Specialty */}
         <Reveal key={activeSpecialty.id} speed="fast">
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pb-12 border-b border-hairline">
-            {/* Left Column: Intro & Symptoms */}
             <div className="lg:col-span-7 space-y-8">
               <div className="space-y-4">
                 <p className="font-serif text-xs font-medium tracking-[0.22em] text-persimmon">
@@ -160,7 +170,6 @@ export const ServicesPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Column: kiyasuya-style Hairline Spec Sheet */}
             <div className="lg:col-span-5 bg-clay p-6 sm:p-8 space-y-7 border border-hairline">
               <dl className="divide-y divide-hairline border-y border-hairline text-sm">
                 <div className="py-4 space-y-2.5">

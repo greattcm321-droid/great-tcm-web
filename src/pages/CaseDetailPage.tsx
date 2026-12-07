@@ -37,6 +37,7 @@ export const CaseDetailPage: React.FC = () => {
           description: pick(entry.seoDescription),
           authorName: doctor ? pick(doctor.name) : CLINIC_INFO.brandZh,
           datePublished: entry.publishedAt,
+          inLanguage: language,
           url: `${CLINIC_INFO.websiteUrl}/cases/${entry.slug}`,
           image: entry.coverImage
             ? `${CLINIC_INFO.websiteUrl}${entry.coverImage}`
