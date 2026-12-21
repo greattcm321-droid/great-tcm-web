@@ -7,6 +7,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { usePageMeta } from '../hooks/useSEO';
 import { buildBookingWhatsAppUrl } from '../services/whatsapp';
 import { SectionHeader } from '../components/ui/SectionHeader';
+import { BookingModule } from '../components/BookingModule';
 
 export const BookingPage: React.FC = () => {
   const { language, t, pick } = useLanguage();
@@ -82,9 +83,10 @@ export const BookingPage: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Clean Editorial Booking Form */}
+          <div className="lg:col-span-7 space-y-12">
           <form
             onSubmit={handleBookingSubmit}
-            className="lg:col-span-7 border-t border-hairline pt-8 space-y-6"
+            className="border-t border-hairline pt-8 space-y-6"
           >
             <h2 className="font-serif text-2xl font-medium text-sumi">
               {language === 'zh-HK' ? '預約表格（一鍵傳送 WhatsApp）' : 'Quick WhatsApp Booking'}
@@ -227,6 +229,10 @@ export const BookingPage: React.FC = () => {
               {t.common.whatsappBook}
             </button>
           </form>
+
+          {/* Online slot booking module, below the WhatsApp booking button */}
+          <BookingModule />
+          </div>
 
           {/* Clinic Info + Map */}
           <div className="lg:col-span-5 space-y-8">
