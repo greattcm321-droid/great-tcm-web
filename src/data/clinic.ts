@@ -34,8 +34,8 @@ export const CLINIC_INFO = {
   googleMapsEmbedUrl:
     'https://www.google.com/maps?q=G/F,+1+New+Street,+Sheung+Wan,+Hong+Kong&output=embed',
   social: {
-    instagram: 'https://www.instagram.com/greattcm/',
+    instagram: 'https://www.instagram.com/great.tcm/',
     facebook: 'https://www.facebook.com/greattcmhk/',
-    threads: 'https://www.threads.net/@greattcm',
+    threads: 'https://www.threads.net/@great.tcm',
   },
 } as const;
